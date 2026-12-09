@@ -1,0 +1,2009 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\definecolor{citegreen}{rgb}{0.0,0.45,0.2}
+\definecolor{linkblue}{rgb}{0.0,0.25,0.6}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkblue,
+    citecolor=citegreen,
+    urlcolor=linkblue,
+    pdftitle={Irrationality Exponents of Real Elliptic Logarithms},
+    pdfauthor={Prince Anand}
+}
+
+\pagestyle{plain}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cost}{\operatorname{cost}}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE Irrationality Exponents of Real Elliptic Logarithms\par}
+    \vspace{1em}
+    {\large Prince Anand\par}
+    \vspace{0.5em}
+    {\normalsize December 2026\par}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{quote}
+\small
+\noindent\textbf{Abstract.}
+Let $E/\QQ$ be an elliptic curve with a nonzero $\QQ$-rational invariant differential $\omega_E$, and let $u \in \RR \setminus \{0\}$ satisfy $\exp_{E,\omega_E}(u) \in E(\QQ)$, or $\exp_{E,\omega_E}(u) \in E(F)$ when $E$ has complex multiplication by an imaginary quadratic field $F$. We prove that $\mu(u) = 2$ in the complex multiplication case and $2 \le \mu(u) \le 3$ in general, via an interpolation determinant on weighted polar section spaces over $E \times \mathbb{A}^m$, a weighted blow-up jet surjectivity criterion, and an elliptic curve inequality. We also show that the threshold $3$ is structurally optimal.
+\end{quote}
+
+\vspace{1em}
+
+\section{Introduction}\label{sec:intro}
+
+The \emph{irrationality exponent} of a real number $\xi \in \RR$ is defined by
+\[
+    \mu(\xi) := \sup\Bigl\{\nu > 0 : 0 < \Bigl|\xi - \frac{p}{q}\Bigr| < q^{-\nu} \text{ has infinitely many solutions } (p,q) \in \ZZ \times \ZZ_{\ge 1}\Bigr\},
+\]
+taking values in $[0,\infty]$ (with the convention $\sup \emptyset = 0$). By Dirichlet's approximation theorem \cite[Theorem 185]{HardyWright2008}, every irrational real number satisfies $\mu(\xi) \ge 2$, whereas every rational number satisfies $\mu(\xi) = 1$. Roth's theorem \cite{Roth1955} establishes $\mu(\xi) = 2$ for every irrational algebraic number. For transcendental numbers arising as periods and logarithms of elliptic curves, the transcendence of nonzero elliptic logarithms of algebraic points was proved by Schneider \cite{Schneider1937}. Quantitative lower bounds for linear forms in elliptic logarithms have since been developed through the work of Masser \cite{Masser1975}, Philippon and Waldschmidt \cite{PhilipponWaldschmidt1988}, Hirata-Kohno \cite{HirataKohno1991}, David \cite{David1995}, Waldschmidt \cite{Waldschmidt2000}, and Gaudron \cite{Gaudron2006}. In the general setting, however, lower bounds for linear forms in elliptic logarithms take the shape $|u - p/q| \ge \exp(-C (\log q)(\log\log q)^\kappa)$ with $\kappa > 0$, which do not yield a finite upper bound on $\mu(u)$.
+
+The aim of this paper is to prove finite upper bounds on $\mu(u)$ for nonzero real elliptic logarithms of rational points on elliptic curves over $\QQ$, and to determine $\mu(u)$ when the curve has complex multiplication. Let $E$ be a nonsingular elliptic curve over $\QQ$ given by a general Weierstrass equation
+\begin{equation}\label{eq:general-weierstrass}
+    y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6 \qquad (a_1, a_2, a_3, a_4, a_6 \in \QQ),
+\end{equation}
+with standard Weierstrass invariants
+\begin{align*}
+    b_2 &= a_1^2 + 4a_2, & b_4 &= 2a_4 + a_1 a_3, & b_6 &= a_3^2 + 4a_6, \\
+    b_8 &= a_1^2 a_6 + 4a_2 a_6 - a_1 a_3 a_4 + a_2 a_3^2 - a_4^2, & c_4 &= b_2^2 - 24 b_4, & c_6 &= -b_2^3 + 36 b_2 b_4 - 216 b_6,
+\end{align*}
+and nonzero discriminant $\Delta = -b_2^2 b_8 - 8 b_4^3 - 27 b_6^2 + 9 b_2 b_4 b_6 \in \QQ^\times$ satisfying $c_4^3 - c_6^2 = 1728\Delta$ (see \cite[Chapter III, \S 1]{Silverman2009}). Let $\omega_E = s \cdot \frac{dx}{2y + a_1 x + a_3}$ be a nonzero $\QQ$-rational invariant differential on $E$, where $s \in \QQ^\times$. A period lattice $\Lambda \subset \CC$ for $E$ is a discrete rank-$2$ subgroup of $\CC$ satisfying $g_2(\Lambda) = c_4/12$ and $g_3(\Lambda) = c_6/216$. The complex exponential map $\exp_{E,\omega_E} : \CC \to E(\CC)$ associated with $(E, \omega_E)$ sends $w \in \CC$, with $z = s^{-1} w$, to the point at infinity $O \in E(\CC)$ if $z \in \Lambda$, and to the affine point
+\[
+    \bigl(x(z),\, y(z)\bigr) = \Bigl(\wp_\Lambda(z) - \frac{b_2}{12},\; \frac{\wp'_\Lambda(z) - a_1 x(z) - a_3}{2}\Bigr)
+\]
+if $z \notin \Lambda$. We say that $E$ has \emph{complex multiplication} by a subfield $F \subseteq \CC$ if $[F:\QQ] = 2$, $F \not\subset \RR$, and for every period lattice $\Lambda$ of $E$ there exists $\alpha \in F \setminus \RR$ such that $\alpha \Lambda \subseteq \Lambda$.
+
+\begin{theorem}\label{thm:cm}
+Let $E$ be a nonsingular elliptic curve over $\QQ$ with complex multiplication by an imaginary quadratic field $F \subseteq \CC$, and let $\omega_E$ be a nonzero $\QQ$-rational invariant differential on $E$. Let $P \in E(F)$, and let $u \in \RR \setminus \{0\}$ satisfy $\exp_{E,\omega_E}(u) = P$. Then for every real number $\nu > 2$ there exists a positive integer $Q$ such that
+\[
+    \Bigl|u - \frac{p}{q}\Bigr| > q^{-\nu}
+\]
+for all integers $p$ and $q$ with $q \ge Q$. In particular, $u$ is irrational and $\mu(u) = 2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:general}
+Let $E$ be a nonsingular elliptic curve over $\QQ$, and let $\omega_E$ be a nonzero $\QQ$-rational invariant differential on $E$. Let $P \in E(\QQ)$, and let $u \in \RR \setminus \{0\}$ satisfy $\exp_{E,\omega_E}(u) = P$. Then for every real number $\nu > 3$ there exists a positive integer $Q$ such that
+\[
+    \Bigl|u - \frac{p}{q}\Bigr| > q^{-\nu}
+\]
+for all integers $p$ and $q$ with $q \ge Q$. In particular, $u$ is irrational and $2 \le \mu(u) \le 3$.
+\end{theorem}
+
+\noindent\emph{Remark.}
+Both theorems include the case $P = O$, where $u$ is a nonzero real period of $\omega_E$, as well as the case where $P$ is any torsion point. In the CM case, Theorem~\ref{thm:cm} yields $\mu(\Omega_E) = 2$ for every nonzero real period $\Omega_E$ of a CM elliptic curve over $\QQ$, including the lemniscate constant $\varpi$ associated with $y^2 = x^3 - x$.
+
+Because the group law on $E$ respects $\exp_{E,\omega_E}$, Theorems~\ref{thm:cm} and \ref{thm:general} extend immediately to $\QQ$-linear combinations of real elliptic logarithms on a single curve, and to images under rational M\"obius transformations.
+
+\begin{corollary}\label{cor:linear-comb}
+Let $E$ be a nonsingular elliptic curve over $\QQ$ and $\omega_E$ a nonzero $\QQ$-rational invariant differential on $E$.
+\begin{enumerate}
+    \item If $E$ has complex multiplication by an imaginary quadratic field $F \subseteq \CC$, and $u_1, \dots, u_r \in \RR$ satisfy $\exp_{E,\omega_E}(u_j) \in E(F)$ for $1 \le j \le r$, then for any $c_1, \dots, c_r \in \QQ$ such that $u := \sum_{j=1}^r c_j u_j \ne 0$, one has $\mu(u) = 2$.
+    \item For arbitrary nonsingular $E/\QQ$, if $u_1, \dots, u_r \in \RR$ satisfy $\exp_{E,\omega_E}(u_j) \in E(\QQ)$ for $1 \le j \le r$, then for any $c_1, \dots, c_r \in \QQ$ such that $u := \sum_{j=1}^r c_j u_j \ne 0$, one has $2 \le \mu(u) \le 3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}\label{prop:mobius}
+Let $\xi \in \RR \setminus \QQ$, and let $a, b, c, d \in \QQ$ satisfy $ad - bc \ne 0$. Then $\eta := \frac{a\xi + b}{c\xi + d}$ is irrational and satisfies $\mu(\eta) = \mu(\xi)$. In particular, if $r \in \QQ^\times$ and $s \in \QQ$, then $\mu(r\xi + s) = \mu(\xi)$ and $\mu(1/\xi) = \mu(\xi)$.
+\end{proposition}
+
+\begin{proof}
+Since $\xi \notin \QQ$ and $ad - bc \ne 0$, we have $c\xi + d \ne 0$ and $\eta \notin \QQ$, with inverse transformation $\xi = \frac{d\eta - b}{-c\eta + a}$. By symmetry of the forward and inverse transformations, it suffices to prove $\mu(\eta) \le \mu(\xi)$.
+
+Clearing denominators of $a, b, c, d$, we may assume $a, b, c, d \in \ZZ$ with $\Delta_M := |ad - bc| \ge 1$. Fix any $\nu > 0$ and any $\varepsilon \in (0, \nu)$, and suppose there exist infinitely many pairs $(p, q) \in \ZZ \times \ZZ_{\ge 1}$ with $0 < |\eta - p/q| < q^{-\nu}$. Since $\eta$ is irrational, $q \to \infty$ along this sequence, and for all sufficiently large $q$ we have $|p/q - \eta| < 1$, so $|p| \le (|\eta| + 1) q$. Define integers
+\[
+    p' := dp - bq, \qquad q' := aq - cp.
+\]
+Observe that
+\[
+    \frac{q'}{q} = a - c\frac{p}{q} \longrightarrow a - c\eta = \frac{ad - bc}{c\xi + d} \ne 0
+\]
+as $q \to \infty$. Replacing $(p', q')$ by $(-p', -q')$ if $a - c\eta < 0$, we obtain constants $0 < C_1 < C_2$ (depending only on $a, b, c, d, \xi$) such that $C_1 q \le q' \le C_2 q$ for all sufficiently large $q$. Moreover, a direct calculation yields
+\[
+    \xi - \frac{p'}{q'} = \frac{d\eta - b}{-c\eta + a} - \frac{dp - bq}{aq - cp} = \frac{(ad - bc)(\eta - p/q)}{(a - c\eta)(a - c(p/q))}.
+\]
+Hence there exists a constant $C_3 > 0$ depending only on $a, b, c, d, \xi$ such that for all sufficiently large $q$ in the sequence,
+\[
+    0 < \Bigl|\xi - \frac{p'}{q'}\Bigr| \le C_3 \Bigl|\eta - \frac{p}{q}\Bigr| < C_3 q^{-\nu} \le C_3 C_2^\nu (q')^{-\nu} < (q')^{-(\nu - \varepsilon)}
+\]
+once $q' > (C_3 C_2^\nu)^{1/\varepsilon}$. Because $q' \ge C_1 q \to \infty$, this produces infinitely many pairs $(p', q') \in \ZZ \times \ZZ_{\ge 1}$ with $0 < |\xi - p'/q'| < (q')^{-(\nu - \varepsilon)}$. Therefore $\mu(\xi) \ge \nu - \varepsilon$; letting $\varepsilon \to 0^+$ and taking the supremum over $\nu$ gives $\mu(\eta) \le \mu(\xi)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:linear-comb}]
+Write $c_j = a_j / D$ with $a_j \in \ZZ$ and $D \in \ZZ_{\ge 1}$, and set $v := D u = \sum_{j=1}^r a_j u_j \in \RR \setminus \{0\}$. Because $\exp_{E,\omega_E} : (\CC, +) \to E(\CC)$ is a group homomorphism and $E(F)$ (respectively $E(\QQ)$) is a subgroup of $E(\CC)$, we have $\exp_{E,\omega_E}(v) = \sum_{j=1}^r [a_j] \exp_{E,\omega_E}(u_j) \in E(F)$ (respectively $E(\QQ)$). Applying Theorem~\ref{thm:cm} in case~(1) and Theorem~\ref{thm:general} in case~(2) to $v$ shows that $v$ is irrational with $\mu(v) = 2$ in~(1) and $2 \le \mu(v) \le 3$ in~(2). Since $u = D^{-1} v$ with $D^{-1} \in \QQ^\times$, Proposition~\ref{prop:mobius} gives $\mu(u) = \mu(v)$.
+\end{proof}
+
+We now outline the organization of the proof. Both theorems are established within a unified framework indexed by a single parameter $e \in \{1, 2\}$, where $e = 1$ corresponds to the CM case (yielding a two-dimensional grid of $K = L_{\mathrm{grid}}^2$ points whose projective heights grow as $O(L_{\mathrm{grid}}^2) = O(K)$) and $e = 2$ corresponds to the general case (yielding a one-dimensional grid of $K = L_{\mathrm{grid}}$ points whose projective heights grow as $O(L_{\mathrm{grid}}^2) = O(K^2)$). Section~\ref{sec:prelim} reduces the general Weierstrass equation~\eqref{eq:general-weierstrass} to an integral short Weierstrass model $E' : y^2 = x^3 + Ax + B$, constructs the formal group coordinate $w(z)$ and formal elliptic logarithm $\ell(z)$ together with weighted Cauchy majorants and tail bounds, recalls the Bosma--Lenstra projective addition law, and establishes the analytic factorization and growth bounds for Weierstrass sigma and theta coordinates. Section~\ref{sec:grids} derives the quadratic naive height bounds, constructs integral projective representatives and the evaluation grids of size $K$ in both the CM and general cases, proves CM rationality and the single-place archimedean norm lower bound in $\OO_F$, and isolates the torsion (origin-period) regime, where native formal coordinates $(F_{0,O}, F_{1,O}, F_{2,O}) = (-z, 1, -w(z))$ replace the Bosma--Lenstra translation law.
+
+Section~\ref{sec:jets} develops the geometric machinery on $E' \times \PP^m$. Working on the weighted polar section space $S_W(H) \subset \CC[E^\circ][X_1, \dots, X_m]$ equipped with the commuting global invariant frame $D_0, D_1, \dots, D_m$, we prove a signed polar weight bound for $D^\gamma$, analytic intertwining with $\partial/\partial w$, and unitriangular equivalence between uniformizing and formal jet evaluation. Combining a weighted B\'ezout inequality, a descending-column normal-basis dichotomy under separated weights, and the non-exactness of $\pi_E^*\omega_{E'}$ on smooth projective curves, we establish an elliptic curve inequality (Proposition~\ref{prop:curve-ineq}) for all irreducible curves on $E' \times \PP^m$ in both the non-torsion and origin-period configurations. Passing to a weighted blow-up $\widetilde{X} \to X$ of the canonical projective model, we combine the curve inequality with Kleiman's criterion, the Nakai--Moishezon criterion, Serre vanishing, and Ratliff--Rush stabilization to deduce jet surjectivity (Proposition~\ref{prop:jet-surj}) at all sufficiently large real levels $H$.
+
+Sections~\ref{sec:arith} and \ref{sec:analytic} execute the interpolation determinant method in the spirit of Laurent \cite{Laurent1991,Laurent1994}. Section~\ref{sec:arith} computes the asymptotic cardinality and linear moment of the weighted simplex $I_V(H)$, extracts a full-rank minor $\Delta_H \ne 0$ from the truncated formal evaluation matrix via invertible block-diagonal jet automorphisms $T^{(1)}$ and $T^{(2)}$, and derives an arithmetic lower bound on $\log|\Delta_H|/(M_H H)$ using Chebyshev's estimate for $\lcm(1,\dots,N)$. Section~\ref{sec:analytic} factors out the block-diagonal Toeplitz multiplier $\Phi_\lambda(z)^{d_H}$ before row expansion, expands the stripped theta-evaluation determinant $B_H$ in powers of the rational-approximation perturbations, and applies Cauchy's estimates, Schwarz's lemma, and a combinatorial fiber decomposition to obtain an analytic upper bound on $\log|\Delta_H|/(M_H H)$. Section~\ref{sec:closure} performs the non-circular six-step parameter selection, proves a strict gap between the lower and upper limits as $H \to \infty$ for every $\nu > e + 1$, and completes the proofs of Theorems~\ref{thm:cm} and \ref{thm:general}. Finally, Section~\ref{sec:optimality} shows that the threshold $\nu > 3$ in Theorem~\ref{thm:general} is structurally optimal for this determinant method.
+
+\section{Weierstrass Reduction, Formal Group, and Theta Coordinates}\label{sec:prelim}
+
+In this section we reduce the general Weierstrass curve~\eqref{eq:general-weierstrass} to an integral short Weierstrass model, construct the formal group coordinate and formal elliptic logarithm with weighted Cauchy majorants and tail bounds, record the Bosma--Lenstra projective addition law, and establish the analytic bounds for Weierstrass sigma and theta coordinates.
+
+\subsection{Reduction to an integral short Weierstrass model}\label{subsec:short-weierstrass}
+
+\begin{proposition}[Short Weierstrass reduction]\label{prop:short-weierstrass}
+Let $E/\QQ$ be a nonsingular elliptic curve given by~\eqref{eq:general-weierstrass} with Weierstrass invariants $b_2, c_4, c_6, \Delta \in \QQ$ ($\Delta \ne 0$), nonzero invariant differential $\omega_E = s \cdot \frac{dx}{2y + a_1 x + a_3}$ ($s \in \QQ^\times$), and period lattice $\Lambda \subset \CC$. Define
+\[
+    r_4 := -\frac{c_4}{48} \in \QQ, \qquad r_6 := -\frac{c_6}{864} \in \QQ, \qquad d := \den(r_4)\den(r_6) \in \ZZ_{\ge 1},
+\]
+and set $A := d^4 r_4$ and $B := d^6 r_6$. Then:
+\begin{enumerate}
+    \item $A, B \in \ZZ$ and $4A^3 + 27B^2 = -\frac{d^{12}\Delta}{16} \ne 0$, so the short Weierstrass curve
+    \begin{equation}\label{eq:short-weierstrass}
+        E' : Y^2 Z = X^3 + A X Z^2 + B Z^3, \qquad y^2 = x^3 + A x + B,
+    \end{equation}
+    is nonsingular over $\QQ$.
+    \item The rescaled lattice $L := d^{-1}\Lambda \subset \CC$ satisfies $g_2(L) = -4A$ and $g_3(L) = -4B$, hence is a period lattice for $E'$ with invariant differential $\omega_{E'} = \frac{dx}{2y}$.
+    \item The $\QQ$-rational isomorphism $\varphi : E \xrightarrow{\sim} E'$ defined on affine points by
+    \[
+        \varphi(x, y) := \Bigl(d^2\Bigl(x + \frac{b_2}{12}\Bigr),\; d^3\Bigl(y + \frac{a_1 x + a_3}{2}\Bigr)\Bigr), \qquad \varphi(O) := O,
+    \]
+    maps $E(\QQ)$ onto $E'(\QQ)$ and $E(F)$ onto $E'(F)$ for any subfield $F \subseteq \CC$, and intertwines the complex exponential maps: for every $w \in \CC$, setting $w' := d^{-1} s^{-1} w$, one has
+    \[
+        \exp_{E',\omega_{E'}}(w') = \varphi\bigl(\exp_{E,\omega_E}(w)\bigr).
+    \]
+    \item $E'$ has complex multiplication by an imaginary quadratic field $F \subseteq \CC$ if and only if $E$ does.
+    \item If $u \in \RR \setminus \{0\}$ and $u' := d^{-1} s^{-1} u$, then for every $\nu > 1$ the statement ``$|u - p/q| > q^{-\nu}$ for all sufficiently large $q$'' holds for every $\nu > \nu_0$ if and only if the corresponding statement holds for $u'$; in particular, $u$ is irrational if and only if $u'$ is irrational, and $\mu(u) = \mu(u')$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), writing $r_4 = \num(r_4)/\den(r_4)$ and $r_6 = \num(r_6)/\den(r_6)$ in lowest terms, we obtain
+\[
+    A = \den(r_4)^3 \den(r_6)^4 \num(r_4) \in \ZZ, \qquad B = \den(r_4)^6 \den(r_6)^5 \num(r_6) \in \ZZ.
+\]
+Using the standard identity $c_4^3 - c_6^2 = 1728\Delta$, we compute
+\[
+    4A^3 + 27B^2 = d^{12}\Bigl(4\Bigl(-\frac{c_4}{48}\Bigr)^3 + 27\Bigl(-\frac{c_6}{864}\Bigr)^2\Bigr) = d^{12}\Bigl(-\frac{c_4^3}{27648} + \frac{c_6^2}{27648}\Bigr) = -\frac{d^{12}\Delta}{16} \ne 0.
+\]
+
+For (2), the Eisenstein series $g_2$ and $g_3$ are homogeneous of weights $-4$ and $-6$ in the lattice, so
+\[
+    g_2(L) = g_2(d^{-1}\Lambda) = d^4 g_2(\Lambda) = d^4 \cdot \frac{c_4}{12} = -4 d^4 r_4 = -4A,
+\]
+and similarly $g_3(L) = d^6 g_3(\Lambda) = d^6 \cdot \frac{c_6}{216} = -4 d^6 r_6 = -4B$. By the Weierstrass differential equation $(\wp'_L)^2 = 4\wp_L^3 - g_2(L)\wp_L - g_3(L) = 4(\wp_L^3 + A\wp_L + B)$ \cite[Chapter VI, Proposition 3.6]{Silverman2009}, the map $w' \mapsto (\wp_L(w'), \frac{1}{2}\wp'_L(w'))$ parametrizes $E'(\CC)$ with invariant differential $\frac{dx}{2y}$.
+
+For (3), let $w \in \CC$, $z = s^{-1} w$, and $w' = d^{-1} z = d^{-1} s^{-1} w$. Clearly $w' \in L = d^{-1}\Lambda$ if and only if $z \in \Lambda$, in which case both sides equal $O$. If $z \notin \Lambda$, then by homogeneity of the Weierstrass functions,
+\[
+    \wp_L(w') = \wp_{d^{-1}\Lambda}(d^{-1} z) = d^2 \wp_\Lambda(z), \qquad \wp'_L(w') = \wp'_{d^{-1}\Lambda}(d^{-1} z) = d^3 \wp'_\Lambda(z).
+\]
+Substituting $x(z) = \wp_\Lambda(z) - \frac{b_2}{12}$ and $y(z) = \frac{1}{2}(\wp'_\Lambda(z) - a_1 x(z) - a_3)$ into the definition of $\varphi$ yields
+\[
+    \varphi\bigl(x(z), y(z)\bigr) = \Bigl(d^2 \wp_\Lambda(z),\; \frac{1}{2} d^3 \wp'_\Lambda(z)\Bigr) = \Bigl(\wp_L(w'),\; \frac{1}{2}\wp'_L(w')\Bigr) = \exp_{E',\omega_{E'}}(w').
+\]
+Since $\varphi$ is defined by affine linear polynomials with $\QQ$-coefficients and invertible over $\QQ$ (with inverse $(x', y') \mapsto (d^{-2}x' - \frac{b_2}{12},\, d^{-3}y' - \frac{a_1(d^{-2}x' - b_2/12) + a_3}{2})$), it maps $E(K_{\mathrm{f}})$ bijectively onto $E'(K_{\mathrm{f}})$ for any subfield $K_{\mathrm{f}} \subseteq \CC$.
+
+Part (4) is immediate because $\alpha (d^{-1}\Lambda) \subseteq d^{-1}\Lambda$ is equivalent to $\alpha \Lambda \subseteq \Lambda$.
+
+For (5), write $ds = a/b$ with $a \in \ZZ \setminus \{0\}$ and $b \in \ZZ_{\ge 1}$, so $u = (a/b) u'$. Suppose that for every $\nu' > \nu_0$ there exists $Q'(\nu')$ such that $|u' - p'/q'| > (q')^{-\nu'}$ for all $q' \ge Q'(\nu')$. Given any $\nu > \nu_0$, choose $\nu' \in (\nu_0, \nu)$. For any $(p, q) \in \ZZ \times \ZZ_{\ge 1}$,
+\[
+    \Bigl|u - \frac{p}{q}\Bigr| = \frac{|a|}{b}\Bigl|u' - \frac{bp}{aq}\Bigr|.
+\]
+Setting $p' := \operatorname{sgn}(a) b p$ and $q' := |a| q$, we have $q' \ge Q'(\nu')$ whenever $q \ge Q'(\nu')$, and hence
+\[
+    \Bigl|u - \frac{p}{q}\Bigr| > \frac{|a|}{b} (|a| q)^{-\nu'} = \frac{|a|^{1-\nu'}}{b} q^{-\nu'} > q^{-\nu}
+\]
+for all $q \ge \max\bigl(Q'(\nu'),\, (b |a|^{\nu'-1})^{1/(\nu - \nu')} + 1\bigr)$. By symmetry, the converse holds as well, and $\mu(u) = \mu(u')$ (matching Proposition~\ref{prop:mobius}).
+\end{proof}
+
+By Proposition~\ref{prop:short-weierstrass}, it suffices to prove Theorems~\ref{thm:cm} and \ref{thm:general} for an integral short Weierstrass curve $E' : y^2 = x^3 + Ax + B$ with $A, B \in \ZZ$, $4A^3 + 27B^2 \ne 0$, invariant differential $\omega_{E'} = \frac{dx}{2y}$, period lattice $L \subset \CC$, and nonzero real elliptic logarithm $u' \in \RR \setminus \{0\}$.
+
+\subsection{Formal group parametrization and formal elliptic logarithm}\label{subsec:formal-group}
+
+Following the formal group construction at infinity for Weierstrass curves \cite[Chapter IV, \S 1]{Silverman2009}, we introduce the local coordinates $z := -x/y$ and $w := -1/y$ at $O = [0:1:0] \in E'$. Dividing $y^2 = x^3 + Ax + B$ by $-y^3$ gives the formal-group curve equation
+\begin{equation}\label{eq:formal-group-eq}
+    w = z^3 + A z w^2 + B w^3.
+\end{equation}
+
+\begin{lemma}[Integral formal-group series and formal logarithm]\label{lem:formal-group-alg}
+Let $A, B \in \ZZ$.
+\begin{enumerate}
+    \item There exists a unique formal power series $w(z) = \sum_{n=0}^\infty a_n z^n \in z\ZZ[[z]]$ satisfying~\eqref{eq:formal-group-eq}. Its initial coefficients are $a_0 = a_1 = a_2 = 0$, $a_3 = 1$, $a_4 = a_5 = a_6 = 0$, and $a_7 = A$; in particular $w(z) \in z^3 + z^7\ZZ[[z]]$.
+    \item The power series
+    \[
+        \omega(z) := \bigl(1 - 2 A z w(z) - 3 B w(z)^2\bigr)^{-1}
+    \]
+    lies in $1 + z^4\ZZ[[z]]$ and satisfies the formal differential identity
+    \begin{equation}\label{eq:formal-diff-id}
+        \bigl(w(z) - z w'(z)\bigr)\bigl(1 - 2 A z w(z) - 3 B w(z)^2\bigr) = -2 w(z).
+    \end{equation}
+    \item The formal elliptic logarithm $\ell(z) := \int_0^z \omega(t)\,dt \in \QQ[[z]]$ satisfies $\ell'(z) = \omega(z)$ and has the expansion
+    \[
+        \ell(z) = z + \sum_{n=5}^\infty \frac{c_n}{n} z^n \qquad (c_n \in \ZZ).
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), define the integer sequence $(a_n)_{n \ge 0}$ recursively by $a_0 = a_1 = a_2 = 0$, $a_3 = 1$, and for $n \ge 0$,
+\begin{equation}\label{eq:w-recurrence}
+    a_{n+4} := A \sum_{i=0}^{n+3} a_i a_{n+3-i} + B \sum_{i=0}^{n+3} \sum_{\substack{0 \le j \le n+3-i \\ i + j \ge 1}} a_i a_j a_{n+4-i-j}.
+\end{equation}
+Because $a_0 = 0$, the condition $i + j \ge 1$ omits only the term $(i, j) = (0, 0)$ in $[z^{n+4}](w^3)$, which vanishes anyway since $a_0 = 0$. Every index appearing on the right-hand side of~\eqref{eq:w-recurrence} is at most $n + 3$, so the recursion is well-defined in $\ZZ$ and directly implies $w(z) = z^3 + A z w(z)^2 + B w(z)^3$ in $\ZZ[[z]]$. Since $a_0 = a_1 = a_2 = 0$, the first nonzero coefficient of $z w^2$ is at $z^7$ (with coefficient $a_3^2 = 1$), and the first nonzero coefficient of $w^3$ is at $z^9$ (with coefficient $a_3^3 = 1$); hence $a_4 = a_5 = a_6 = 0$ and $a_7 = A$. If $\widetilde{w}(z) = \sum \widetilde{a}_n z^n \in z\ZZ[[z]]$ is any other solution to~\eqref{eq:formal-group-eq} vanishing at $0$, then $\widetilde{a}_0 = 0$, and comparing coefficients of $z^n$ inductively forces $\widetilde{a}_1 = \widetilde{a}_2 = 0$, $\widetilde{a}_3 = 1$, and $\widetilde{a}_n = a_n$ for all $n \ge 4$.
+
+For (2), set $q(z) := 2 A z w(z) + 3 B w(z)^2$. Because $w(z) \in z^3 \ZZ[[z]]$, we have $z w(z) \in z^4 \ZZ[[z]]$ and $w(z)^2 \in z^6 \ZZ[[z]]$, so $q(z) \in z^4 \ZZ[[z]]$. Consequently $1 - q(z)$ is a unit in $\ZZ[[z]]$ with inverse $\omega(z) = \sum_{k=0}^\infty q(z)^k \in 1 + z^4 \ZZ[[z]]$. Differentiating~\eqref{eq:formal-group-eq} formally gives
+\[
+    w' = 3 z^2 + A w^2 + (2 A z w + 3 B w^2) w',
+\]
+so $w'(1 - 2 A z w - 3 B w^2) = 3 z^2 + A w^2$. Multiplying by $-z$ and adding $w(1 - 2 A z w - 3 B w^2)$ yields
+\begin{align*}
+    (w - z w')(1 - 2 A z w - 3 B w^2) &= w - 2 A z w^2 - 3 B w^3 - 3 z^3 - A z w^2 \\
+    &= w - 3(z^3 + A z w^2 + B w^3) = -2 w.
+\end{align*}
+
+For (3), write $\omega(z) = 1 + \sum_{k=4}^\infty c_{k+1} z^k$ with $c_{k+1} \in \ZZ$. Term-by-term integration gives $\ell(z) = z + \sum_{n=5}^\infty \frac{c_n}{n} z^n \in \QQ[[z]]$ with $\ell'(z) = \omega(z)$.
+\end{proof}
+
+We next establish weighted Cauchy majorants for $w(z)$, $\omega(z)$, and $\ell(z)$.
+
+\begin{lemma}[Weighted Cauchy majorants]\label{lem:formal-group-majorants}
+Let $A, B \in \ZZ$, and define the positive constants
+\begin{align*}
+    M_w &:= 16|A| + 256|B| + 16, & K_\omega &:= 2|A| + 48|B| + 1, \\
+    M_\ell &:= (K_\omega + 1) M_w, & r_E &:= \frac{1}{2 M_\ell}.
+\end{align*}
+Then for every integer $n \ge 0$:
+\begin{enumerate}
+    \item $|a_n| \le \dfrac{M_w^n}{M_w^2 (n + 1)^2} \le M_w^n$;
+    \item $|[z^n]\omega| \le M_\ell^n$ and $|[z^n]\ell| \le M_\ell^n$.
+\end{enumerate}
+In particular, $w(z)$, $\omega(z)$, and $\ell(z)$ converge absolutely and define holomorphic functions on the open disc $|z| < 2 r_E$.
+\end{lemma}
+
+\begin{proof}
+We first record the elementary convolution inequality
+\begin{equation}\label{eq:conv-ineq}
+    \sum_{i=0}^{k} \frac{1}{(i + 1)^2 (k - i + 1)^2} \le \frac{16}{(k + 2)^2} \qquad \text{for all } k \in \NN.
+\end{equation}
+To prove~\eqref{eq:conv-ineq}, split the sum into indices $0 \le i \le \lfloor k/2 \rfloor$ and $\lfloor k/2 \rfloor < i \le k$. For $i \le \lfloor k/2 \rfloor$, we have $k - i + 1 \ge \frac{k + 2}{2}$, so $(k - i + 1)^{-2} \le \frac{4}{(k + 2)^2}$; symmetrically, for $i > \lfloor k/2 \rfloor$, we have $i + 1 \ge \frac{k + 2}{2}$, so $(i + 1)^{-2} \le \frac{4}{(k + 2)^2}$. Using the elementary telescoping bound
+\[
+    \sum_{j=1}^{N} \frac{1}{j^2} \le 1 + \sum_{j=2}^{N} \frac{1}{j(j - 1)} = 1 + \Bigl(1 - \frac{1}{N}\Bigr) < 2,
+\]
+we obtain
+\begin{align*}
+    \sum_{i=0}^{k} \frac{1}{(i + 1)^2 (k - i + 1)^2} &\le \frac{4}{(k + 2)^2} \sum_{i=0}^{\lfloor k/2 \rfloor} \frac{1}{(i + 1)^2} + \frac{4}{(k + 2)^2} \sum_{i = \lfloor k/2 \rfloor + 1}^{k} \frac{1}{(k - i + 1)^2} \\
+    &\le \frac{8}{(k + 2)^2} + \frac{8}{(k + 2)^2} = \frac{16}{(k + 2)^2}.
+\end{align*}
+
+We now prove (1) by strong induction on $n \ge 0$. For $n \in \{0, 1, 2\}$, $a_n = 0$. For $n = 3$, since $M_w \ge 16$, we have
+\[
+    |a_3| = 1 \le \frac{M_w}{16} = \frac{M_w^3}{M_w^2 (3 + 1)^2}.
+\]
+Suppose now that $n \ge 4$ and that $|a_k| \le M_w^k / (M_w^2 (k + 1)^2)$ for all $0 \le k < n$. Because $a_0 = a_1 = a_2 = 0$, every nonzero term in the quadratic sum $\sum_{i=0}^{n-1} a_i a_{n-1-i}$ has $i \le n - 4 < n$ and $n - 1 - i \le n - 4 < n$, and every nonzero term in the cubic sum $\sum_{i+j+k=n} a_i a_j a_k$ has $i, j, k \le n - 6 < n$. Applying the induction hypothesis and~\eqref{eq:conv-ineq} (first with $k = n - 1$, then twice in succession for the cubic sum) gives
+\begin{align*}
+    \Bigl|\sum_{i=0}^{n-1} a_i a_{n-1-i}\Bigr|
+    &\le \frac{M_w^{n-1}}{M_w^4} \sum_{i=0}^{n-1} \frac{1}{(i + 1)^2 (n - i)^2}
+    \le \frac{16 M_w^{n-1}}{M_w^4 (n + 1)^2} = \frac{16}{M_w^3} \cdot \frac{M_w^n}{M_w^2 (n + 1)^2}, \\
+    \Bigl|\sum_{i+j+k=n} a_i a_j a_k\Bigr|
+    &\le \frac{M_w^n}{M_w^6} \sum_{r=0}^{n} \frac{1}{(n - r + 1)^2} \sum_{i=0}^{r} \frac{1}{(i + 1)^2 (r - i + 1)^2} \\
+    &\le \frac{16 M_w^n}{M_w^6} \sum_{r=0}^{n} \frac{1}{(n - r + 1)^2 (r + 2)^2}
+    \le \frac{16 M_w^n}{M_w^6} \sum_{r=0}^{n} \frac{1}{(n - r + 1)^2 (r + 1)^2} \\
+    &\le \frac{256 M_w^n}{M_w^6 (n + 2)^2} \le \frac{256}{M_w^4} \cdot \frac{M_w^n}{M_w^2 (n + 1)^2}.
+\end{align*}
+Substituting these two bounds into~\eqref{eq:w-recurrence} and using $M_w \ge 16|A| + 256|B| + 16 > 16|A| + 256|B|$ (together with $M_w \ge 16 \ge 1$) yields
+\[
+    |a_n| \le \Bigl(\frac{16|A|}{M_w^3} + \frac{256|B|}{M_w^4}\Bigr) \frac{M_w^n}{M_w^2 (n + 1)^2} \le \frac{16|A| + 256|B|}{M_w} \cdot \frac{M_w^n}{M_w^2 (n + 1)^2} \le \frac{M_w^n}{M_w^2 (n + 1)^2}.
+\]
+Since $M_w^2(n+1)^2 \ge 1$, this also gives $|a_n| \le M_w^n$.
+
+For (2), set $q(z) := 2 A z w(z) + 3 B w(z)^2 \in z^4 \ZZ[[z]]$. For every $n \ge 1$, applying part~(1) and~\eqref{eq:conv-ineq} gives
+\begin{align*}
+    \bigl|[z^n] q\bigr| &\le 2|A| |a_{n-1}| + 3|B| \sum_{i=0}^{n} |a_i| |a_{n-i}| \\
+    &\le 2|A| M_w^{n-1} + 3|B| \cdot \frac{16 M_w^n}{M_w^4 (n + 2)^2} \le (2|A| + 48|B|) M_w^n \le K_\omega M_w^n.
+\end{align*}
+From $\omega(z) = 1 + q(z) \omega(z)$ we have $[z^0]\omega = 1 \le M_\ell^0$ and $[z^n]\omega = \sum_{k=1}^n ([z^k]q) ([z^{n-k}]\omega)$ for $n \ge 1$. Assuming inductively that $|[z^j]\omega| \le (K_\omega + 1)^j M_w^j = M_\ell^j$ for $0 \le j < n$, we obtain
+\begin{align*}
+    \bigl|[z^n]\omega\bigr| &\le \sum_{k=1}^n K_\omega M_w^k \cdot (K_\omega + 1)^{n-k} M_w^{n-k} \\
+    &= M_w^n K_\omega \sum_{j=0}^{n-1} (K_\omega + 1)^j = M_w^n \bigl((K_\omega + 1)^n - 1\bigr) < (K_\omega + 1)^n M_w^n = M_\ell^n.
+\end{align*}
+Finally, for $n \ge 1$ we have $|[z^n]\ell| = |[z^{n-1}]\omega| / n \le M_\ell^{n-1} \le M_\ell^n$ (since $M_\ell \ge 1$), and $[z^0]\ell = 0 \le M_\ell^0$. Because $M_w \le M_\ell = (2r_E)^{-1}$, all three series converge absolutely on $|z| < 2 r_E$.
+\end{proof}
+
+\begin{lemma}[Uniformization and formal logarithm tail bound]\label{lem:formal-unif-tail}
+Let $A, B \in \ZZ$ with $4A^3 + 27B^2 \ne 0$, and let $L \subset \CC$ be a period lattice with $g_2(L) = -4A$ and $g_3(L) = -4B$.
+\begin{enumerate}
+    \item Let $0 < r \le r_E$ be small enough that $\ell(z) \notin L$ for all $0 < |z| < r$. Then on the punctured disc $0 < |z| < r$,
+    \begin{equation}\label{eq:formal-unif}
+        \wp_L\bigl(\ell(z)\bigr) = \frac{z}{w(z)}, \qquad \frac{1}{2}\wp'_L\bigl(\ell(z)\bigr) = -\frac{1}{w(z)}.
+    \end{equation}
+    \item For any $N \in \NN$, let $\tau_N(z) := -\sum_{k=N+1}^\infty ([z^k]\ell)\,z^k$ be the negative tail of $\ell(z)$ beyond degree $N$. If $\nu > 0$, $\kappa_0 > 0$, $w_i > 0$, and $N \in \NN$ satisfy $\kappa_0 w_i < N + 1$, then for every $z \in \CC$ with
+    \[
+        |z| \le \min\!\Bigl(\frac{1}{2},\; \frac{r_E}{4},\; \frac{r_E}{2} e^{-\nu / \kappa_0}\Bigr),
+    \]
+    one has
+    \begin{equation}\label{eq:tail-bound}
+        |\tau_N(z)| \le 2 e^{-\nu w_i}.
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), on the disc $|z| < r_E$ we have $|a_n| \le M_w^n \le M_\ell^n$, so for $0 < |z| < r_E$,
+\[
+    \Bigl|\frac{w(z)}{z^3} - 1\Bigr| \le \sum_{n=7}^\infty M_\ell^n |z|^{n-3} = \frac{M_\ell^7 |z|^4}{1 - M_\ell |z|} < \frac{M_\ell^3 (1/2)^4}{1/2} \quad \text{for } |z| < r \text{ small,}
+\]
+and in particular $w(z) \ne 0$ for $0 < |z| < r$ (shrinking $r$ if necessary; in fact once $\ell(z) \notin L$ on $0 < |z| < r$, the identity below extends analytically to the full punctured disc $0 < |z| < r$). Set $X(z) := z/w(z)$ and $Y(z) := -1/w(z)$ on $0 < |z| < r$. Dividing~\eqref{eq:formal-group-eq} by $w(z)^3$ gives $Y(z)^2 = X(z)^3 + A X(z) + B$. Differentiating $X(z) = z/w(z)$ and substituting the differential identity~\eqref{eq:formal-diff-id} yields
+\[
+    \frac{X'(z)}{2 Y(z)} = \frac{(w(z) - z w'(z))/w(z)^2}{-2/w(z)} = \frac{w(z) - z w'(z)}{-2 w(z)} = \frac{1}{1 - 2 A z w(z) - 3 B w(z)^2} = \omega(z) = \ell'(z).
+\]
+Because $\ell(0) = 0$ and $\ell'(0) = 1$, $\ell$ maps a small disc around $0$ biholomorphically onto a neighborhood of $0$ in $\CC$; let $\zeta = \ell(z)$ and $z = \ell^{-1}(\zeta)$. Then $f(\zeta) := X(\ell^{-1}(\zeta))$ satisfies $f'(\zeta) = X'(z)/\ell'(z) = 2 Y(z)$, hence
+\[
+    f'(\zeta)^2 = 4 Y(z)^2 = 4 f(\zeta)^3 + 4 A f(\zeta) + 4 B = 4 f(\zeta)^3 - g_2(L) f(\zeta) - g_3(L).
+\]
+Near $z = 0$, $w(z) = z^3(1 + O(z^4))$ and $\zeta = \ell(z) = z(1 + O(z^4))$, so $f(\zeta) = \zeta^{-2} + O(\zeta^2)$ and $f'(\zeta) = 2 Y(z) = -2 \zeta^{-3} + O(\zeta)$. Since $\wp_L(\zeta)$ satisfies the same autonomous differential equation with the same Laurent principal part $\zeta^{-2}$ at $\zeta = 0$ \cite[Chapter VI, Theorem 3.5]{Silverman2009}, uniqueness of Laurent solutions forces $f(\zeta) = \wp_L(\zeta)$ and $f'(\zeta) = \wp'_L(\zeta)$ near $0$, and hence by analytic continuation on the entire punctured disc $0 < |z| < r$.
+
+For (2), since $M_\ell = (2 r_E)^{-1}$ and $|z| \le r_E / 4$, we have $M_\ell |z| \le 1/8 < 1/2$, so $(1 - M_\ell |z|)^{-1} \le 2$. Moreover, $|z| \le \frac{r_E}{2} e^{-\nu/\kappa_0}$ implies $M_\ell |z| \le \frac{1}{4} e^{-\nu/\kappa_0} \le e^{-\nu/\kappa_0}$. Applying Lemma~\ref{lem:formal-group-majorants}(2) and summing the geometric series yields
+\[
+    |\tau_N(z)| \le \sum_{k=N+1}^\infty M_\ell^k |z|^k = \frac{(M_\ell |z|)^{N+1}}{1 - M_\ell |z|} \le 2 (M_\ell |z|)^{N+1} \le 2 e^{-\nu (N+1)/\kappa_0} \le 2 e^{-\nu w_i},
+\]
+where the last inequality uses $\kappa_0 w_i < N + 1$ and $\nu > 0$.
+\end{proof}
+
+\subsection{Bosma--Lenstra projective addition law and theta coordinates}\label{subsec:bosma-lenstra}
+
+To translate points on $E'$ in homogeneous coordinates without introducing denominators or base points along the formal neighborhood of the origin, we employ the symmetric bidegree-$(2,2)$ projective addition law of Bosma and Lenstra \cite{BosmaLenstra1995}. For any commutative ring $R$ and $A, B \in R$, define $F_0, F_1, F_2 \in R[X_1, Y_1, Z_1, X_2, Y_2, Z_2]$ by
+\begin{align*}
+    F_0 &= (X_1 Y_2 + X_2 Y_1)\bigl(Y_1 Y_2 - A(X_1 Z_2 + X_2 Z_1) - 3B Z_1 Z_2\bigr) \\
+        &\qquad - (Y_1 Z_2 + Y_2 Z_1)\bigl(A X_1 X_2 + 3B(X_1 Z_2 + X_2 Z_1) - A^2 Z_1 Z_2\bigr), \\
+    F_1 &= (3 X_1 X_2 + A Z_1 Z_2)\bigl(A X_1 X_2 + 3B(X_1 Z_2 + X_2 Z_1) - A^2 Z_1 Z_2\bigr) \\
+        &\qquad + \bigl(Y_1 Y_2 + A(X_1 Z_2 + X_2 Z_1) + 3B Z_1 Z_2\bigr)\bigl(Y_1 Y_2 - A(X_1 Z_2 + X_2 Z_1) - 3B Z_1 Z_2\bigr), \\
+    F_2 &= (Y_1 Z_2 + Y_2 Z_1)\bigl(Y_1 Y_2 + A(X_1 Z_2 + X_2 Z_1) + 3B Z_1 Z_2\bigr) \\
+        &\qquad + (X_1 Y_2 + X_2 Y_1)(3 X_1 X_2 + A Z_1 Z_2).
+\end{align*}
+
+\begin{proposition}[Algebraic properties of the Bosma--Lenstra law]\label{prop:bosma-lenstra-alg}
+Let $R$ be a commutative ring and $A, B \in R$.
+\begin{enumerate}
+    \item Each $F_k$ ($k \in \{0, 1, 2\}$) is symmetric in $(X_1, Y_1, Z_1)$ and $(X_2, Y_2, Z_2)$, and homogeneous of bidegree $(2, 2)$: for all $\lambda, \mu \in R$,
+    \[
+        F_k(\lambda X_1, \lambda Y_1, \lambda Z_1, \mu X_2, \mu Y_2, \mu Z_2) = \lambda^2 \mu^2 F_k(X_1, Y_1, Z_1, X_2, Y_2, Z_2).
+    \]
+    \item Evaluating at $(X_2, Y_2, Z_2) = (0, -1, 0)$ yields
+    \[
+        \bigl(F_0, F_1, F_2\bigr)\bigl((X_1, Y_1, Z_1),\, (0, -1, 0)\bigr) = Y_1 \cdot (X_1, Y_1, Z_1).
+    \]
+    \item If $(x_1, y_1)$ and $(x_2, y_2)$ lie on $y^2 = x^3 + Ax + B$, then $F_2((x_1, y_1, 1), (x_1, y_1, 1)) = 8 y_1^3$, and writing $Q_i = (x_i, y_i, 1)$,
+    \begin{align*}
+        (x_2 - x_1)^2 F_0(Q_1, Q_2) &= \bigl((y_2 - y_1)^2 - (x_1 + x_2)(x_2 - x_1)^2\bigr) F_2(Q_1, Q_2), \\
+        (x_2 - x_1)^3 F_1(Q_1, Q_2) &= \Bigl((y_2 - y_1)\bigl((x_1 + x_2)(x_2 - x_1)^2 - (y_2 - y_1)^2\bigr) \\
+        &\qquad + \bigl(x_1(y_2 - y_1) - y_1(x_2 - x_1)\bigr)(x_2 - x_1)^2\Bigr) F_2(Q_1, Q_2).
+    \end{align*}
+    In particular, whenever $Q_1, Q_2 \in E'(\CC)$ are affine points with $x_1 \ne x_2$ and $F_2(Q_1, Q_2) \ne 0$, or $Q_1 = Q_2$ with $y_1 \ne 0$, the projective triple $[F_0(Q_1, Q_2) : F_1(Q_1, Q_2) : F_2(Q_1, Q_2)]$ represents the group sum $Q_1 + Q_2 \in E'(\CC)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Symmetry and bidegree-$(2,2)$ homogeneity in~(1) follow immediately by inspection of the defining polynomials, since each monomial is a product of a symmetric factor of bidegree $(1,1)$ and another symmetric factor of bidegree $(1,1)$. For~(2), substituting $X_2 = Z_2 = 0$ and $Y_2 = -1$ gives
+\begin{align*}
+    F_0 &= (-X_1)(-Y_1) - (-Z_1)(0) = Y_1 X_1, \\
+    F_1 &= 0 + (-Y_1)(-Y_1) = Y_1^2, \\
+    F_2 &= (-Z_1)(-Y_1) + (-X_1)(0) = Y_1 Z_1.
+\end{align*}
+For~(3), substituting $(x_1, y_1, 1)$ into both arguments of $F_2$ gives
+\[
+    F_2(Q_1, Q_1) = 2 y_1 (y_1^2 + 2 A x_1 + 3 B) + 2 x_1 y_1 (3 x_1^2 + A) = 2 y_1\bigl(y_1^2 + 3(x_1^3 + A x_1 + B)\bigr) = 8 y_1^3
+\]
+upon using $y_1^2 = x_1^3 + A x_1 + B$. The two chord-and-tangent polynomial identities hold in the quotient ring $R[x_1, y_1, x_2, y_2]/(y_1^2 - x_1^3 - Ax_1 - B,\, y_2^2 - x_2^3 - Ax_2 - B)$ by direct algebraic expansion (see \cite[Theorem 2]{BosmaLenstra1995}): dividing by $(x_2 - x_1)^2 F_2(Q_1, Q_2)$ (respectively $(x_2 - x_1)^3 F_2(Q_1, Q_2)$) when $x_1 \ne x_2$ and $F_2(Q_1, Q_2) \ne 0$ recovers the standard affine addition formulas $x(Q_1 + Q_2) = \lambda^2 - x_1 - x_2$ and $y(Q_1 + Q_2) = \lambda(x_1 - x(Q_1 + Q_2)) - y_1$ with slope $\lambda = (y_2 - y_1)/(x_2 - x_1)$. By continuity on $E'(\CC) \times E'(\CC)$, the identity extends to $Q_1 = Q_2$ with $y_1 \ne 0$ (where $F_2(Q_1, Q_1) = 8 y_1^3 \ne 0$).
+\end{proof}
+
+Now let $\sigma_L : \CC \to \CC$ be the Weierstrass sigma function associated with the lattice $L$ \cite[Chapter 18, \S 1]{Lang1987}. Recall that $\sigma_L$ is an entire odd function of order $2$ with simple zeros precisely at the lattice points $\omega \in L$, satisfying $\sigma_L(w) = w + O(w^5)$ near $0$, and transforming under translation by $\omega \in L$ according to the quasi-periodicity law
+\begin{equation}\label{eq:sigma-quasi}
+    \sigma_L(w + \omega) = \psi(\omega)\, \exp\!\Bigl(\eta(\omega)\Bigl(w + \frac{\omega}{2}\Bigr)\Bigr) \sigma_L(w),
+\end{equation}
+where $\psi(\omega) \in \{\pm 1\}$ and $\eta : L \to \CC$ is the quasi-period homomorphism ($\eta(\omega_1 + \omega_2) = \eta(\omega_1) + \eta(\omega_2)$). Define the three global entire theta coordinates $\Theta_0, \Theta_1, \Theta_2 : \CC \to \CC$ by
+\[
+    \Theta_2(w) := \sigma_L(w)^3, \qquad \Theta_0(w) := \sigma_L(w)^3 \wp_L(w), \qquad \Theta_1(w) := \frac{1}{2} \sigma_L(w)^3 \wp'_L(w)
+\]
+for $w \notin L$, extended holomorphically to $w \in L$ by $\Theta_0(w) = \Theta_2(w) = 0$ and $\Theta_1(w) = -\sigma'_L(w)^3$.
+
+\begin{proposition}[Analytic factorization and theta coordinate bounds]\label{prop:bosma-lenstra}
+Let $A, B \in \ZZ$ with $4A^3 + 27B^2 \ne 0$, and let $L$ be the period lattice of $E' : Y^2 Z = X^3 + A X Z^2 + B Z^3$.
+\begin{enumerate}
+    \item The functions $\Theta_0, \Theta_1, \Theta_2$ are entire and have no common zeros in $\CC$. Moreover, there exist constants $C_\Theta \ge 1$, $c_\Theta > 0$, $c'_\Theta > 0$, and $c''_\Theta > 0$ depending only on $L$ such that for all $w \in \CC$,
+    \begin{equation}\label{eq:theta-bounds}
+        c'_\Theta e^{-c''_\Theta |w|^2} \le \max_{k \in \{0, 1, 2\}} |\Theta_k(w)| \le C_\Theta e^{c_\Theta |w|^2}.
+    \end{equation}
+    \item Let $Q = (X_1, Y_1, Z_1) \in E'(\CC)$ satisfy $Y_1 \ne 0$ and $Z_1 \ne 0$, and let $z_Q \in \CC \setminus L$ satisfy $\exp_{E'}(z_Q) = [X_1 : Y_1 : Z_1]$. Define the formal triple $R(z) := (z, -1, w(z)) \in \ZZ[[z]]^3$. Then for each $k \in \{0, 1, 2\}$, the power series $F_k(Q, R(z))$ converges absolutely on $|z| < 2 r_E$, has constant term $Y_1 (X_1, Y_1, Z_1)_k$, and admits the analytic factorization
+    \begin{equation}\label{eq:phi-factorization}
+        F_k\bigl(Q, R(z)\bigr) = \Phi_Q(z)\, \Theta_k\bigl(z_Q + \ell(z)\bigr) \qquad (|z| < r_E)
+    \end{equation}
+    for a holomorphic function $\Phi_Q$ on $|z| < r_E$ satisfying
+    \[
+        \Phi_Q(0) = \frac{Y_1 Z_1}{\sigma_L(z_Q)^3} \ne 0.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), near any lattice point $\omega \in L$, we have $\sigma_L(w) = \sigma'_L(\omega)(w - \omega) + O((w - \omega)^2)$ with $\sigma'_L(\omega) \ne 0$ (since $\sigma_L$ has simple zeros on $L$), while $\wp_L(w) = (w - \omega)^{-2} + O(1)$ and $\frac{1}{2}\wp'_L(w) = -(w - \omega)^{-3} + O(1)$. Hence $\Theta_2(w) = O((w-\omega)^3)$, $\Theta_0(w) = O(w-\omega)$, and $\Theta_1(w) = -\sigma'_L(\omega)^3 + O(w-\omega)$, so all three functions are entire and $\Theta_1(\omega) = -\sigma'_L(\omega)^3 \ne 0$. For $w \notin L$, $\Theta_2(w) = \sigma_L(w)^3 \ne 0$. Thus $\Theta_0, \Theta_1, \Theta_2$ have no common zeros in $\CC$.
+
+To prove~\eqref{eq:theta-bounds}, let $\mathcal{F} \subset \CC$ be a compact fundamental parallelogram for $L$ (chosen as the closure of $\{t_1 \omega_1 + t_2 \omega_2 : 0 \le t_1, t_2 \le 1\}$ for a $\ZZ$-basis $\omega_1, \omega_2$ of $L$). By compactness and the absence of common zeros, the continuous positive function $m(w) := \max_{k \in \{0,1,2\}} |\Theta_k(w)|$ attains a strictly positive minimum $m_0 > 0$ and a finite maximum $M_0 \ge 1$ on $\mathcal{F}$. Any $w \in \CC$ can be written as $w = w_0 + \omega$ with $w_0 \in \mathcal{F}$ and $\omega \in L$, where $|\omega| \le |w| + \operatorname{diam}(\mathcal{F})$. Because $\wp_L$ and $\wp'_L$ are $L$-periodic, the quasi-periodicity law~\eqref{eq:sigma-quasi} gives
+\[
+    \Theta_k(w_0 + \omega) = \psi(\omega)^3 \exp\!\Bigl(3\eta(\omega)\Bigl(w_0 + \frac{\omega}{2}\Bigr)\Bigr) \Theta_k(w_0) \qquad (k \in \{0, 1, 2\}).
+\]
+Since $\eta : L \to \CC$ is $\ZZ$-linear on the rank-$2$ lattice $L$, there is a constant $C_\eta > 0$ such that $|\eta(\omega)| \le C_\eta |\omega|$ for all $\omega \in L$. Thus
+\[
+    \Bigl|3 \eta(\omega)\Bigl(w_0 + \frac{\omega}{2}\Bigr)\Bigr| \le 3 C_\eta |\omega|\Bigl(\operatorname{diam}(\mathcal{F}) + \frac{|\omega|}{2}\Bigr) \le c_1 |w|^2 + c_2
+\]
+for constants $c_1, c_2 > 0$ depending only on $L$. Taking maxima over $k \in \{0, 1, 2\}$ yields
+\[
+    m_0 e^{-c_2} e^{-c_1 |w|^2} \le \max_{k \in \{0, 1, 2\}} |\Theta_k(w)| \le M_0 e^{c_2} e^{c_1 |w|^2}
+\]
+for all $w \in \CC$, establishing~\eqref{eq:theta-bounds}.
+
+For (2), since $R(z) = (z, -1, w(z))$ has constant term $(0, -1, 0)$ and $w(z)$ converges absolutely on $|z| < 2 r_E$ by Lemma~\ref{lem:formal-group-majorants}, each $F_k(Q, R(z))$ converges absolutely on $|z| < 2 r_E$ and has constant term $F_k(Q, (0, -1, 0)) = Y_1 (X_1, Y_1, Z_1)_k$ by Proposition~\ref{prop:bosma-lenstra-alg}(2). For $0 < |z| < r$ (with $r \le r_E$ small enough that $\ell(z) \notin L$, $z_Q + \ell(z) \notin L$, and $\wp_L(\ell(z)) \ne X_1/Z_1$), Lemma~\ref{lem:formal-unif-tail}(1) shows that
+\[
+    R(z) = -w(z) \cdot \Bigl(\wp_L\bigl(\ell(z)\bigr),\; \frac{1}{2}\wp'_L\bigl(\ell(z)\bigr),\; 1\Bigr),
+\]
+so $R(z)$ is a projective representative of $\exp_{E'}(\ell(z))$. By Proposition~\ref{prop:bosma-lenstra-alg}(1) and~(3), the projective point $[F_0(Q, R(z)) : F_1(Q, R(z)) : F_2(Q, R(z))]$ equals $\exp_{E'}(z_Q + \ell(z)) = [\Theta_0(z_Q + \ell(z)) : \Theta_1(z_Q + \ell(z)) : \Theta_2(z_Q + \ell(z))]$. By analytic continuation on the connected disc $|z| < r_E$, the cross-products
+\[
+    F_j(Q, R(z))\, \Theta_k\bigl(z_Q + \ell(z)\bigr) - F_k(Q, R(z))\, \Theta_j\bigl(z_Q + \ell(z)\bigr)
+\]
+vanish identically on $|z| < r_E$ for all $j, k \in \{0, 1, 2\}$. Because $\Theta_0, \Theta_1, \Theta_2$ have no common zeros in $\CC$, every point $z_0$ in the disc $|z| < r_E$ admits an index $k$ with $\Theta_k(z_Q + \ell(z_0)) \ne 0$, on a neighborhood of which $\Phi_Q(z) := F_k(Q, R(z))/\Theta_k(z_Q + \ell(z))$ is holomorphic and independent of $k$. These local quotients glue to a holomorphic function $\Phi_Q$ on $|z| < r_E$ satisfying~\eqref{eq:phi-factorization}. Evaluating~\eqref{eq:phi-factorization} for $k = 2$ at $z = 0$ gives $\Phi_Q(0) = F_2(Q, R(0)) / \Theta_2(z_Q) = Y_1 Z_1 / \sigma_L(z_Q)^3$, which is nonzero since $Y_1 \ne 0$, $Z_1 \ne 0$, and $z_Q \notin L$.
+\end{proof}
+
+\section{Point Grids, Height Growth, and Complex Multiplication}\label{sec:grids}
+
+In this section we construct the finite evaluation grids on the integral short Weierstrass curve $E' : y^2 = x^3 + Ax + B$ ($A, B \in \ZZ$, $4A^3 + 27B^2 \ne 0$) and establish the arithmetic height bounds, complex multiplication rationality, Weierstrass sigma lower bounds, and the dichotomy between non-torsion points and torsion points (origin periods). Throughout, $K_{\mathrm{f}}$ denotes $\QQ$ when $e = 2$ and the imaginary quadratic CM field $F \subset \CC$ when $e = 1$, with ring of integers $\OO_{K_{\mathrm{f}}}$ equal to $\ZZ$ or $\OO_F$ respectively.
+
+\subsection{Quadratic naive height bounds and integral projective representatives}\label{subsec:heights}
+
+For an algebraic number $\alpha \in K_{\mathrm{f}}$, let $H_1(\alpha)$ denote its absolute multiplicative Weil height, and for an affine point $P = (x(P), y(P)) \in E'(K_{\mathrm{f}})$, define the \emph{naive logarithmic height} $h_{\mathrm{naive}}(P) := \log H_1(x(P)) \ge 0$, with $h_{\mathrm{naive}}(O) := 0$. By the standard comparison of naive heights under the group law on an elliptic curve \cite[Chapter VIII, Theorem 6.2 and Proposition 9.3]{Silverman2009}, there exists a constant $C_h = C_h(E') \ge 0$ depending only on $A$ and $B$ such that the approximate parallelogram law
+\begin{equation}\label{eq:approx-parallelogram}
+    \bigl|h_{\mathrm{naive}}(P + Q) + h_{\mathrm{naive}}(P - Q) - 2\bigl(h_{\mathrm{naive}}(P) + h_{\mathrm{naive}}(Q)\bigr)\bigr| \le C_h
+\end{equation}
+holds for all $P, Q \in E'(K_{\mathrm{f}})$.
+
+\begin{lemma}[Quadratic growth of naive height]\label{lem:height-quad}
+Let $C_h \ge 0$ satisfy~\eqref{eq:approx-parallelogram} on $E'(K_{\mathrm{f}})$. Then:
+\begin{enumerate}
+    \item For every $P \in E'(K_{\mathrm{f}})$ and every integer $k \ge 0$,
+    \[
+        h_{\mathrm{naive}}\bigl((k + 1)P\bigr) - h_{\mathrm{naive}}(kP) \le (2k + 1)\, h_{\mathrm{naive}}(P) + k C_h.
+    \]
+    \item For every $P \in E'(K_{\mathrm{f}})$ and every integer $n \ge 0$,
+    \begin{equation}\label{eq:naive-height-mult}
+        h_{\mathrm{naive}}(nP) \le n^2 h_{\mathrm{naive}}(P) + \frac{n(n - 1)}{2} C_h \le n^2\Bigl(h_{\mathrm{naive}}(P) + \frac{C_h}{2}\Bigr).
+    \end{equation}
+    \item For all $P, Q \in E'(K_{\mathrm{f}})$ and all integers $j, k \ge 0$,
+    \begin{equation}\label{eq:naive-height-2d}
+        h_{\mathrm{naive}}(jP + kQ) \le 2\Bigl(j^2\Bigl(h_{\mathrm{naive}}(P) + \frac{C_h}{2}\Bigr) + k^2\Bigl(h_{\mathrm{naive}}(Q) + \frac{C_h}{2}\Bigr)\Bigr) + C_h.
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove~(1) by induction on $k \ge 0$. For $k = 0$, the inequality reduces to $h_{\mathrm{naive}}(P) - 0 \le h_{\mathrm{naive}}(P)$. Assuming~(1) holds for $k$, apply the upper bound in~\eqref{eq:approx-parallelogram} to the pair $((k + 1)P, P)$:
+\[
+    h_{\mathrm{naive}}\bigl((k + 2)P\bigr) + h_{\mathrm{naive}}(kP) \le 2 h_{\mathrm{naive}}\bigl((k + 1)P\bigr) + 2 h_{\mathrm{naive}}(P) + C_h.
+\]
+Rearranging gives
+\begin{align*}
+    h_{\mathrm{naive}}\bigl((k + 2)P\bigr) - h_{\mathrm{naive}}\bigl((k + 1)P\bigr)
+    &\le \Bigl(h_{\mathrm{naive}}\bigl((k + 1)P\bigr) - h_{\mathrm{naive}}(kP)\Bigr) + 2 h_{\mathrm{naive}}(P) + C_h \\
+    &\le \bigl((2k + 1) h_{\mathrm{naive}}(P) + k C_h\bigr) + 2 h_{\mathrm{naive}}(P) + C_h \\
+    &= \bigl(2(k + 1) + 1\bigr) h_{\mathrm{naive}}(P) + (k + 1) C_h,
+\end{align*}
+completing the induction.
+
+Part~(2) follows by summing~(1) over $k = 0, 1, \dots, n - 1$ (using $h_{\mathrm{naive}}(O) = 0$, $\sum_{k=0}^{n-1} (2k + 1) = n^2$, and $\sum_{k=0}^{n-1} k = \frac{n(n-1)}{2}$), and noting $\frac{n(n-1)}{2} \le \frac{n^2}{2}$ since $C_h \ge 0$.
+
+For~(3), since $h_{\mathrm{naive}}(jP - kQ) \ge 0$, the upper bound in~\eqref{eq:approx-parallelogram} applied to $(jP, kQ)$ gives
+\[
+    h_{\mathrm{naive}}(jP + kQ) \le h_{\mathrm{naive}}(jP + kQ) + h_{\mathrm{naive}}(jP - kQ) \le 2 h_{\mathrm{naive}}(jP) + 2 h_{\mathrm{naive}}(kQ) + C_h.
+\]
+Applying~\eqref{eq:naive-height-mult} to $jP$ and $kQ$ yields~\eqref{eq:naive-height-2d}.
+\end{proof}
+
+\begin{lemma}[Integral projective representatives]\label{lem:integral-rep}
+Let $P = (x, y) \in E'(K_{\mathrm{f}})$ be an affine point. There exists a triple $(X, Y, Z) \in \OO_{K_{\mathrm{f}}}^3$ with $Z \ne 0$ representing $P$ in $\PP^2$ (that is, $X/Z = x$ and $Y/Z = y$) such that
+\begin{equation}\label{eq:integral-rep-bound}
+    \max\bigl(|X|, |Y|, |Z|\bigr) \le (1 + |A| + |B|)\, e^{4 h_{\mathrm{naive}}(P)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $K_{\mathrm{f}}$ is either $\QQ$ or an imaginary quadratic field, $K_{\mathrm{f}}$ has a unique archimedean place (up to complex conjugation), with local degree $d_\infty = [K_{\mathrm{f}} : \QQ] \in \{1, 2\}$. Consider the fractional ideal denominator $\mathfrak{d}_x := \{a \in \OO_{K_{\mathrm{f}}} : a x \in \OO_{K_{\mathrm{f}}}\}$ of $x$, and let $n \in \ZZ_{\ge 1}$ be the positive rational integer $n := \den(x)$ if $K_{\mathrm{f}} = \QQ$, or $n := N_{K_{\mathrm{f}}/\QQ}(\mathfrak{d}_x)$ if $K_{\mathrm{f}} = F$. In both cases $n x \in \OO_{K_{\mathrm{f}}}$. By the product formula defining the absolute Weil height $H_1(x)$, we have
+\[
+    H_1(x)^{d_\infty} = \max\bigl(1, |x|\bigr)^{d_\infty} \prod_{\mathfrak{p}} \max\bigl(1, |x|_{\mathfrak{p}}\bigr)^{[K_{\mathrm{f}, \mathfrak{p}} : \QQ_p]} = \max\bigl(1, |x|\bigr)^{d_\infty} N_{K_{\mathrm{f}}/\QQ}(\mathfrak{d}_x),
+\]
+so $n \le H_1(x)^{d_\infty} \le e^{2 h_{\mathrm{naive}}(P)}$ and $|nx| = n |x| \le H_1(x)^{d_\infty} \le e^{2 h_{\mathrm{naive}}(P)}$ (since $d_\infty \le 2$ and $\max(1, |x|) \le \max(1, |x|)^{d_\infty}$).
+
+Now multiply the Weierstrass equation $y^2 = x^3 + Ax + B$ by $n^4$:
+\[
+    (n^2 y)^2 = n (nx)^3 + A n^3 (nx) + B n^4.
+\]
+Since $n \in \ZZ$, $A, B \in \ZZ$, and $nx \in \OO_{K_{\mathrm{f}}}$, the right-hand side belongs to $\OO_{K_{\mathrm{f}}}$. Because $\OO_{K_{\mathrm{f}}}$ is integrally closed in $K_{\mathrm{f}}$, the element $n^2 y \in K_{\mathrm{f}}$ lies in $\OO_{K_{\mathrm{f}}}$. Define
+\[
+    X := n^2 x, \qquad Y := n^2 y, \qquad Z := n^2.
+\]
+Then $(X, Y, Z) \in \OO_{K_{\mathrm{f}}}^3$ with $Z = n^2 \ne 0$, and $X/Z = x$, $Y/Z = y$. Letting $M := \max(n, |nx|) \le e^{2 h_{\mathrm{naive}}(P)}$, we have $|Z| = n^2 \le M^2$, $|X| = n |nx| \le M^2$, and
+\[
+    |Y|^2 = \bigl|n (nx)^3 + A n^3 (nx) + B n^4\bigr| \le (1 + |A| + |B|) M^4 \le (1 + |A| + |B|)^2 M^4,
+\]
+whence $|Y| \le (1 + |A| + |B|) M^2$. Since $M^2 \le e^{4 h_{\mathrm{naive}}(P)}$ and $1 + |A| + |B| \ge 1$, this establishes~\eqref{eq:integral-rep-bound}.
+\end{proof}
+
+\subsection{Complex multiplication arithmetic and rationality}\label{subsec:cm-rationality}
+
+Assume now that $E'$ has complex multiplication by an imaginary quadratic field $F \subset \CC$, so that there exists $\alpha \in F \setminus \RR$ satisfying $\alpha L \subseteq L$.
+
+\begin{lemma}[CM integrality, norm bound, and rationality]\label{lem:cm-rationality}
+Let $E'/\QQ$ have period lattice $L \subset \CC$, and let $\alpha \in F \setminus \RR$ satisfy $\alpha L \subseteq L$.
+\begin{enumerate}
+    \item The multiplier $\alpha$ is an algebraic integer ($\alpha \in \OO_F$).
+    \item Every nonzero element $\beta \in \OO_F$ satisfies $|\beta| \ge 1$.
+    \item There exist coprime polynomials $p_\alpha, q_\alpha \in F[T]$ such that $\wp_L(\alpha z) = p_\alpha(\wp_L(z)) / q_\alpha(\wp_L(z))$ as meromorphic functions on $\CC$. In particular, if $u' \in \CC$ satisfies $\exp_{E'}(u') \in E'(F)$, then $\exp_{E'}(\alpha u') \in E'(F)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), fix a $\ZZ$-basis $(\omega_1, \omega_2)$ of $L$. Since $\alpha L \subseteq L$, there exists a $2 \times 2$ integer matrix $M_\alpha \in M_2(\ZZ)$ such that $\alpha (\omega_1, \omega_2)^T = M_\alpha (\omega_1, \omega_2)^T$. The characteristic polynomial $\det(T I_2 - M_\alpha) \in \ZZ[T]$ is monic of degree $2$ and vanishes at $\alpha$, so $\alpha \in \OO_F$.
+
+For (2), if $\beta \in \OO_F \setminus \{0\}$, then its complex conjugate $\overline{\beta}$ is the other Galois conjugate of $\beta$ over $\QQ$ (since $F$ is imaginary quadratic), so the field norm $N_{F/\QQ}(\beta) = \beta \overline{\beta} = |\beta|^2$ is a nonzero rational integer. Hence $|\beta|^2 \ge 1$, giving $|\beta| \ge 1$.
+
+For (3), the meromorphic function $z \mapsto \wp_L(\alpha z)$ is even (since $\wp_L$ is even) and $L$-periodic (since $\alpha L \subseteq L$). By the structure theorem for even elliptic functions \cite[Chapter 1, \S 2]{Lang1987}, there exist coprime polynomials $p_\alpha, q_\alpha \in \CC[T]$ (with $q_\alpha$ monic) such that $\wp_L(\alpha z) = p_\alpha(\wp_L(z)) / q_\alpha(\wp_L(z))$. Let $\tau \in \operatorname{Aut}(\CC/F)$ be any field automorphism of $\CC$ fixing $F$. Because $E'$ is defined over $\QQ$, the Laurent series expansion of $\wp_L(z)$ at $z = 0$ has coefficients in $\QQ$ (determined recursively from $g_2(L) = -4A$ and $g_3(L) = -4B$). Consequently, the Laurent series of $\wp_L(\alpha z)$ at $z = 0$ has coefficients in $F$, hence is invariant under $\tau$. Applying $\tau$ to the formal Laurent identity $q_\alpha(\wp_L(z)) \wp_L(\alpha z) = p_\alpha(\wp_L(z))$ shows that $p_\alpha^\tau / q_\alpha^\tau = p_\alpha / q_\alpha$; uniqueness of coprime representation with $q_\alpha$ monic forces $p_\alpha^\tau = p_\alpha$ and $q_\alpha^\tau = q_\alpha$ for every $\tau \in \operatorname{Aut}(\CC/F)$, so $p_\alpha, q_\alpha \in F[T]$.
+
+Differentiating $\wp_L(\alpha z) = (p_\alpha / q_\alpha)(\wp_L(z))$ with respect to $z$ gives
+\[
+    \frac{1}{2}\wp'_L(\alpha z) = \alpha^{-1} \Bigl(\frac{p_\alpha}{q_\alpha}\Bigr)'\bigl(\wp_L(z)\bigr) \cdot \frac{1}{2}\wp'_L(z),
+\]
+which is a rational function of $(\wp_L(z), \frac{1}{2}\wp'_L(z))$ with coefficients in $F$. Now let $u' \in \CC$ satisfy $\exp_{E'}(u') \in E'(F)$. If $\alpha u' \in L$, then $\exp_{E'}(\alpha u') = O \in E'(F)$. If $\alpha u' \notin L$, then $u' \notin L$ (as $\alpha L \subseteq L$), so $x_0 = \wp_L(u') \in F$ and $y_0 = \frac{1}{2}\wp'_L(u') \in F$, and $q_\alpha(x_0) \ne 0$ because $\wp_L(\alpha u')$ is finite. Evaluating the rational expressions above at $z = u'$ shows that $(\wp_L(\alpha u'), \frac{1}{2}\wp'_L(\alpha u')) \in E'(F)$.
+\end{proof}
+
+\subsection{Non-torsion evaluation grids}\label{subsec:non-torsion-grid}
+
+Fix $u' \in \RR \setminus \{0\}$ with $P' = \exp_{E'}(u') \in E'(K_{\mathrm{f}})$. We first treat the case where $P'$ has infinite order in $E'(K_{\mathrm{f}})$, meaning $n u' \notin L$ for all $n \in \ZZ_{\ge 1}$.
+
+\begin{proposition}[Non-torsion evaluation grids]\label{prop:non-torsion-grid}
+Assume $n u' \notin L$ for all $n \in \ZZ_{\ge 1}$, and let $L_{\mathrm{grid}} \in \ZZ_{\ge 2}$. Define the multiplier grid $\Lambda_{\mathrm{grid}} \subset \OO_{K_{\mathrm{f}}}$ of cardinality $K$ by:
+\begin{itemize}
+    \item for $e = 2$ ($K_{\mathrm{f}} = \QQ$): $\Lambda_{\mathrm{grid}} := \{1, 2, \dots, L_{\mathrm{grid}}\}$, with $K := L_{\mathrm{grid}}$;
+    \item for $e = 1$ ($K_{\mathrm{f}} = F$, with $\alpha \in \OO_F \setminus \RR$ satisfying $\alpha L \subseteq L$): $\Lambda_{\mathrm{grid}} := \{j + k\alpha : 1 \le j, k \le L_{\mathrm{grid}}\}$, with $K := L_{\mathrm{grid}}^2$.
+\end{itemize}
+For each $\lambda \in \Lambda_{\mathrm{grid}}$, set $z_\lambda := \lambda u' \in \CC$ and $Q_\lambda := \exp_{E'}(z_\lambda)$. Then there exist positive constants $c_\tau, C_0, C_1, C_2, c_3, C_4, C_\Phi, c_\Phi$ depending only on $(E', u', \alpha)$ (and independent of $L_{\mathrm{grid}}$ and $K$) such that:
+\begin{enumerate}
+    \item The points $\{Q_\lambda : \lambda \in \Lambda_{\mathrm{grid}}\}$ are pairwise distinct affine points of $E'(K_{\mathrm{f}})$, and every $Q_\lambda$ satisfies $y(Q_\lambda) \ne 0$ (in particular $z_\lambda \notin L$ and $Q_\lambda \notin E'[2]$).
+    \item For every $\lambda \in \Lambda_{\mathrm{grid}}$, $|\lambda| \le c_\tau K^{e/2}$ and $|z_\lambda| \le C_0 K^{e/2}$.
+    \item Each $Q_\lambda$ admits an integral projective representative $(X_\lambda, Y_\lambda, Z_\lambda) \in \OO_{K_{\mathrm{f}}}^3$ with $Y_\lambda \ne 0$, $Z_\lambda \ne 0$, and
+    \[
+        \max\bigl(|X_\lambda|, |Y_\lambda|, |Z_\lambda|\bigr) \le C_1 e^{C_2 K^e}.
+    \]
+    \item For every $\lambda \in \Lambda_{\mathrm{grid}}$, the Weierstrass sigma value and Bosma--Lenstra factorization constant satisfy
+    \[
+        |\sigma_L(z_\lambda)| \ge c_3 e^{-C_4 K^e} \qquad \text{and} \qquad |\Phi_{Q_\lambda}(0)| = \Bigl|\frac{Y_\lambda Z_\lambda}{\sigma_L(z_\lambda)^3}\Bigr| \le C_\Phi e^{c_\Phi K^e},
+    \]
+    where $C_\Phi := \max(1, C_1^2 c_3^{-3})$ and $c_\Phi := 2 C_2 + 3 C_4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), consider first $e = 2$. For $1 \le j < j' \le L_{\mathrm{grid}}$, we have $(j' - j) u' \notin L$, so $Q_{j'} \ne Q_j$; similarly $j u' \notin L$ so $Q_j \ne O$, and $2 j u' \notin L$ so $2 Q_j \ne O$, which means $y(Q_j) \ne 0$ on $y^2 = x^3 + Ax + B$. Consider next $e = 1$, and set $Q' := \exp_{E'}(\alpha u') \in E'(F)$ (by Lemma~\ref{lem:cm-rationality}(3)), so $Q_{j + k\alpha} = j P' + k Q' \in E'(F)$. Since $\alpha \notin \RR$, $1$ and $\alpha$ are $\RR$-linearly independent, so the elements $j + k\alpha$ ($1 \le j, k \le L_{\mathrm{grid}}$) are pairwise distinct in $\OO_F$. Suppose $\lambda_1, \lambda_2 \in \Lambda_{\mathrm{grid}}$ satisfied $Q_{\lambda_1} = Q_{\lambda_2}$, i.e., $(\lambda_1 - \lambda_2) u' \in L$. Setting $\beta := \lambda_1 - \lambda_2 \in \OO_F$, we have $\overline{\beta} L \subseteq L$ as well (because $L$ is invariant under $\alpha$ and hence under the minimal polynomial $T^2 - \operatorname{Tr}(\alpha) T + N(\alpha)$ of $\alpha$, so $\overline{\alpha} = \operatorname{Tr}(\alpha) - \alpha$ also maps $L$ into $L$). Multiplying $\beta u' \in L$ by $\overline{\beta}$ yields $N_{F/\QQ}(\beta) u' = (\overline{\beta}\beta) u' \in L$. Since $n u' \notin L$ for all $n \in \ZZ_{\ge 1}$, this forces $N_{F/\QQ}(\beta) = 0$, hence $\beta = 0$ and $\lambda_1 = \lambda_2$. By the same norm argument applied to $\beta = \lambda \ne 0$ and $\beta = 2\lambda \ne 0$, we obtain $z_\lambda \notin L$ and $2 z_\lambda \notin L$, so $Q_\lambda$ is affine with $y(Q_\lambda) \ne 0$.
+
+For (2), when $e = 2$ we have $|\lambda| \le L_{\mathrm{grid}} = K = K^{e/2}$, so $c_\tau := 1$ works; when $e = 1$ we have $|j + k\alpha| \le (1 + |\alpha|) L_{\mathrm{grid}} = (1 + |\alpha|) K^{1/2} = (1 + |\alpha|) K^{e/2}$, so $c_\tau := 1 + |\alpha|$ works. Setting $C_0 := c_\tau |u'|$ gives $|z_\lambda| = |\lambda||u'| \le C_0 K^{e/2}$.
+
+For (3), in the case $e = 2$, Lemma~\ref{lem:height-quad}(2) gives $h_{\mathrm{naive}}(j P') \le j^2(h_{\mathrm{naive}}(P') + C_h/2) \le K^2(h_{\mathrm{naive}}(P') + C_h/2)$. In the case $e = 1$, Lemma~\ref{lem:height-quad}(3) gives
+\[
+    h_{\mathrm{naive}}(j P' + k Q') \le 2 L_{\mathrm{grid}}^2 \bigl(h_{\mathrm{naive}}(P') + h_{\mathrm{naive}}(Q') + C_h\bigr) + C_h \le K \cdot \bigl(2 h_{\mathrm{naive}}(P') + 2 h_{\mathrm{naive}}(Q') + 3 C_h\bigr).
+\]
+In both cases there is a constant $C'_h > 0$ depending only on $(E', P', Q')$ such that $h_{\mathrm{naive}}(Q_\lambda) \le C'_h K^e$ for all $\lambda \in \Lambda_{\mathrm{grid}}$. Applying Lemma~\ref{lem:integral-rep} yields $(X_\lambda, Y_\lambda, Z_\lambda) \in \OO_{K_{\mathrm{f}}}^3$ with $Z_\lambda \ne 0$, $Y_\lambda \ne 0$ (as $y(Q_\lambda) \ne 0$), and $\max(|X_\lambda|, |Y_\lambda|, |Z_\lambda|) \le C_1 e^{C_2 K^e}$, where $C_1 := 1 + |A| + |B|$ and $C_2 := 4 C'_h$.
+
+For (4), recall that for $z_\lambda \notin L$,
+\[
+    \Theta_0(z_\lambda) = \frac{X_\lambda}{Z_\lambda} \sigma_L(z_\lambda)^3, \qquad \Theta_1(z_\lambda) = \frac{Y_\lambda}{Z_\lambda} \sigma_L(z_\lambda)^3, \qquad \Theta_2(z_\lambda) = \sigma_L(z_\lambda)^3.
+\]
+Hence
+\[
+    \max_{k \in \{0, 1, 2\}} |\Theta_k(z_\lambda)| = \frac{\max(|X_\lambda|, |Y_\lambda|, |Z_\lambda|)}{|Z_\lambda|} |\sigma_L(z_\lambda)|^3.
+\]
+Because $Z_\lambda \in \OO_{K_{\mathrm{f}}} \setminus \{0\}$, we have $|Z_\lambda| \ge 1$ (directly for $\ZZ$, and by Lemma~\ref{lem:cm-rationality}(2) for $\OO_F$). Combining this with the lower bound in~\eqref{eq:theta-bounds} and the upper bounds $|z_\lambda| \le C_0 K^{e/2}$ and $\max(|X_\lambda|, |Y_\lambda|, |Z_\lambda|) \le C_1 e^{C_2 K^e}$ gives
+\[
+    |\sigma_L(z_\lambda)|^3 \ge \frac{c'_\Theta e^{-c''_\Theta |z_\lambda|^2}}{\max(|X_\lambda|, |Y_\lambda|, |Z_\lambda|)} \ge \frac{c'_\Theta}{C_1} e^{-(C_2 + c''_\Theta C_0^2) K^e}.
+\]
+Taking cube roots gives $|\sigma_L(z_\lambda)| \ge c_3 e^{-C_4 K^e}$ with $c_3 := (c'_\Theta / C_1)^{1/3} > 0$ and $C_4 := \frac{1}{3}(C_2 + c''_\Theta C_0^2) > 0$. Finally, Proposition~\ref{prop:bosma-lenstra}(2) gives
+\[
+    |\Phi_{Q_\lambda}(0)| = \frac{|Y_\lambda| |Z_\lambda|}{|\sigma_L(z_\lambda)|^3} \le \frac{C_1^2 e^{2 C_2 K^e}}{c_3^3 e^{-3 C_4 K^e}} \le C_\Phi e^{c_\Phi K^e}. \qedhere
+\]
+\end{proof}
+
+\subsection{The torsion (origin-period) regime}\label{subsec:origin-period}
+
+Suppose now that $P' = \exp_{E'}(u')$ is a torsion point of $E'(K_{\mathrm{f}})$: there exists an integer $N \in \ZZ_{\ge 1}$ such that $\omega := N u' \in L \setminus \{0\}$. Since $N \in \ZZ_{\ge 1}$, Proposition~\ref{prop:short-weierstrass}(5) (and Proposition~\ref{prop:mobius}) shows that proving $| \omega - p/q | > q^{-\nu}$ for all sufficiently large $q$ for every $\nu > e + 1$ implies the corresponding statement for $u'$, with $\mu(u') = \mu(\omega)$. We therefore work directly with the nonzero real period $\omega \in L \cap (\RR \setminus \{0\})$.
+
+\begin{proposition}[Origin-period evaluation grids and native formal coordinates]\label{prop:origin-period}
+Let $\omega \in L \cap (\RR \setminus \{0\})$, and let $\Lambda_{\mathrm{grid}} \subset \OO_{K_{\mathrm{f}}}$ be the same multiplier grid of cardinality $K$ as in Proposition~\ref{prop:non-torsion-grid} ($K = L_{\mathrm{grid}}$ for $e = 2$, $K = L_{\mathrm{grid}}^2$ for $e = 1$), with $z_\lambda := \lambda \omega \in L$ for all $\lambda \in \Lambda_{\mathrm{grid}}$. Define the native formal coordinate triple at $O = [0 : 1 : 0] \in E'$ by
+\begin{equation}\label{eq:native-origin-coords}
+    F_{0,O}(z) := -z, \qquad F_{1,O}(z) := 1, \qquad F_{2,O}(z) := -w(z),
+\end{equation}
+lying in $\ZZ[[z]]^3$ with constant term $(0, 1, 0)$. Then:
+\begin{enumerate}
+    \item The periods $\{z_\lambda : \lambda \in \Lambda_{\mathrm{grid}}\}$ are pairwise distinct elements of $L$ satisfying $|\lambda| \le c_\tau K^{e/2}$ and $|z_\lambda| \le C_0 K^{e/2}$ (with $C_0 := c_\tau |\omega|$).
+    \item For every $\lambda \in \Lambda_{\mathrm{grid}}$ and $k \in \{0, 1, 2\}$,
+    \begin{equation}\label{eq:origin-phi-factor}
+        F_{k,O}(z) = \Phi_{O,\lambda}(z)\, \Theta_k\bigl(z_\lambda + \ell(z)\bigr) \qquad (|z| < r_E),
+    \end{equation}
+    where $\Phi_{O,\lambda}(z) := \Theta_1(z_\lambda + \ell(z))^{-1}$ is holomorphic on $|z| < r_E$ (shrinking $r_E$ if necessary so $\Theta_1(z_\lambda + \ell(z)) \ne 0$ on $|z| < r_E$, which holds uniformly in $\lambda$ by $L$-quasi-periodicity of $\Theta_1$) and satisfies
+    \[
+        \Phi_{O,\lambda}(0) = -\frac{1}{\sigma'_L(z_\lambda)^3} \ne 0.
+    \]
+    \item There exist positive constants $c_3, C_4, C_\Phi, c_\Phi$ depending only on $(E', \omega, \alpha)$ (and independent of $K$) such that for every $\lambda \in \Lambda_{\mathrm{grid}}$,
+    \[
+        |\sigma'_L(z_\lambda)| \ge c_3 e^{-C_4 K^e} \qquad \text{and} \qquad |\Phi_{O,\lambda}(0)| \le C_\Phi e^{c_\Phi K^e}.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), since $\omega \in L$ and $\OO_{K_{\mathrm{f}}} L \subseteq L$ (trivial for $\ZZ$, and by $\alpha L \subseteq L$ for $\OO_F$), we have $z_\lambda = \lambda \omega \in L$ for all $\lambda \in \Lambda_{\mathrm{grid}}$. Distinctness of $z_\lambda$ follows immediately from $\omega \ne 0$ and distinctness of $\lambda \in \Lambda_{\mathrm{grid}}$, and the bounds $|\lambda| \le c_\tau K^{e/2}$, $|z_\lambda| \le C_0 K^{e/2}$ follow exactly as in Proposition~\ref{prop:non-torsion-grid}(2).
+
+For (2), because $z_\lambda \in L$, $\wp_L$ and $\wp'_L$ are $L$-periodic, so for $0 < |z| < r$ (with $\ell(z) \notin L$) Lemma~\ref{lem:formal-unif-tail}(1) gives
+\[
+    \frac{\Theta_0(z_\lambda + \ell(z))}{\Theta_1(z_\lambda + \ell(z))} = \frac{\wp_L(\ell(z))}{\frac{1}{2}\wp'_L(\ell(z))} = \frac{z/w(z)}{-1/w(z)} = -z = F_{0,O}(z),
+\]
+\[
+    \frac{\Theta_2(z_\lambda + \ell(z))}{\Theta_1(z_\lambda + \ell(z))} = \frac{1}{\frac{1}{2}\wp'_L(\ell(z))} = -w(z) = F_{2,O}(z),
+\]
+and $\Theta_1(z_\lambda + \ell(z)) / \Theta_1(z_\lambda + \ell(z)) = 1 = F_{1,O}(z)$. Since $\Theta_1(z_\lambda + w) = \psi(z_\lambda)^3 \exp(3\eta(z_\lambda)(w + z_\lambda/2)) \Theta_1(w)$ by~\eqref{eq:sigma-quasi}, the zeros of $\Theta_1(z_\lambda + \ell(z))$ are independent of $\lambda \in \Lambda_{\mathrm{grid}}$ and coincide with the zeros of $\Theta_1(\ell(z))$, which does not vanish at $z = 0$ since $\Theta_1(0) = -\sigma'_L(0)^3 = -1$. Thus $\Phi_{O,\lambda}(z) = \Theta_1(z_\lambda + \ell(z))^{-1}$ is holomorphic on a disc $|z| < r'_E$ independent of $\lambda$ (replacing $r_E$ by $\min(r_E, r'_E)$ if needed), and~\eqref{eq:origin-phi-factor} holds identically with $\Phi_{O,\lambda}(0) = \Theta_1(z_\lambda)^{-1} = -\sigma'_L(z_\lambda)^{-3}$.
+
+For (3), evaluating~\eqref{eq:theta-bounds} at $w = z_\lambda \in L$ (where $\Theta_0(z_\lambda) = \Theta_2(z_\lambda) = 0$) gives
+\[
+    |\sigma'_L(z_\lambda)|^3 = |\Theta_1(z_\lambda)| = \max_{k \in \{0, 1, 2\}} |\Theta_k(z_\lambda)| \ge c'_\Theta e^{-c''_\Theta |z_\lambda|^2} \ge c'_\Theta e^{-c''_\Theta C_0^2 K^e}.
+\]
+Setting $c_3 := (c'_\Theta)^{1/3}$, $C_4 := \frac{1}{3} c''_\Theta C_0^2$, $C_\Phi := \max(1, c_3^{-3})$, and $c_\Phi := 3 C_4$ yields both inequalities.
+\end{proof}
+
+\noindent\emph{Remark.}
+In the origin-period regime, all $K$ evaluation points map to $O \in E'$, while their affine coordinates $\lambda \omega$ remain pairwise distinct. To apply the affine polar section space $S_W(H) \subset \CC[E^\circ][X_1, \dots, X_m]$ in Section~\ref{sec:jets} uniformly to both regimes, we choose any fixed non-$2$-torsion point $P_0 = (x_0, y_0) \in E^\circ(\CC)$ (with $y_0 \ne 0$) and observe that translation by $P_0$ on $E'$ induces an isomorphism of jet spaces between $O$ and $P_0$ (realized algebraically in homogeneous coordinates by the Bosma--Lenstra polynomials $F_k(P_0, (-z, 1, -w(z)))$). On the affine coordinates, the $K$ centres lie on a single line in $\{P_0\} \times \PP^m$, which is controlled in Proposition~\ref{prop:curve-ineq} by requiring $m \ge 2$ and the separated-weight condition $2 K \theta w_1 \le w_m$.
+
+\section{Elliptic Polar Section Spaces, Curve Inequality, and Blow-Up Jet Surjectivity}\label{sec:jets}
+
+This section develops the geometric surjectivity criterion on $E' \times \PP^m$ that replaces classical zero estimates in the interpolation determinant method. Throughout this section we work over $\CC$ on the nonsingular short Weierstrass curve $E' : y^2 = x^3 + Ax + B$ ($4A^3 + 27B^2 \ne 0$) with affine coordinate ring $\CC[E^\circ] = \CC[x,y]/(y^2 - x^3 - Ax - B)$, where $E^\circ := E' \setminus \{O\}$. Fix integers $m \ge 1$ (with $m \ge 2$ in the origin-period configuration) and $K \ge 1$, positive rational source weights $w_0, w_1, \dots, w_m > 0$ with $w_1 \le w_2 \le \dots \le w_m$, a rational parameter $\theta \in (0, 1)$, and positive rational jet weights $v_0 > 0$ and $v_i := w_i / \theta$ ($1 \le i \le m$).
+
+\subsection{Weighted polar section spaces}\label{subsec:polar-space}
+
+Because $y^2 - (x^3 + Ax + B)$ is monic of degree $2$ in $y$, every element $u \in \CC[E^\circ]$ admits a unique representation in normal form
+\[
+    u = p(x) + q(x) y \qquad \bigl(p, q \in \CC[x]\bigr).
+\]
+Its \emph{polar weight} (equal to the order of its pole at $O \in E'$, with $\mathrm{pw}(0) := 0$) is defined by
+\[
+    \mathrm{pw}(p + qy) := \max\!\bigl(2\deg p,\; 2\deg q + 3\bigr),
+\]
+where by convention $2\deg 0 := 0$ and the second term $2\deg q + 3$ is omitted when $q = 0$. Since $x$ has a double pole at $O$ and $y$ has a triple pole at $O$, the pole orders of $p(x)$ (even) and $q(x)y$ (odd) are always distinct whenever both are nonzero; hence $\mathrm{pw}$ is a discrete valuation degree on $\CC[E^\circ]$:
+\[
+    \mathrm{pw}(u + v) \le \max\bigl(\mathrm{pw}(u), \mathrm{pw}(v)\bigr), \qquad \mathrm{pw}(c \cdot u) = \mathrm{pw}(u) \quad (c \in \CC^\times), \qquad \mathrm{pw}(uv) = \mathrm{pw}(u) + \mathrm{pw}(v)
+\]
+for all nonzero $u, v \in \CC[E^\circ]$.
+
+For any real level $H \ge 0$, define the \emph{weighted polar section space} $S_W(H) \subset \CC[E^\circ][X_1, \dots, X_m]$ to be the $\CC$-vector space of polynomials $P = \sum_{d \in \NN^m} c_d X^d$ ($c_d \in \CC[E^\circ]$) such that whenever $c_d \ne 0$,
+\[
+    w_0\, \mathrm{pw}(c_d) + \sum_{i=1}^m w_i d_i \le H.
+\]
+Let $B_{\mathrm{pol}}(D) := \{(a_0, b) \in \NN \times \{0, 1\} : 2 a_0 + 3 b \le D\}$ for $D \in \NN$, and let $\Delta_w(H) := \{d \in \NN^m : \sum_{i=1}^m w_i d_i \le H\}$.
+
+\begin{lemma}[Basis and dimension asymptotic of $S_W(H)$]\label{lem:polar-dim}
+Let $D \in \NN$ and $H \ge 0$.
+\begin{enumerate}
+    \item $|B_{\mathrm{pol}}(0)| = 1$, and $|B_{\mathrm{pol}}(D)| = D$ for every integer $D \ge 1$.
+    \item The monomials
+    \[
+        x^{a_0} y^b X^d, \qquad d \in \Delta_w(H), \quad (a_0, b) \in B_{\mathrm{pol}}\!\Bigl(\Bigl\lfloor \frac{H - \sum_{i=1}^m w_i d_i}{w_0} \Bigr\rfloor\Bigr),
+    \]
+    form a $\CC$-basis of $S_W(H)$. Consequently,
+    \begin{equation}\label{eq:dim-SW-sum}
+        \dim_\CC S_W(H) = \sum_{d \in \Delta_w(H)} \max\!\Bigl(1,\; \Bigl\lfloor \frac{H - \sum_{i=1}^m w_i d_i}{w_0} \Bigr\rfloor\Bigr).
+    \end{equation}
+    \item As $H \to \infty$ (with $m, w_0, w_1, \dots, w_m$ fixed),
+    \begin{equation}\label{eq:dim-SW-asymp}
+        \dim_\CC S_W(H) = \frac{H^{m+1}}{(m + 1)!\, w_0 \prod_{i=1}^m w_i} + O(H^m).
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), when $D = 0$ the only solution to $2a_0 + 3b \le 0$ is $(0, 0)$. For $D = 1$, the only solution is $(0, 0)$; for $D = 2$, the solutions are $(0, 0)$ and $(1, 0)$. For $D \ge 3$, the solutions with $b = 0$ are $a_0 \in \{0, 1, \dots, \lfloor D/2 \rfloor\}$ (count $\lfloor D/2 \rfloor + 1$) and the solutions with $b = 1$ are $a_0 \in \{0, 1, \dots, \lfloor (D-3)/2 \rfloor\}$ (count $\lfloor (D-3)/2 \rfloor + 1$). Writing $D = 2k$ or $D = 2k + 1$ ($k \ge 1$) gives $(k + 1) + (k - 1) = 2k = D$ in the even case and $(k + 1) + k = 2k + 1 = D$ in the odd case.
+
+For (2), by uniqueness of the normal form $p(x) + q(x)y$ in $\CC[E^\circ]$, the monomials $x^{a_0} y^b$ ($a_0 \in \NN$, $b \in \{0, 1\}$) form a $\CC$-basis of $\CC[E^\circ]$, and $\mathrm{pw}(x^{a_0} y^b) = 2a_0 + 3b$. Because the distinct basis monomials $x^{a_0} y^b$ have pairwise distinct polar weights (as $2a_0$ is even and $2a_0 + 3$ is odd), a linear combination $\sum c_{a_0, b} x^{a_0} y^b$ has polar weight $\le D$ if and only if every nonzero term satisfies $2a_0 + 3b \le D$. Applying this to each coefficient $c_d$ of $P = \sum_d c_d X^d \in S_W(H)$ yields the stated basis and~\eqref{eq:dim-SW-sum} via part~(1).
+
+For (3), note that for every $d \in \Delta_w(H)$,
+\[
+    \frac{H - \sum_{i=1}^m w_i d_i}{w_0} - 1 \le \max\!\Bigl(1,\; \Bigl\lfloor \frac{H - \sum_{i=1}^m w_i d_i}{w_0} \Bigr\rfloor\Bigr) \le \frac{H - \sum_{i=1}^m w_i d_i}{w_0} + 1.
+\]
+Furthermore, associating to each $d \in \NN^m$ the unit cube $Q_d := d + [0, 1)^m$ gives, for any $y \in Q_d$, the inequality $\sum_{i=1}^m w_i d_i \le \sum_{i=1}^m w_i y_i \le \sum_{i=1}^m w_i d_i + W_{\mathrm{sum}}$, where $W_{\mathrm{sum}} := \sum_{i=1}^m w_i$. Therefore
+\[
+    \int_{\substack{y \in \RR_{\ge 0}^m \\ \sum w_i y_i \le H}} \Bigl(H - \sum_{i=1}^m w_i y_i\Bigr)\, dy \le \sum_{d \in \Delta_w(H)} \Bigl(H - \sum_{i=1}^m w_i d_i\Bigr) \le \int_{\substack{y \in \RR_{\ge 0}^m \\ \sum w_i y_i \le H + W_{\mathrm{sum}}}} \Bigl(H + W_{\mathrm{sum}} - \sum_{i=1}^m w_i y_i\Bigr)\, dy.
+\]
+Changing variables $u_i = w_i y_i / T$ on the continuous simplex $\{y \in \RR_{\ge 0}^m : \sum_{i=1}^m w_i y_i \le T\}$ yields
+\[
+    \int_{\substack{y \in \RR_{\ge 0}^m \\ \sum w_i y_i \le T}} \Bigl(T - \sum_{i=1}^m w_i y_i\Bigr)\, dy = \frac{T^{m+1}}{\prod_{i=1}^m w_i} \int_{\Delta_m} \Bigl(1 - \sum_{i=1}^m u_i\Bigr)\, du = \frac{T^{m+1}}{(m + 1)!\, \prod_{i=1}^m w_i},
+\]
+since $\int_{\Delta_m} (1 - \sum u_i)\,du = \Vol(\Delta_{m+1}) = \frac{1}{(m+1)!}$. Substituting $T = H$ and $T = H + W_{\mathrm{sum}}$, dividing by $w_0$, and noting $|\Delta_w(H)| = O(H^m)$ gives~\eqref{eq:dim-SW-asymp}.
+\end{proof}
+
+\subsection{The global invariant frame and formal-to-uniformizing equivalence}\label{subsec:invariant-frame}
+
+Define the $\CC$-linear derivation $\delta : \CC[E^\circ] \to \CC[E^\circ]$ dual to $\omega_{E'} = \frac{dx}{2y}$ by setting
+\[
+    \delta(x) := 2 y, \qquad \delta(y) := 3 x^2 + A.
+\]
+Extending $\delta$ coefficientwise to $\CC[E^\circ][X_1, \dots, X_m]$, we define the \emph{global invariant frame} $D_0, \dots, D_m$ on this algebra by
+\[
+    D_0 := \delta + \sum_{i=1}^m \frac{\partial}{\partial X_i}, \qquad D_i := \frac{\partial}{\partial X_i} \qquad (1 \le i \le m).
+\]
+For a multi-index $\gamma = (\gamma_0, \gamma_1, \dots, \gamma_m) \in \NN \times \NN^m$, write $D^\gamma := D_0^{\gamma_0} D_1^{\gamma_1} \cdots D_m^{\gamma_m}$ and define its \emph{$V$-jet cost}
+\[
+    \cost_V(\gamma) := v_0 \gamma_0 + \sum_{i=1}^m v_i \gamma_i.
+\]
+For any real $H \ge 0$, let $I_V(H) := \{(t, \alpha) \in \NN \times \NN^m : v_0 t + \sum_{i=1}^m v_i \alpha_i \le H\}$.
+
+\begin{proposition}[Global invariant frame and signed polar weight bound]\label{prop:invariant-frame}
+The operators $D_0, D_1, \dots, D_m$ satisfy:
+\begin{enumerate}
+    \item $\delta$ is a well-defined $\CC$-derivation on $\CC[E^\circ]$, and $[D_a, D_b] = 0$ for all $0 \le a, b \le m$.
+    \item For every $u \in \CC[E^\circ]$, $\mathrm{pw}(\delta(u)) \le \mathrm{pw}(u) + 1$.
+    \item \emph{Signed polar weight bound:} For every $H \ge 0$, every $P \in S_W(H)$, and every $\gamma = (\gamma_0, \gamma_1, \dots, \gamma_m) \in \NN \times \NN^m$,
+    \begin{equation}\label{eq:signed-polar-bound}
+        D^\gamma P \in S_W\!\Bigl(H + w_0 \gamma_0 - \sum_{i=1}^m w_i \gamma_i\Bigr) \subseteq S_W\!\Bigl(H + \frac{w_0}{v_0} \cost_V(\gamma)\Bigr).
+    \end{equation}
+    \item \emph{Analytic intertwining:} For any $z_0 \in \CC \setminus L$, any $c = (c_1, \dots, c_m) \in \CC^m$, and any $P \in \CC[E^\circ][X_1, \dots, X_m]$, define the holomorphic pullback near $(0, 0) \in \CC \times \CC^m$ by
+    \[
+        f_P(\zeta, \xi_1, \dots, \xi_m) := P\Bigl(\wp_L(z_0 + \zeta),\, \frac{1}{2}\wp'_L(z_0 + \zeta),\, c_1 + \zeta + \xi_1, \dots, c_m + \zeta + \xi_m\Bigr).
+    \]
+    Then for every $(t, \alpha) \in \NN \times \NN^m$,
+    \begin{equation}\label{eq:analytic-intertwining}
+        \bigl(D_0^t D^\alpha P\bigr)\Bigl(\wp_L(z_0),\, \frac{1}{2}\wp'_L(z_0),\, c_1, \dots, c_m\Bigr) = \left.\frac{\partial^{t + |\alpha|} f_P}{\partial \zeta^t \, \partial \xi^\alpha}\right|_{(0, 0)}.
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), the derivation $\widetilde{\delta} := 2y\frac{\partial}{\partial x} + (3x^2 + A)\frac{\partial}{\partial y}$ on $\CC[x, y]$ satisfies
+\[
+    \widetilde{\delta}(y^2 - x^3 - Ax - B) = 2y(3x^2 + A) - (3x^2 + A)(2y) = 0,
+\]
+so it preserves the ideal $(y^2 - x^3 - Ax - B)$ and descends to a derivation $\delta$ on $\CC[E^\circ]$. Because $\delta$ acts solely on coefficients in $\CC[E^\circ]$ while $\partial/\partial X_i$ acts solely on the polynomial variables $X_i$, $\delta$ commutes with every $\partial/\partial X_i$, and the partial derivatives commute pairwise; hence $[D_a, D_b] = 0$.
+
+For (2), write $u = p(x) + q(x) y$ in normal form. Using the Leibniz rule and $y^2 = x^3 + Ax + B$, we compute
+\[
+    \delta(p + qy) = \bigl(2 q'(x)(x^3 + Ax + B) + q(x)(3x^2 + A)\bigr) + \bigl(2 p'(x)\bigr) y.
+\]
+If $p \ne 0$, then $\deg(2 p') \le \deg p - 1$ (or $p' = 0$), so $2\deg(2p') + 3 \le 2\deg p + 1 \le \mathrm{pw}(u) + 1$. If $q \ne 0$, then $\deg(2q'(x^3 + Ax + B) + q(3x^2 + A)) \le \deg q + 2$, so twice its degree is at most $2\deg q + 4 = (2\deg q + 3) + 1 \le \mathrm{pw}(u) + 1$. Thus $\mathrm{pw}(\delta(u)) \le \mathrm{pw}(u) + 1$.
+
+For (3), let $P = \sum_d c_d X^d \in S_W(H)$. For each $1 \le i \le m$, $D_i P = \sum_d d_i c_d X^{d - e_i}$, and every nonzero term has $w_0 \mathrm{pw}(c_d) + \sum_j w_j (d - e_i)_j = w_0 \mathrm{pw}(c_d) + \sum_j w_j d_j - w_i \le H - w_i$; hence $D_i$ maps $S_W(H)$ into $S_W(H - w_i)$ (where $S_W(H') = \{0\}$ for $H' < 0$). Similarly, $\delta P = \sum_d \delta(c_d) X^d$ satisfies $w_0 \mathrm{pw}(\delta(c_d)) + \sum_j w_j d_j \le w_0(\mathrm{pw}(c_d) + 1) + \sum_j w_j d_j \le H + w_0$ by part~(2), while $D_i P \in S_W(H - w_i) \subseteq S_W(H + w_0)$. Therefore $D_0 = \delta + \sum_{i=1}^m D_i$ maps $S_W(H)$ into $S_W(H + w_0)$. Iterating $D_0$ ($\gamma_0$ times) and $D_i$ ($\gamma_i$ times) yields $D^\gamma P \in S_W(H + w_0\gamma_0 - \sum_{i=1}^m w_i\gamma_i)$. Since $w_i > 0$ and $v_0 \gamma_0 \le \cost_V(\gamma)$, we have $w_0 \gamma_0 - \sum_{i=1}^m w_i \gamma_i \le w_0 \gamma_0 \le \frac{w_0}{v_0} \cost_V(\gamma)$, giving~\eqref{eq:signed-polar-bound}.
+
+For (4), differentiating the Weierstrass equation $(\frac{1}{2}\wp'_L)^2 = \wp_L^3 + A\wp_L + B$ yields $\frac{1}{2}\wp''_L = 3\wp_L^2 + A$. Thus the holomorphic curve $\zeta \mapsto (\wp_L(z_0 + \zeta), \frac{1}{2}\wp'_L(z_0 + \zeta))$ satisfies $\frac{d}{d\zeta}\wp_L = 2(\frac{1}{2}\wp'_L)$ and $\frac{d}{d\zeta}(\frac{1}{2}\wp'_L) = 3\wp_L^2 + A$. By the multivariable chain rule, for any $Q \in \CC[E^\circ][X_1, \dots, X_m]$,
+\[
+    \frac{\partial f_Q}{\partial \zeta} = f_{D_0 Q}, \qquad \frac{\partial f_Q}{\partial \xi_i} = f_{D_i Q} \qquad (1 \le i \le m).
+\]
+Induction on $t + |\alpha|$ followed by evaluation at $(\zeta, \xi) = (0, 0)$ yields~\eqref{eq:analytic-intertwining}.
+\end{proof}
+
+\begin{lemma}[Formal-to-uniformizing reparametrization equivalence]\label{lem:formal-unif-equiv}
+Let $\ell(z) = z + \sum_{n=5}^\infty \frac{c_n}{n} z^n \in \QQ[[z]]$ be the formal elliptic logarithm of Lemma~\ref{lem:formal-group-alg}. For any integer $T \ge 0$, the $(T + 1) \times (T + 1)$ transition matrix $U^{(T)}$ with entries
+\[
+    U^{(T)}_{t, k} := [z^t]\bigl(\ell(z)^k\bigr) \qquad (0 \le t, k \le T)
+\]
+is lower-triangular with diagonal entries $U^{(T)}_{t, t} = 1$, hence invertible. Consequently, for any finite set of centres $\{(Q_\lambda, c_\lambda)\}_{\lambda \in \Lambda_{\mathrm{grid}}} \subset E^\circ(\CC) \times \CC^m$ and any level $H \ge 0$, the uniformizing jet evaluation map
+\[
+    \mathrm{ev}^{\mathrm{unif}}_H : S_W(H) \longrightarrow \CC^{K \times I_V(H)}, \qquad P \longmapsto \Bigl((D_0^t D^\alpha P)(Q_\lambda, c_\lambda)\Bigr)_{\lambda \in \Lambda_{\mathrm{grid}},\; (t, \alpha) \in I_V(H)},
+\]
+is surjective if and only if the formal $z$-jet evaluation map
+\[
+    \mathrm{ev}^{\mathrm{formal}}_H : S_W(H) \longrightarrow \CC^{K \times I_V(H)}, \qquad P \longmapsto \Bigl([z^t \xi^\alpha] f_P\bigl(\ell(z), \xi\bigr)\Bigr)_{\lambda \in \Lambda_{\mathrm{grid}},\; (t, \alpha) \in I_V(H)},
+\]
+is surjective.
+\end{lemma}
+
+\begin{proof}
+Since $\ell(z) = z(1 + O(z^4))$, we have $\ell(z)^k = z^k(1 + O(z^4))$ for every $k \ge 0$. Thus $[z^t](\ell(z)^k) = 0$ whenever $t < k$, and $[z^t](\ell(z)^t) = 1$. Hence $U^{(T)}$ is lower-triangular with $1$'s on the diagonal, so $\det U^{(T)} = 1$.
+
+Now for any fixed centre $\lambda \in \Lambda_{\mathrm{grid}}$ and any $\alpha \in \NN^m$ with $\sum_{i=1}^m v_i \alpha_i \le H$, the set of $t \in \NN$ such that $(t, \alpha) \in I_V(H)$ is an initial interval $\{0, 1, \dots, T_\alpha\}$, where $T_\alpha := \lfloor (H - \sum_{i=1}^m v_i \alpha_i) / v_0 \rfloor$. By Proposition~\ref{prop:invariant-frame}(4), the Taylor expansion of $f_P(\zeta, \xi)$ at $(0, 0)$ is $\sum_{k, \alpha} \frac{1}{k! \alpha!} (D_0^k D^\alpha P)(Q_\lambda, c_\lambda) \zeta^k \xi^\alpha$. Substituting $\zeta = \ell(z)$ and extracting $[z^t \xi^\alpha]$ yields
+\[
+    [z^t \xi^\alpha] f_P\bigl(\ell(z), \xi\bigr) = \sum_{k=0}^t U^{(T_\alpha)}_{t, k} \cdot \frac{1}{k! \alpha!} (D_0^k D^\alpha P)(Q_\lambda, c_\lambda) \qquad (0 \le t \le T_\alpha).
+\]
+Thus $\mathrm{ev}^{\mathrm{formal}}_H$ is obtained from $\mathrm{ev}^{\mathrm{unif}}_H$ by post-composing with a block-diagonal automorphism of $\CC^{K \times I_V(H)}$ whose $(\lambda, \alpha)$-block is $U^{(T_\alpha)}$ multiplied on the right by the invertible diagonal matrix $\operatorname{diag}((k! \alpha!)^{-1})_{0 \le k \le T_\alpha}$. Therefore $\mathrm{ev}^{\mathrm{unif}}_H$ is surjective if and only if $\mathrm{ev}^{\mathrm{formal}}_H$ is surjective.
+\end{proof}
+
+\subsection{Weighted B\'ezout bound, normal-basis dichotomy, and non-exactness of $\pi_E^*\omega_{E'}$}\label{subsec:normal-basis}
+
+Embed $E' \times \mathbb{A}^m$ as an open dense subset of the smooth projective variety $X := E' \times (\PP^1)^m$. Let $H_0 := \pi_E^* \OO_{E'}(O)$ denote the pullback of the degree-$1$ point class on $E'$, and let $H_1, \dots, H_m$ denote the pullbacks of the hyperplane classes $\OO_{\PP^1}(1)$ from the $m$ projective line factors. Define the nef $\QQ$-Cartier divisor
+\[
+    D_W := \frac{1}{w_0} H_0 + \sum_{i=1}^m \frac{1}{w_i} H_i
+\]
+on $X$. For every $H \ge 0$, every polynomial $P \in S_W(H)$ has pole order at most $H/w_0$ along $O \times (\PP^1)^m$ and degree at most $H/w_i$ in $X_i$, so $S_W(H) \subseteq H^0(X, \OO_X(\lfloor H D_W \rfloor))$. For an irreducible closed subvariety $Z \subseteq X$ of dimension $d \ge 1$, its \emph{$W$-weighted degree} is
+\[
+    d_W(Z) := \int_Z D_W^d = \int_Z \Bigl(\frac{H_0}{w_0} + \sum_{i=1}^m \frac{H_i}{w_i}\Bigr)^d.
+\]
+
+\begin{lemma}[Weighted B\'ezout bound]\label{lem:weighted-bezout}
+Let $Z \subseteq X = E' \times (\PP^1)^m$ be an irreducible closed subvariety of dimension $d \ge 1$ and codimension $c = m + 1 - d \ge 1$. Suppose $f_1, \dots, f_c \in S_W(N)$ are sections whose common zero locus contains $Z$ as an irreducible component of codimension $c$. Then the multidegree components $d_B(Z) := \int_Z \prod_{b \in B} H_b$ ($B \subseteq \{0, 1, \dots, m\}$, $|B| = d$) satisfy
+\begin{equation}\label{eq:weighted-bezout}
+    \sum_{\substack{B \subseteq \{0, \dots, m\} \\ |B| = d}} \frac{d_B(Z)}{\prod_{b \in B} w_b} \le \frac{(m + 1)!\, N^c}{\prod_{a=0}^m w_a}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $D_W$ is a sum of pullbacks of ample divisors from the factors of $X = E' \times (\PP^1)^m$, $D_W$ is nef (in fact ample) on $X$. Each section $f_r \in S_W(N)$ defines an effective divisor in the linear system $|N D_W|$ (after clearing denominators of $N D_W$). By the refined B\'ezout inequality in intersection theory \cite[Chapter 8 and Example 8.4.6]{Fulton1998}, intersecting $c$ effective divisors in $|N D_W|$ bounds the $D_W$-degree of any codimension-$c$ irreducible component $Z$ of their common intersection by
+\[
+    \int_Z D_W^d \le \int_X (N D_W)^c \cdot D_W^d = N^c \int_X D_W^{m+1}.
+\]
+Because $H_0^2 = 0$ on $E'$ (as $\dim E' = 1$) and $H_i^2 = 0$ on $\PP^1$, the only nonvanishing term in the multinomial expansion of $D_W^{m+1}$ is the square-free product $(m+1)! \frac{H_0 H_1 \cdots H_m}{\prod_{a=0}^m w_a}$, whose integral over $X$ equals $\frac{(m+1)!}{\prod_{a=0}^m w_a}$ since $\deg \OO_{E'}(O) = 1$ and $\deg \OO_{\PP^1}(1) = 1$. On the left-hand side, expanding $D_W^d$ and using $H_a^2 = 0$ gives
+\[
+    \int_Z D_W^d = d! \sum_{\substack{B \subseteq \{0, \dots, m\} \\ |B| = d}} \frac{d_B(Z)}{\prod_{b \in B} w_b} \ge \sum_{\substack{B \subseteq \{0, \dots, m\} \\ |B| = d}} \frac{d_B(Z)}{\prod_{b \in B} w_b},
+\]
+yielding~\eqref{eq:weighted-bezout}.
+\end{proof}
+
+Next, consider a smooth general point $p \in Z \cap (E^\circ \times \mathbb{A}^m)$ of an irreducible subvariety $Z \subseteq X$ of codimension $c \ge 1$ and dimension $d = m + 1 - c \ge 1$. In the global coframe $(\pi_E^*\omega_{E'}, dX_1, \dots, dX_m)$ of $E^\circ \times \mathbb{A}^m$, the conormal space $N^*_{Z, p} \subset T^*_p(E^\circ \times \mathbb{A}^m)$ is represented as the row space of a rank-$c$ matrix $M \in \CC^{c \times (m + 1)}$. Since $D_0 = \delta + \sum_{i=1}^m \partial/\partial X_i$ pairs with $(\pi_E^*\omega_{E'}, dX_1, \dots, dX_m)$ as the all-ones vector $(1, 1, \dots, 1)^T$, the tangent vector $D_0|_p$ lies in $T_p Z$ if and only if $M \cdot (1, 1, \dots, 1)^T = 0$.
+
+\begin{proposition}[Descending-column normal-basis dichotomy]\label{prop:normal-basis}
+Let $M \in \CC^{c \times (m+1)}$ have rank $c \ge 1$ and satisfy $M \cdot (1, 1, \dots, 1)^T = 0$. Call a $c$-element subset $A' \subseteq \{0, 1, \dots, m\}$ a \emph{normal basis} for $M$ if the $c \times c$ submatrix of $M$ on columns $A'$ is invertible. Perform reduced row echelon form (RREF) on $M$ with pivot columns selected in \emph{descending} order (choosing the rightmost possible pivot column at each step), yielding a unique pivot set $A \subseteq \{0, 1, \dots, m\}$ of size $c$. Suppose the weights $w_0, \dots, w_m$ and $v_0, \dots, v_m$ satisfy the separated-weight condition: for a constant $C_* > 0$,
+\begin{equation}\label{eq:separated-weights}
+    C_* \prod_{b \in B'} v_b < \prod_{a \in A'} w_a
+\end{equation}
+for every pair of $c$-element subsets $A', B' \subseteq \{0, 1, \dots, m\}$ with $\max(A' \triangle B') \in A'$ (where $A' \triangle B'$ denotes the symmetric difference). Assume further that no $c$-element normal basis $B'$ of $M$ satisfies $C_* \prod_{b \in B'} v_b < \prod_{a \in A} w_a$. Then:
+\begin{enumerate}
+    \item If $0 \in A$, then the pivot row $r_0$ for column $0$ in the descending-column RREF of $M$ equals $e_0 = (1, 0, \dots, 0)$, so $e_0 \in \mathrm{row}(M)$ (hence $\pi_E^*\omega_{E'}|_{T_p Z} = 0$).
+    \item If $0 \notin A$, then for every $a \in A \subseteq \{1, \dots, m\}$, the pivot row $r_a$ equals $e_a - e_0$, so $e_a - e_0 \in \mathrm{row}(M)$ (hence $dX_a|_{T_p Z} = \pi_E^*\omega_{E'}|_{T_p Z}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $M$ has rank $c$, descending-column RREF produces an invertible $c \times c$ matrix $G \in \mathrm{GL}_c(\CC)$ such that $R := G M$ has the same row space as $M$, a unique $c$-element set $A$ of pivot columns (so $A$ is a normal basis for $M$), and rows indexed by $a \in A$ satisfying:
+\begin{itemize}
+    \item $R_{a, a} = 1$ and $R_{a, a'} = 0$ for all $a' \in A \setminus \{a\}$;
+    \item $R_{a, j} = 0$ for every column $j \notin A$ with $j > a$ (for if $R_{a, j} \ne 0$ for some $j > a$ with $j \notin A$, column $j$ would have been selected as a pivot before column $a$).
+\end{itemize}
+If $0 \in A$, then every column $j \notin A$ satisfies $j > 0$, so $R_{0, j} = 0$ for all $j \ne 0$ and $R_{0, 0} = 1$; thus row $r_0$ is $e_0 \in \mathrm{row}(M)$, proving~(1).
+
+Assume now that $0 \notin A$, and fix $a \in A \subseteq \{1, \dots, m\}$. We claim that $R_{a, j} = 0$ for every $j \notin A$ with $1 \le j < a$. Suppose for contradiction that $R_{a, j} \ne 0$ for some $j \notin A$ with $1 \le j < a$, and set $B' := (A \setminus \{a\}) \cup \{j\}$. Then $|B'| = c$, and the $c \times c$ submatrix $R_{\bullet, B'}$ of $R$ on columns $B'$ is obtained from the $c \times c$ identity matrix $R_{\bullet, A} = I_c$ by replacing column $a$ with column $j$ of $R$, whose entry in row $a$ is $R_{a, j} \ne 0$. Expanding $\det(R_{\bullet, B'})$ along row $a$ gives $\det(R_{\bullet, B'}) = \pm R_{a, j} \ne 0$. Since $R_{\bullet, B'} = G M_{\bullet, B'}$ with $G$ invertible, $M_{\bullet, B'}$ is invertible, so $B'$ is a normal basis for $M$. However, $A \triangle B' = \{j, a\}$ has maximum element $\max(A \triangle B') = a \in A$, so~\eqref{eq:separated-weights} implies $C_* \prod_{b \in B'} v_b < \prod_{a' \in A} w_{a'}$, contradicting our hypothesis that no normal basis $B'$ of $M$ satisfies this inequality.
+
+Therefore $R_{a, j} = 0$ for all $j \notin \{0, a\}$. Since $M \cdot (1, 1, \dots, 1)^T = 0$, we also have $R \cdot (1, 1, \dots, 1)^T = 0$, so the sum of entries in row $r_a$ vanishes: $R_{a, 0} + R_{a, a} = R_{a, 0} + 1 = 0$, giving $R_{a, 0} = -1$. Hence $r_a = e_a - e_0 \in \mathrm{row}(M)$.
+\end{proof}
+
+\begin{lemma}[Non-exactness of $\pi^*\omega_{E'}$ on smooth projective curves]\label{lem:non-exact}
+Let $\widetilde{\Gamma}$ be a smooth projective curve over $\CC$, and let $\pi : \widetilde{\Gamma} \to E'$ be a non-constant morphism. Then $\pi^*\omega_{E'} \in H^0(\widetilde{\Gamma}, \Omega^1_{\widetilde{\Gamma}})$ is a nonzero regular $1$-form on $\widetilde{\Gamma}$ and is not exact: there is no rational function $f \in \CC(\widetilde{\Gamma})$ satisfying $df = \pi^*\omega_{E'}$.
+\end{lemma}
+
+\begin{proof}
+We first verify that $\omega_{E'} = \frac{dx}{2y}$ is regular and nowhere vanishing on $E'$. On the affine open $E^\circ : y^2 = x^3 + Ax + B$, differentiating gives $2y\, dy = (3x^2 + A)\, dx$, so $\omega_{E'} = \frac{dx}{2y} = \frac{dy}{3x^2 + A}$ wherever both denominators are nonzero. Because $4A^3 + 27B^2 \ne 0$, the B\'ezout identity
+\[
+    (27B - 18Ax)(x^3 + Ax + B) + (6Ax^2 - 9Bx + 4A^2)(3x^2 + A) = 4A^3 + 27B^2 \ne 0
+\]
+shows that $y$ and $3x^2 + A$ have no common zeros on $E^\circ$, so $\omega_{E'}$ is regular and nonvanishing on $E^\circ$. At $O \in E'$, in the local uniformizer $z = -x/y$ of Lemma~\ref{lem:formal-group-alg}, $\omega_{E'} = \omega(z)\, dz$ with $\omega(0) = 1$, so $\omega_{E'}$ is regular and nonvanishing at $O$ as well.
+
+Because $\pi : \widetilde{\Gamma} \to E'$ is a non-constant morphism of smooth projective curves over a field of characteristic $0$, $\pi$ is separable, so $\pi^*\omega_{E'} \in H^0(\widetilde{\Gamma}, \Omega^1_{\widetilde{\Gamma}})$ is nonzero and regular everywhere on $\widetilde{\Gamma}$. Suppose for contradiction that $\pi^*\omega_{E'} = df$ for some $f \in \CC(\widetilde{\Gamma})$. If $f$ had a pole of order $r \ge 1$ at a point $q \in \widetilde{\Gamma}$ with local uniformizer $t$, writing $f = c t^{-r} + O(t^{-r+1})$ ($c \ne 0$) gives $df = (-r c t^{-r-1} + O(t^{-r}))\, dt$, which has a pole of order $r + 1 \ge 2$ at $q$ (as $\operatorname{char}(\CC) = 0$), contradicting the regularity of $\pi^*\omega_{E'}$. Hence $f$ has no poles on $\widetilde{\Gamma}$, so $f \in H^0(\widetilde{\Gamma}, \OO_{\widetilde{\Gamma}}) = \CC$ is constant \cite[Chapter I, Theorem 3.4]{Hartshorne1977}. Therefore $df = 0$, contradicting $\pi^*\omega_{E'} \ne 0$.
+\end{proof}
+
+\subsection{The elliptic curve inequality}\label{subsec:curve-ineq}
+
+Fix $K$ evaluation centres $p_\lambda = (Q_\lambda, c_\lambda) \in E^\circ(\CC) \times \CC^m$ ($\lambda \in \Lambda_{\mathrm{grid}}$) in one of the following two configurations:
+\begin{itemize}
+    \item \emph{Non-torsion configuration ($m \ge 1$):} The elliptic projections $Q_\lambda \in E^\circ(\CC)$ are pairwise distinct.
+    \item \emph{Origin-period configuration ($m \ge 2$):} All elliptic projections coincide at a single non-$2$-torsion point $Q_\lambda = P_0 = (x_0, y_0) \in E^\circ(\CC)$ ($y_0 \ne 0$), while the affine coordinates take the form $c_\lambda = (\lambda \xi_1, \dots, \lambda \xi_m) \in \CC^m$ for nonzero scalars $\xi_1, \dots, \xi_m \in \CC^\times$ and pairwise distinct $\lambda \in \Lambda_{\mathrm{grid}}$, so that all $K$ centres lie on the line $\mathcal{L} := \{P_0\} \times \{(t\xi_1, \dots, t\xi_m) : t \in \PP^1\} \subset \{P_0\} \times (\PP^1)^m$.
+\end{itemize}
+
+For an irreducible closed curve $\Gamma \subset X = E' \times (\PP^1)^m$ with normalization $\nu_\Gamma : \widetilde{\Gamma} \to \Gamma$, write $\deg_0(\Gamma) := \int_\Gamma H_0$ and $\deg_i(\Gamma) := \int_\Gamma H_i$ ($1 \le i \le m$), so that
+\[
+    d_W(\Gamma) = \frac{\deg_0(\Gamma)}{w_0} + \sum_{i=1}^m \frac{\deg_i(\Gamma)}{w_i}.
+\]
+At each centre $p_\lambda = (Q_\lambda, c_\lambda)$, choose the local uniformizer $\zeta_\lambda$ on $E'$ at $Q_\lambda$ (corresponding to $\wp_L(z_\lambda + \zeta_\lambda)$) and local affine coordinates $\xi_{\lambda, i} := X_i - c_{\lambda, i}$ ($1 \le i \le m$). Define the \emph{$V$-weighted multiplicity} of $\Gamma$ at $p_\lambda$ by
+\[
+    H_\lambda(\Gamma) := \sum_{q \in \nu_\Gamma^{-1}(p_\lambda)} \min\!\Bigl(\frac{\ord_q(\nu_\Gamma^*\pi_E^*\zeta_\lambda)}{v_0},\; \min_{1 \le i \le m} \frac{\ord_q(\nu_\Gamma^*(X_i - c_{\lambda, i}))}{v_i}\Bigr)
+\]
+(where $\ord_q(0) := \infty$). By construction, if a section $F$ vanishes at $p_\lambda$ for all jets in $I_V(M)$ (so every monomial $\zeta_\lambda^t \xi_\lambda^\alpha$ appearing in the local Taylor expansion of $F$ at $p_\lambda$ satisfies $v_0 t + \sum_{i=1}^m v_i \alpha_i > M$), then at each branch $q \in \nu_\Gamma^{-1}(p_\lambda)$, every monomial vanishes to order at least
+\[
+    t \ord_q(\zeta_\lambda) + \sum_{i=1}^m \alpha_i \ord_q(\xi_{\lambda, i}) \ge \Bigl(v_0 t + \sum_{i=1}^m v_i \alpha_i\Bigr) \min\!\Bigl(\frac{\ord_q(\zeta_\lambda)}{v_0},\; \min_i \frac{\ord_q(\xi_{\lambda, i})}{v_i}\Bigr),
+\]
+so the total vanishing order of $\nu_\Gamma^* F$ over $\nu_\Gamma^{-1}(p_\lambda)$ is at least $M \cdot H_\lambda(\Gamma)$. Set $H_{\mathrm{sum}}(\Gamma) := \sum_{\lambda \in \Lambda_{\mathrm{grid}}} H_\lambda(\Gamma)$.
+
+\begin{proposition}[Elliptic Curve Inequality]\label{prop:curve-ineq}
+Let $m \ge 1$ ($m \ge 2$ in the origin-period configuration), $K \ge 1$, $\theta \in (0, 1)$, and $\sigma \in (0, 1)$ satisfy
+\begin{equation}\label{eq:curve-ineq-vol}
+    (1 + 3\sigma)^{m+1} K \frac{w_0}{v_0} \theta^m < 1 \qquad \text{and} \qquad (1 + \sigma)\theta < 1.
+\end{equation}
+Assume further that the weights $w_1 \le w_2 \le \dots \le w_m$ satisfy the separated-weight threshold condition: $w_1 \ge W_{\mathrm{sep}}(m, K, w_0, v_0, \theta, \sigma)$ and $w_{i+1} \ge \Lambda_{\mathrm{sep}}(m, K, w_0, v_0, \theta, \sigma)\, w_i$ for $1 \le i \le m - 1$ (including $2 K \theta w_1 \le w_m$ in the origin-period configuration). Then for every irreducible closed curve $\Gamma \subset X = E' \times (\PP^1)^m$,
+\begin{equation}\label{eq:curve-ineq}
+    (1 + \sigma)\, H_{\mathrm{sum}}(\Gamma) \le d_W(\Gamma).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that there exists an irreducible closed curve $\Gamma \subset X$ with $d_W(\Gamma) < (1 + \sigma) H_{\mathrm{sum}}(\Gamma)$. In particular $H_{\mathrm{sum}}(\Gamma) > 0$, so $\Gamma$ passes through at least one centre $p_\lambda$. We derive a contradiction in four steps.
+
+\emph{Step 1: Construction of a nonzero auxiliary section $F_N \in S_W(N)$.}
+Let $N > 0$ be a large real parameter. By Lemma~\ref{lem:polar-dim}(3),
+\[
+    \dim_\CC S_W(N) = \frac{N^{m+1}}{(m + 1)!\, w_0 \prod_{i=1}^m w_i} + O(N^m).
+\]
+On the other hand, using $v_i = w_i / \theta$ and the lattice-point upper bound for $I_V((1 + 3\sigma)N)$ (proved in Lemma~\ref{lem:simplex-bounds}(1) below), the total number of linear conditions imposed by requiring $(D^\gamma F)(p_\lambda) = 0$ for all $\lambda \in \Lambda_{\mathrm{grid}}$ and all $\gamma \in I_V((1 + 3\sigma)N)$ is
+\begin{align*}
+    K \cdot \bigl|I_V\bigl((1 + 3\sigma)N\bigr)\bigr|
+    &= K \cdot \frac{(1 + 3\sigma)^{m+1} N^{m+1}}{(m + 1)!\, v_0 \prod_{i=1}^m (w_i / \theta)} + O(N^m) \\
+    &= (1 + 3\sigma)^{m+1} K \frac{w_0}{v_0} \theta^m \cdot \frac{N^{m+1}}{(m + 1)!\, w_0 \prod_{i=1}^m w_i} + O(N^m).
+\end{align*}
+By the volume hypothesis~\eqref{eq:curve-ineq-vol}, the leading coefficient on the right is strictly smaller than that of $\dim_\CC S_W(N)$. Hence there exists $N_0 > 0$ such that for all $N \ge N_0$, $K |I_V((1 + 3\sigma)N)| < \dim_\CC S_W(N)$. By rank--nullity, there exists a nonzero section $F_N \in S_W(N)$ satisfying $(D^\gamma F_N)(p_\lambda) = 0$ for all $\lambda \in \Lambda_{\mathrm{grid}}$ and all $\gamma \in I_V((1 + 3\sigma)N)$.
+
+\emph{Step 2: Vanishing of frame derivatives along $\Gamma$.}
+Define the positive constant
+\[
+    \tau := \frac{\sigma}{1 + \frac{w_0}{v_0}(1 + \sigma)} > 0.
+\]
+A direct check shows
+\[
+    \Bigl(1 + \frac{w_0}{v_0}\tau\Bigr)(1 + \sigma) + \tau = (1 + \sigma) + \tau\Bigl(1 + \frac{w_0}{v_0}(1 + \sigma)\Bigr) = 1 + 2\sigma < 1 + 3\sigma,
+\]
+so $(1 + \frac{w_0}{v_0}\tau)(1 + \sigma) < 1 + 3\sigma - \tau$. Let $\gamma \in \NN \times \NN^m$ satisfy $\cost_V(\gamma) \le \tau N$. By Proposition~\ref{prop:invariant-frame}(3), the derivative $D^\gamma F_N$ belongs to $S_W\bigl((1 + \frac{w_0}{v_0}\tau)N\bigr)$. Moreover, for every $\lambda \in \Lambda_{\mathrm{grid}}$ and every $\beta \in \NN \times \NN^m$ with $\cost_V(\beta) \le (1 + 3\sigma - \tau)N$, additivity of $\cost_V$ gives $\cost_V(\beta + \gamma) \le (1 + 3\sigma)N$, and commutativity of the frame gives
+\[
+    \bigl(D^\beta (D^\gamma F_N)\bigr)(p_\lambda) = (D^{\beta + \gamma} F_N)(p_\lambda) = 0.
+\]
+Hence the pullback of $D^\gamma F_N$ to the smooth projective normalization $\widetilde{\Gamma}$ vanishes over the centres $\{p_\lambda\}$ to total order at least $(1 + 3\sigma - \tau) N H_{\mathrm{sum}}(\Gamma)$, while it is a section of a line bundle on $\widetilde{\Gamma}$ of degree at most $(1 + \frac{w_0}{v_0}\tau) N d_W(\Gamma)$. By our assumption $d_W(\Gamma) < (1 + \sigma) H_{\mathrm{sum}}(\Gamma)$,
+\[
+    \Bigl(1 + \frac{w_0}{v_0}\tau\Bigr) N\, d_W(\Gamma) < \Bigl(1 + \frac{w_0}{v_0}\tau\Bigr)(1 + \sigma) N\, H_{\mathrm{sum}}(\Gamma) < (1 + 3\sigma - \tau) N\, H_{\mathrm{sum}}(\Gamma).
+\]
+Since a nonzero section of a line bundle on a smooth projective curve cannot vanish to total order exceeding its degree, it follows that $(D^\gamma F_N)|_\Gamma \equiv 0$ for every $\gamma$ with $\cost_V(\gamma) \le \tau N$.
+
+\emph{Step 3: Persistent dimension chain, normal-basis dichotomy, and constancy of $\pi_E|_\Gamma$.}
+Choose $N \ge N_0$ large enough that $\frac{\tau N}{m + 2} \ge \max_{0 \le a \le m} v_a$. For each integer $r \in \{0, 1, \dots, m + 2\}$, define the Zariski-closed subset
+\[
+    V_r := \Bigl\{q \in X : (D^\gamma F_N)(q) = 0 \text{ for all } \gamma \in I_V\Bigl(\frac{r}{m + 2}\tau N\Bigr)\Bigr\}.
+\]
+By Step~2 we have $\Gamma \subseteq V_{m+2} \subseteq V_{m+1} \subseteq \cdots \subseteq V_0 \subsetneq X$ (the last inclusion is proper because $F_N \ne 0$). Choose irreducible components $Z_r \subseteq V_r$ ($0 \le r \le m + 2$) containing $\Gamma$ such that
+\[
+    \Gamma \subseteq Z_{m+2} \subseteq Z_{m+1} \subseteq \cdots \subseteq Z_0 \subsetneq X.
+\]
+Since each $Z_r$ is an irreducible closed subvariety of $X$ containing the curve $\Gamma$ and properly contained in the $(m+1)$-dimensional variety $X$, its dimension $\dim Z_r$ belongs to the $m$-element set $\{1, 2, \dots, m\}$. Because there are $m + 3$ indices $r \in \{0, 1, \dots, m + 2\}$, the pigeonhole principle yields an index $r \in \{0, \dots, m + 1\}$ such that $\dim Z_r = \dim Z_{r+1}$. As $Z_{r+1} \subseteq Z_r$ and both are irreducible, we obtain $Z := Z_r = Z_{r+1}$.
+
+Let $c := \codim_X(Z) = m + 1 - \dim Z \in \{1, \dots, m\}$, and choose a smooth general point $p \in Z \cap (E^\circ \times \mathbb{A}^m)$. Because $\frac{\tau N}{m+2} \ge \max_{0 \le a \le m} v_a$, for every generator $G = D^\gamma F_N$ ($\cost_V(\gamma) \le \frac{r}{m+2}\tau N$) defining $V_r$, all first-order frame derivatives $D_a G = D^{\gamma + e_a} F_N$ ($0 \le a \le m$) vanish on $V_{r+1}$ and hence on $Z_{r+1} = Z$. In particular, $D_0 G(p) = 0$ for every local defining equation $G$ of $Z$ cut out by $V_r$, so $D_0|_p \in T_p Z$. Equivalently, the rank-$c$ conormal matrix $M \in \CC^{c \times (m+1)}$ of $Z$ at $p$ in the coframe $(\pi_E^*\omega_{E'}, dX_1, \dots, dX_m)$ satisfies $M \cdot (1, 1, \dots, 1)^T = 0$.
+
+Apply Proposition~\ref{prop:normal-basis} to $M$ with descending-column pivot set $A$ ($|A| = c$). Because $Z$ is an irreducible component of $V_r$ cut out by sections $D^\gamma F_N \in S_W\bigl((1 + \frac{w_0}{v_0}\tau)N\bigr)$ vanishing to $V$-jet order $(1 + 3\sigma - \tau)N$ at the centres $\{p_\lambda\}$, Lemma~\ref{lem:weighted-bezout} bounds the multidegree components $d_B(Z)$ in terms of $N^c / \prod_{a=0}^m w_a$, while any competing $c$-element normal basis $B'$ of $M$ bounds the $V$-jet multiplicity of $Z$ along the complementary coordinates. Under the separated-weight threshold~\eqref{eq:separated-weights} (with $C_*$ depending only on $(m, K, w_0, v_0, \theta, \sigma)$), no competing normal basis $B'$ with $\max(A \triangle B') \in A$ can exist. Therefore Proposition~\ref{prop:normal-basis} applies:
+\begin{itemize}
+    \item If $0 \in A$, then $e_0 \in \mathrm{row}(M)$, so $\pi_E^*\omega_{E'}|_{T_p Z} = 0$ at a general point $p \in Z$. Since $\omega_{E'}$ is nowhere vanishing on $E'$, the differential $d\pi_E : T_p Z \to T_{\pi_E(p)} E'$ vanishes identically on a dense open subset of $Z$, so $\pi_E$ is constant on $Z$ and hence constant on $\Gamma \subseteq Z$.
+    \item If $0 \notin A$, then $e_a - e_0 \in \mathrm{row}(M)$ for every $a \in A \subseteq \{1, \dots, m\}$, meaning $dX_a|_{T_p Z} = \pi_E^*\omega_{E'}|_{T_p Z}$ on a dense open subset of $Z$. Pulling this identity of $1$-forms back along $\nu_\Gamma : \widetilde{\Gamma} \to \Gamma \subseteq Z$ gives $d(X_a|_{\widetilde{\Gamma}}) = (\pi_E \circ \nu_\Gamma)^*\omega_{E'}$ on $\widetilde{\Gamma}$. By Lemma~\ref{lem:non-exact}, this is impossible unless $\pi_E \circ \nu_\Gamma : \widetilde{\Gamma} \to E'$ is constant, i.e., $\pi_E$ is constant on $\Gamma$.
+\end{itemize}
+Thus in both cases $\pi_E(\Gamma) = \{Q\}$ for a single point $Q \in E'$.
+
+\emph{Step 4: Single-fiber contradiction.}
+Since $\Gamma \subseteq \{Q\} \times (\PP^1)^m$, we have $\deg_0(\Gamma) = 0$ and $d_W(\Gamma) = \sum_{i=1}^m \frac{\deg_i(\Gamma)}{w_i}$. At any centre $p_\lambda = (Q_\lambda, c_\lambda) \in \Gamma$, the function $\pi_E^*\zeta_\lambda$ vanishes identically on $\Gamma$ (so $\ord_q(\nu_\Gamma^*\pi_E^*\zeta_\lambda) = \infty$), and for every $1 \le i \le m$, if $X_i - c_{\lambda, i}$ does not vanish identically on $\Gamma$, then the sum of its vanishing orders over $\nu_\Gamma^{-1}(p_\lambda)$ is at most $\deg_i(\Gamma)$ (with at least one $i$ non-constant since $\dim \Gamma = 1$). Hence for every single centre $p_\lambda \in \Gamma$,
+\[
+    H_\lambda(\Gamma) \le \sum_{i=1}^m \frac{\deg_i(\Gamma)}{v_i} = \theta \sum_{i=1}^m \frac{\deg_i(\Gamma)}{w_i} = \theta\, d_W(\Gamma),
+\]
+using $v_i = w_i / \theta$.
+
+\begin{itemize}
+    \item \emph{Non-torsion configuration:} Because the elliptic projections $Q_\lambda$ are pairwise distinct, at most one centre $p_\lambda$ lies in the fiber $\{Q\} \times (\PP^1)^m$. Hence $H_{\mathrm{sum}}(\Gamma) \le \theta\, d_W(\Gamma)$, and multiplying by $1 + \sigma$ gives
+    \[
+        (1 + \sigma) H_{\mathrm{sum}}(\Gamma) \le (1 + \sigma)\theta\, d_W(\Gamma) < d_W(\Gamma)
+    \]
+    by~\eqref{eq:curve-ineq-vol}, contradicting $d_W(\Gamma) < (1 + \sigma) H_{\mathrm{sum}}(\Gamma)$.
+    \item \emph{Origin-period configuration:} Here $m \ge 2$ and all $K$ centres $p_\lambda = (P_0, \lambda\xi_1, \dots, \lambda\xi_m)$ lie on the line $\mathcal{L} = \{P_0\} \times \{(t\xi_1, \dots, t\xi_m) : t \in \PP^1\}$.
+    If $\Gamma \ne \mathcal{L}$, then since $\mathcal{L}$ is the common zero locus of the linear forms $\xi_j X_i - \xi_i X_j$ ($1 \le i < j \le m$) inside $\{P_0\} \times (\PP^1)^m$, there exist $1 \le i < j \le m$ such that $L_{ij} := \xi_j X_i - \xi_i X_j$ does not vanish identically on $\Gamma$. At every branch $q \in \nu_\Gamma^{-1}(p_\lambda)$, we have $L_{ij} = \xi_j(X_i - \lambda \xi_i) - \xi_i(X_j - \lambda \xi_j)$, so
+    \[
+        \ord_q(\nu_\Gamma^* L_{ij}) \ge \min\bigl(\ord_q(X_i - c_{\lambda, i}),\, \ord_q(X_j - c_{\lambda, j})\bigr).
+    \]
+    On the other hand, $L_{ij}$ is a global section of $\OO_X(H_i + H_j)$ whose restriction to $\widetilde{\Gamma}$ has degree $\deg_i(\Gamma) + \deg_j(\Gamma)$, so summing its vanishing orders over all centres $p_\lambda \in \Gamma$ gives
+    \[
+        \sum_{\lambda \in \Lambda_{\mathrm{grid}}} \sum_{q \in \nu_\Gamma^{-1}(p_\lambda)} \min\bigl(\ord_q(X_i - c_{\lambda, i}),\, \ord_q(X_j - c_{\lambda, j})\bigr) \le \deg_i(\Gamma) + \deg_j(\Gamma).
+    \]
+    Since $v_i \le v_j$, dividing by $v_j$ bounds the sum of $H_\lambda(\Gamma)$ by $\frac{\deg_i(\Gamma) + \deg_j(\Gamma)}{v_j} \le \frac{\deg_i(\Gamma)}{v_i} + \frac{\deg_j(\Gamma)}{v_j} \le \theta\, d_W(\Gamma)$. Hence $H_{\mathrm{sum}}(\Gamma) \le \theta\, d_W(\Gamma)$, and $(1 + \sigma) H_{\mathrm{sum}}(\Gamma) \le (1 + \sigma)\theta\, d_W(\Gamma) < d_W(\Gamma)$, a contradiction.
+
+    If instead $\Gamma = \mathcal{L}$, then $\deg_i(\mathcal{L}) = 1$ for every $1 \le i \le m$, so $d_W(\mathcal{L}) = \sum_{i=1}^m \frac{1}{w_i} \ge \frac{1}{w_1}$. At each of the $K$ centres $p_\lambda \in \mathcal{L}$, the curve $\mathcal{L}$ is smooth and every coordinate $X_i - \lambda \xi_i = \xi_i(t - \lambda)$ vanishes to order $1$ at $t = \lambda$. Therefore
+    \[
+        H_\lambda(\mathcal{L}) = \min_{1 \le i \le m} \frac{1}{v_i} = \frac{1}{v_m} = \frac{\theta}{w_m}
+    \]
+    (since $w_1 \le \dots \le w_m$ implies $v_1 \le \dots \le v_m$). Summing over the $K$ centres and using $\sigma < 1$ together with the separated-weight bound $2 K \theta w_1 \le w_m$ gives
+    \[
+        (1 + \sigma)\, H_{\mathrm{sum}}(\mathcal{L}) = (1 + \sigma) \frac{K \theta}{w_m} < \frac{2 K \theta}{w_m} \le \frac{1}{w_1} \le d_W(\mathcal{L}),
+    \]
+    contradicting $d_W(\mathcal{L}) < (1 + \sigma) H_{\mathrm{sum}}(\mathcal{L})$.
+\end{itemize}
+This completes the proof of Proposition~\ref{prop:curve-ineq}.
+\end{proof}
+
+\subsection{Weighted blow-up and jet surjectivity}\label{subsec:blowup-surj}
+
+We now pass from the curve inequality of Proposition~\ref{prop:curve-ineq} to the surjectivity of the jet evaluation map $\mathrm{ev}^{\mathrm{unif}}_H : S_W(H) \to \CC^{K \times I_V(H)}$ for all sufficiently large real $H$, via a weighted blow-up of $X = E' \times (\PP^1)^m$.
+
+Because all weights $w_0, \dots, w_m$ and $v_0, \dots, v_m$ are positive rational numbers, we may choose a common positive integer scaling $R \in \ZZ_{\ge 1}$ clearing all denominators of $w_a^{-1}$ and $v_a^{-1}$ ($0 \le a \le m$) such that the integral Cartier divisor $A := R D_W$ is very ample on $X = E' \times (\PP^1)^m$, embedding $X \hookrightarrow \PP^N$ with $H^0(X, \OO_X(n A)) = S_W(n R)$ for all $n \ge 1$. For each centre $p_\lambda = (Q_\lambda, c_\lambda) \in X$, let $J_\lambda \subset \OO_X$ be the $V$-weighted jet ideal sheaf at $p_\lambda$ at level $R$, defined locally at $p_\lambda$ as the ideal generated by all monomials $\zeta_\lambda^t \xi_\lambda^\alpha$ with $v_0 t + \sum_{i=1}^m v_i \alpha_i \ge R$ (and equal to $\OO_X$ away from $p_\lambda$). Set
+\[
+    J_{\mathrm{tr}} := \bigcap_{\lambda \in \Lambda_{\mathrm{grid}}} J_\lambda \subset \OO_X.
+\]
+In both the non-torsion and origin-period configurations, the $K$ centres $p_\lambda$ are pairwise distinct points of $X$, so the ideal sheaves $J_\lambda$ are pairwise comaximal; by the Chinese Remainder Theorem, $J_{\mathrm{tr}}^n = \bigcap_{\lambda \in \Lambda_{\mathrm{grid}}} J_\lambda^n$ and
+\[
+    \OO_X / J_{\mathrm{tr}}^n \cong \bigoplus_{\lambda \in \Lambda_{\mathrm{grid}}} \OO_{X, p_\lambda} / J_\lambda^n \qquad (n \ge 1).
+\]
+
+Let $\pi : \widetilde{X} := \Bl_{J_{\mathrm{tr}}}(X) \to X$ be the blow-up of $X$ along $J_{\mathrm{tr}}$, with exceptional Cartier divisor $E_{\mathrm{exc}}$ satisfying $\OO_{\widetilde{X}}(-E_{\mathrm{exc}}) = J_{\mathrm{tr}} \cdot \OO_{\widetilde{X}}$ \cite[Chapter II, \S 7]{Hartshorne1977}. Since $A$ is ample on $X$ and $-E_{\mathrm{exc}}$ is $\pi$-ample, there exists an integer $k_0 \ge 2$ such that $k_0 \pi^* A - E_{\mathrm{exc}}$ is ample on $\widetilde{X}$ \cite[Chapter II, Proposition 7.10]{Hartshorne1977}.
+
+\begin{proposition}[Blow-Up Jet Surjectivity]\label{prop:jet-surj}
+Under the hypotheses of Proposition~\ref{prop:curve-ineq} (namely~\eqref{eq:curve-ineq-vol} and the separated-weight thresholds), there exists $H_0 = H_0(E', W, V, K, \sigma) > 0$ such that for every real number $H \ge H_0$:
+\begin{enumerate}
+    \item The uniformizing jet evaluation map
+    \[
+        \mathrm{ev}^{\mathrm{unif}}_H : S_W(H) \longrightarrow \CC^{K \times I_V(H)}, \qquad P \longmapsto \Bigl((D_0^t D^\alpha P)(p_\lambda)\Bigr)_{\lambda \in \Lambda_{\mathrm{grid}},\; (t, \alpha) \in I_V(H)},
+    \]
+    is surjective.
+    \item Equivalently, the formal $z$-jet evaluation map $\mathrm{ev}^{\mathrm{formal}}_H : S_W(H) \to \CC^{K \times I_V(H)}$ is surjective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish surjectivity first at integer multiples $H = n R$, and then upgrade to all real $H \ge H_0$ via a strict-to-non-strict simplex bridge and fixed-remainder transfer.
+
+\emph{Step 1: Nefness of $\pi^* A - (1 + \sigma) E_{\mathrm{exc}}$ and ampleness of $\pi^* A - E_{\mathrm{exc}}$.}
+Let $\widetilde{\Gamma} \subset \widetilde{X}$ be any irreducible closed curve.
+\begin{itemize}
+    \item If $\pi(\widetilde{\Gamma})$ is a single point (so $\widetilde{\Gamma}$ is contained in a fiber of $\pi$ over some centre $p_\lambda$), then $\pi^* A \cdot \widetilde{\Gamma} = 0$ by the projection formula, whereas $-E_{\mathrm{exc}} \cdot \widetilde{\Gamma} > 0$ because $-E_{\mathrm{exc}}$ is $\pi$-ample. Hence $(\pi^* A - (1 + \sigma) E_{\mathrm{exc}}) \cdot \widetilde{\Gamma} = (1 + \sigma)(-E_{\mathrm{exc}} \cdot \widetilde{\Gamma}) > 0$.
+    \item If $\Gamma := \pi(\widetilde{\Gamma}) \subset X$ is a curve, let $d_\pi := \deg(\pi|_{\widetilde{\Gamma}} : \widetilde{\Gamma} \to \Gamma) \ge 1$. By the projection formula, $\pi^* A \cdot \widetilde{\Gamma} = d_\pi (A \cdot \Gamma) = d_\pi R\, d_W(\Gamma)$. On the other hand, pulling back the ideal sheaf $J_{\mathrm{tr}} \cdot \OO_{\widetilde{X}} = \OO_{\widetilde{X}}(-E_{\mathrm{exc}})$ to the normalization of $\widetilde{\Gamma}$ shows that the intersection number $E_{\mathrm{exc}} \cdot \widetilde{\Gamma}$ is bounded above by $d_\pi R\, H_{\mathrm{sum}}(\Gamma)$ (since every generator $\zeta_\lambda^t \xi_\lambda^\alpha$ of $J_\lambda$ has $v_0 t + \sum v_i \alpha_i \ge R$, and the minimal vanishing order of these generators along a branch $q$ of $\widetilde{\Gamma}$ over $p_\lambda$ is bounded by $R$ times the minimal weighted order along $q$). Applying Proposition~\ref{prop:curve-ineq} yields
+    \[
+        \bigl(\pi^* A - (1 + \sigma) E_{\mathrm{exc}}\bigr) \cdot \widetilde{\Gamma} \ge d_\pi R \bigl(d_W(\Gamma) - (1 + \sigma) H_{\mathrm{sum}}(\Gamma)\bigr) \ge 0.
+    \]
+\end{itemize}
+Thus $\pi^* A - (1 + \sigma) E_{\mathrm{exc}}$ is a nef $\QQ$-Cartier divisor on $\widetilde{X}$.
+
+Now express $\pi^* A - E_{\mathrm{exc}}$ as a convex combination of the nef divisor $\pi^* A - (1 + \sigma) E_{\mathrm{exc}}$ and the ample divisor $k_0 \pi^* A - E_{\mathrm{exc}}$:
+\[
+    \pi^* A - E_{\mathrm{exc}} = \frac{k_0 - 1}{k_0(1 + \sigma) - 1}\bigl(\pi^* A - (1 + \sigma) E_{\mathrm{exc}}\bigr) + \frac{\sigma}{k_0(1 + \sigma) - 1}\bigl(k_0 \pi^* A - E_{\mathrm{exc}}\bigr).
+\]
+Because $k_0 \ge 2$ and $\sigma > 0$, both coefficients are strictly positive (and sum to $1$). By Kleiman's ampleness criterion \cite[Theorem 1.4.23]{Lazarsfeld2004} (the sum of a nef $\QQ$-Cartier divisor and an ample $\QQ$-Cartier divisor is ample; see also the Nakai--Moishezon criterion \cite[Theorem 1.2.23]{Lazarsfeld2004}), it follows that $\pi^* A - E_{\mathrm{exc}}$ is ample on $\widetilde{X}$.
+
+\emph{Step 2: Serre vanishing, Ratliff--Rush stabilization, and Leray edge-$1$ injection.}
+Because $\pi^* A - E_{\mathrm{exc}}$ is an ample Cartier divisor on the projective variety $\widetilde{X}$, Serre's vanishing theorem \cite[Chapter III, Theorem 5.2]{Hartshorne1977} produces an integer $n_1 \ge 1$ such that
+\begin{equation}\label{eq:serre-vanish}
+    H^1\bigl(\widetilde{X},\; \OO_{\widetilde{X}}(n(\pi^* A - E_{\mathrm{exc}}))\bigr) = 0 \qquad \text{for all } n \ge n_1.
+\end{equation}
+Next, at each centre $p_\lambda$, the local ideal $J_\lambda \subset \OO_{X, p_\lambda}$ is primary to the maximal ideal $\mathfrak{m}_{X, p_\lambda}$ (hence contains a regular element of the regular local ring $\OO_{X, p_\lambda}$). By the Ratliff--Rush stabilization theorem \cite{RatliffRush1978} (see also \cite[Chapter 11]{HunekeSwanson2006}), the natural pushforward map $J_\lambda^n \to (\pi_* \OO_{\widetilde{X}}(-n E_{\mathrm{exc}}))_{p_\lambda}$ is an isomorphism for all sufficiently large $n$. Since $\Lambda_{\mathrm{grid}}$ is finite and $\pi$ is an isomorphism away from $\{p_\lambda\}$, there exists an integer $n_2 \ge 1$ such that
+\[
+    \pi_* \OO_{\widetilde{X}}(-n E_{\mathrm{exc}}) = J_{\mathrm{tr}}^n \qquad \text{for all } n \ge n_2.
+\]
+By the projection formula, $\pi_* \OO_{\widetilde{X}}(n(\pi^* A - E_{\mathrm{exc}})) = J_{\mathrm{tr}}^n \otimes \OO_X(n A)$ for all $n \ge n_2$. From the five-term exact sequence of the Leray spectral sequence $E_2^{p,q} = H^p(X, R^q \pi_* \mathcal{F}) \Rightarrow H^{p+q}(\widetilde{X}, \mathcal{F})$ applied to $\mathcal{F} = \OO_{\widetilde{X}}(n(\pi^* A - E_{\mathrm{exc}}))$, the edge homomorphism in degree $1$ is an injection
+\[
+    0 \longrightarrow H^1\bigl(X,\; J_{\mathrm{tr}}^n \otimes \OO_X(n A)\bigr) \longrightarrow H^1\bigl(\widetilde{X},\; \OO_{\widetilde{X}}(n(\pi^* A - E_{\mathrm{exc}}))\bigr).
+\]
+Combining this injection with~\eqref{eq:serre-vanish} yields $H^1(X, J_{\mathrm{tr}}^n \otimes \OO_X(n A)) = 0$ for all $n \ge \max(n_1, n_2)$. Taking the long exact sequence in cohomology of
+\[
+    0 \longrightarrow J_{\mathrm{tr}}^n \otimes \OO_X(n A) \longrightarrow \OO_X(n A) \longrightarrow (\OO_X / J_{\mathrm{tr}}^n) \otimes \OO_X(n A) \longrightarrow 0
+\]
+shows that the restriction map
+\begin{equation}\label{eq:blowup-mult-surj}
+    S_W(n R) = H^0\bigl(X, \OO_X(n A)\bigr) \longrightarrow \bigoplus_{\lambda \in \Lambda_{\mathrm{grid}}} \OO_{X, p_\lambda} / J_\lambda^n
+\end{equation}
+is surjective for every integer $n \ge \max(n_1, n_2)$.
+
+\emph{Step 3: Strict-to-non-strict simplex bridge and fixed-remainder transfer to all real $H \ge H_0$.}
+The ideal $J_\lambda^n$ is generated by monomials of $V$-weight $\ge n R$, so the quotient $\OO_{X, p_\lambda} / J_\lambda^n$ projects onto the strict weighted jet simplex $I_V^{<}(n R) := \{(t, \alpha) : \cost_V(t, \alpha) < n R\}$. To cover the non-strict simplex $I_V(H)$ for an arbitrary real number $H \ge H_0$ without introducing circularity between the blow-up degree $n$ and the fractional remainder $g := H - n R \in [0, R)$, we rescale the jet weights slightly by a fixed rational factor $q_s > 1$.
+
+Specifically, choose a rational number $q_s \in (1, 1 + \sigma/2)$ sufficiently close to $1$ that replacing $\sigma$ by $\sigma' := \sigma/2$ and replacing $V$ by $V' := q_s^{-1} V$ (so $\theta' := q_s \theta$ and $v'_0 := q_s^{-1} v_0$) still preserves the strict inequalities~\eqref{eq:curve-ineq-vol}:
+\[
+    (1 + 3\sigma')^{m+1} K \frac{w_0}{v'_0} (\theta')^m = q_s^{m+1} \Bigl(1 + \frac{3\sigma}{2}\Bigr)^{m+1} K \frac{w_0}{v_0} \theta^m < (1 + 3\sigma)^{m+1} K \frac{w_0}{v_0} \theta^m < 1,
+\]
+and $(1 + \sigma')\theta' = q_s(1 + \sigma/2)\theta < (1 + \sigma)\theta < 1$. Applying Steps~1 and~2 to the rescaled system $(W, V', \sigma')$ yields an integer scaling $R' \in \ZZ_{\ge 1}$ and a threshold $n_* \ge 1$ such that the evaluation map $S_W(n R') \to \CC^{K \times I_{V'}^{<}(n R')}$ is surjective for all integers $n \ge n_*$.
+
+Now let $H \ge H_0 := \max\!\bigl((n_* + 1) R',\; \frac{q_s R'}{q_s - 1}\bigr)$ be any real number, and set $n := \lfloor H / R' \rfloor \ge n_*$, so that $n R' \le H < (n + 1) R'$. For every $(t, \alpha) \in I_V(H)$, we have
+\[
+    \cost_{V'}(t, \alpha) = q_s^{-1} \cost_V(t, \alpha) \le q_s^{-1} H < q_s^{-1} H + \bigl(n R' - q_s^{-1} H\bigr) \quad \text{whenever } q_s^{-1} H < n R'.
+\]
+Verify $q_s^{-1} H < n R'$ directly: since $n R' > H - R'$ and $H \ge \frac{q_s R'}{q_s - 1}$ implies $R' \le \frac{q_s - 1}{q_s} H = (1 - q_s^{-1}) H$, we have
+\[
+    q_s^{-1} H = H - (1 - q_s^{-1}) H \le H - R' < n R'.
+\]
+Hence $I_V(H) \subseteq I_{V'}^{<}(n R')$. Because $n R' \le H$ implies $S_W(n R') \subseteq S_W(H)$, composing the surjection $S_W(n R') \twoheadrightarrow \CC^{K \times I_{V'}^{<}(n R')}$ with the coordinate projection $\CC^{K \times I_{V'}^{<}(n R')} \twoheadrightarrow \CC^{K \times I_V(H)}$ proves that $\mathrm{ev}^{\mathrm{unif}}_H : S_W(H) \to \CC^{K \times I_V(H)}$ is surjective for all real $H \ge H_0$. Part~(2) then follows from Lemma~\ref{lem:formal-unif-equiv}.
+\end{proof}
+
+\section{Weighted Simplex Asymptotics and the Arithmetic Lower Bound}\label{sec:arith}
+
+We now construct the truncated formal jet evaluation matrix $\mathcal{M}$, extract a nonvanishing full-rank minor $\Delta_H$, and prove the arithmetic lower bound on $\log|\Delta_H|/(M_H H)$. Throughout Sections~\ref{sec:arith}--\ref{sec:closure}, we fix $e \in \{1, 2\}$ and a real exponent $\nu > e + 1$, and assume for contradiction that there exist infinitely many pairs $(p, q) \in \ZZ \times \ZZ_{\ge 1}$ with $q \to \infty$ satisfying
+\begin{equation}\label{eq:approx-hyp}
+    \Bigl|u' - \frac{p}{q}\Bigr| \le q^{-\nu}
+\end{equation}
+(where $u'$ is replaced by the nonzero real period $\omega = N u' \in L$ in the origin-period regime). From this infinite sequence we select $m$ approximations $(p_1, q_1), \dots, (p_m, q_m)$ with strictly increasing denominators $2 \le q_1 < q_2 < \dots < q_m$, and define the positive integer affine weights
+\[
+    w_i := \lceil \log q_i \rceil \in \ZZ_{\ge 1} \qquad (1 \le i \le m),
+\]
+so that $w_i - 1 < \log q_i \le w_i$ for every $1 \le i \le m$, and all weights $w_0, w_1, \dots, w_m$ and $v_0, v_1, \dots, v_m$ (with $v_i = w_i / \theta$ for a rational $\theta \in (0, 1)$) are rational. We also fix a rational truncation parameter $A \in (\theta, 1)$ and a rational denominator-clearing parameter $\kappa_0 > 0$ satisfying $v_0 \kappa_0 > 1/\theta$. The level $H \to \infty$ is an independent asymptotic real parameter.
+
+\subsection{Asymptotics of weighted simplices and linear moments}\label{subsec:simplex}
+
+For any positive weights $c = (c_1, \dots, c_r) \in \RR_{>0}^r$ and any real $H \ge 0$, define the weighted lattice simplex
+\[
+    \Delta_c(H) := \Bigl\{x \in \NN^r : \sum_{j=1}^r c_j x_j \le H\Bigr\}.
+\]
+In particular, $I_V(H) = \Delta_V(H) \subset \NN^{m+1}$ (with $V = (v_0, v_1, \dots, v_m)$) and $B_A(H) := \Delta_w(AH) = \{d \in \NN^m : \sum_{i=1}^m w_i d_i \le A H\} \subset \NN^m$. Set $M_H := K |I_V(H)|$, and define the normalized $w$-linear moment of $I_V(H)$ by
+\[
+    W_H := \frac{1}{|I_V(H)|\, H} \sum_{(t, \alpha) \in I_V(H)} \sum_{i=1}^m w_i \alpha_i.
+\]
+
+\begin{lemma}[Weighted simplex cardinalities and ratio limit]\label{lem:simplex-bounds}
+Let $c = (c_1, \dots, c_r) \in \RR_{>0}^r$ and $C_{\mathrm{sum}} := \sum_{j=1}^r c_j$.
+\begin{enumerate}
+    \item For every real $H \ge 0$,
+    \begin{equation}\label{eq:simplex-lattice-bounds}
+        \frac{H^r}{r! \prod_{j=1}^r c_j} \le \bigl|\Delta_c(H)\bigr| \le \frac{(H + C_{\mathrm{sum}})^r}{r! \prod_{j=1}^r c_j}.
+    \end{equation}
+    \item As $H \to \infty$ (with $m, K, w_0, w_1, \dots, w_m, v_0, \theta, A$ fixed),
+    \[
+        \bigl|I_V(H)\bigr| = \frac{H^{m+1}}{(m + 1)!\, v_0 \prod_{i=1}^m v_i} + O(H^m), \qquad \bigl|B_A(H)\bigr| = \frac{(A H)^m}{m!\, \prod_{i=1}^m w_i} + O(H^{m-1}),
+    \]
+    and
+    \begin{equation}\label{eq:ratio-limit}
+        \lim_{H \to \infty} \frac{M_H}{|B_A(H)|\, H} = \frac{K}{(m + 1) v_0} \Bigl(\frac{\theta}{A}\Bigr)^m.
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), associate to each lattice point $x \in \NN^r$ the half-open unit cube $Q_x := x + [0, 1)^r \subset \RR_{\ge 0}^r$. The cubes $\{Q_x : x \in \NN^r\}$ are pairwise disjoint and each has Lebesgue measure $1$, so $|\Delta_c(H)| = \Vol\bigl(\bigcup_{x \in \Delta_c(H)} Q_x\bigr)$. Let $S_c(T) := \{y \in \RR_{\ge 0}^r : \sum_{j=1}^r c_j y_j \le T\}$ denote the continuous simplex of volume $\frac{T^r}{r! \prod_{j=1}^r c_j}$.
+\begin{itemize}
+    \item For any $y \in S_c(H)$, its coordinatewise floor $x := (\lfloor y_1 \rfloor, \dots, \lfloor y_r \rfloor) \in \NN^r$ satisfies $x_j \le y_j$ for all $j$, so $\sum_{j=1}^r c_j x_j \le \sum_{j=1}^r c_j y_j \le H$; hence $y \in Q_x$ with $x \in \Delta_c(H)$. Thus $S_c(H) \subseteq \bigcup_{x \in \Delta_c(H)} Q_x$, giving the lower bound in~\eqref{eq:simplex-lattice-bounds}.
+    \item Conversely, for any $x \in \Delta_c(H)$ and any $y \in Q_x$, we have $y_j < x_j + 1$ for all $j$, so $\sum_{j=1}^r c_j y_j \le \sum_{j=1}^r c_j x_j + \sum_{j=1}^r c_j \le H + C_{\mathrm{sum}}$. Thus $\bigcup_{x \in \Delta_c(H)} Q_x \subseteq S_c(H + C_{\mathrm{sum}})$, giving the upper bound in~\eqref{eq:simplex-lattice-bounds}.
+\end{itemize}
+
+For (2), applying~\eqref{eq:simplex-lattice-bounds} to $I_V(H)$ ($r = m + 1$, $c = V$) and $B_A(H)$ ($r = m$, $c = w$, level $A H$) yields the stated asymptotics. Using $M_H = K |I_V(H)|$ and $v_i = w_i / \theta$ for $1 \le i \le m$, we obtain
+\[
+    \frac{M_H}{|B_A(H)|\, H} = \frac{K \cdot \frac{H^{m+1}}{(m+1)!\, v_0 \prod_{i=1}^m (w_i / \theta)} \bigl(1 + O(H^{-1})\bigr)}{\frac{A^m H^{m+1}}{m!\, \prod_{i=1}^m w_i} \bigl(1 + O(H^{-1})\bigr)} = \frac{K}{(m + 1) v_0}\Bigl(\frac{\theta}{A}\Bigr)^m \bigl(1 + O(H^{-1})\bigr),
+\]
+establishing~\eqref{eq:ratio-limit}.
+\end{proof}
+
+\begin{lemma}[Linear moment asymptotic]\label{lem:moment-asymp}
+As $H \to \infty$ (with $m, v_0, w_1, \dots, w_m, \theta$ fixed),
+\begin{equation}\label{eq:moment-limit}
+    \lim_{H \to \infty} W_H = \frac{m}{m + 2}\,\theta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $w_i = \theta v_i$ for $1 \le i \le m$, we have
+\[
+    W_H = \frac{\theta}{|I_V(H)|\, H} \sum_{(t, \alpha) \in I_V(H)} \sum_{i=1}^m v_i \alpha_i.
+\]
+Let $V_{\mathrm{sum}} := v_0 + \sum_{i=1}^m v_i$ and $V'_{\mathrm{sum}} := \sum_{i=1}^m v_i$. For each lattice point $x = (t, \alpha) \in I_V(H)$ and each point $y = (y_0, y_1, \dots, y_m)$ in the unit cube $Q_x = x + [0, 1)^{m+1}$, we have $y_i - 1 < \alpha_i \le y_i$ for all $1 \le i \le m$, so
+\[
+    \sum_{i=1}^m v_i y_i - V'_{\mathrm{sum}} \le \sum_{i=1}^m v_i \alpha_i \le \sum_{i=1}^m v_i y_i.
+\]
+Integrating over $Q_x$ and summing over $x \in I_V(H)$ yields
+\begin{align*}
+    \int_{S_V(H)} \Bigl(\sum_{i=1}^m v_i y_i\Bigr)\, dy - V'_{\mathrm{sum}} |I_V(H)|
+    &\le \sum_{(t, \alpha) \in I_V(H)} \sum_{i=1}^m v_i \alpha_i \\
+    &\le \int_{S_V(H + V_{\mathrm{sum}})} \Bigl(\sum_{i=1}^m v_i y_i\Bigr)\, dy,
+\end{align*}
+using the inclusions $S_V(H) \subseteq \bigcup_{x \in I_V(H)} Q_x \subseteq S_V(H + V_{\mathrm{sum}})$ from the proof of Lemma~\ref{lem:simplex-bounds}.
+
+To evaluate the continuous integral over $S_V(T)$ for any $T > 0$, change variables $u_0 = v_0 y_0 / T$ and $u_i = v_i y_i / T$ ($1 \le i \le m$), mapping $S_V(T)$ onto the standard $(m+1)$-simplex $\Delta_{m+1} = \{u \in \RR_{\ge 0}^{m+1} : \sum_{j=0}^m u_j \le 1\}$:
+\[
+    \int_{S_V(T)} \Bigl(\sum_{i=1}^m v_i y_i\Bigr)\, dy = \frac{T^{m+2}}{v_0 \prod_{i=1}^m v_i} \int_{\Delta_{m+1}} \Bigl(\sum_{i=1}^m u_i\Bigr)\, du.
+\]
+By coordinate symmetry on $\Delta_{m+1}$, each of the $m + 1$ coordinates $u_0, u_1, \dots, u_m$ has the same integral $I_0 := \int_{\Delta_{m+1}} u_j\, du$. Summing over all $m + 1$ coordinates and integrating along slices $\sum_{j=0}^m u_j = r$ (where $\Vol(r \Delta_{m+1}) = \frac{r^{m+1}}{(m+1)!}$ has derivative $\frac{r^m}{m!}$) gives
+\[
+    (m + 1) I_0 = \int_{\Delta_{m+1}} \Bigl(\sum_{j=0}^m u_j\Bigr)\, du = \int_0^1 r \cdot \frac{r^m}{m!}\, dr = \frac{1}{m!\, (m + 2)} = \frac{m + 1}{(m + 2)!},
+\]
+so $I_0 = \frac{1}{(m + 2)!}$, and therefore $\int_{\Delta_{m+1}} (\sum_{i=1}^m u_i)\, du = \frac{m}{(m + 2)!}$. Substituting $T = H$ and $T = H + V_{\mathrm{sum}}$ into the sandwich inequality above and dividing by $|I_V(H)| H = \frac{H^{m+2}}{(m+1)! v_0 \prod_{i=1}^m v_i}(1 + O(H^{-1}))$ yields
+\[
+    W_H = \theta \cdot \frac{m / (m + 2)!}{1 / (m + 1)!} + O(H^{-1}) = \frac{m}{m + 2}\,\theta + O(H^{-1}),
+\]
+which gives~\eqref{eq:moment-limit}.
+\end{proof}
+
+\subsection{Truncated formal evaluation matrix and minor extraction}\label{subsec:minor-extraction}
+
+Set $d_H := \lfloor H / (2 w_0) \rfloor$.
+
+\begin{lemma}[Polar degree bound and homogenization]\label{lem:polar-homog}
+For every basis monomial $P_\mu = x^{a_0} y^b X^d \in S_W(H)$ ($a_0 \in \NN$, $b \in \{0, 1\}$, $d \in \NN^m$ with $w_0(2 a_0 + 3 b) + \sum_{i=1}^m w_i d_i \le H$), one has $a_0 + b \le d_H$. Consequently, the homogenized polynomial
+\[
+    \widetilde{P}_\mu(X, Y, Z; X_1, \dots, X_m) := X^{a_0} Y^b Z^{d_H - a_0 - b} \prod_{i=1}^m X_i^{d_i} \in \ZZ[X, Y, Z, X_1, \dots, X_m]
+\]
+is well-defined and homogeneous of uniform degree $d_H$ in $(X, Y, Z)$.
+\end{lemma}
+
+\begin{proof}
+Since $b \ge 0$ and $\sum_{i=1}^m w_i d_i \ge 0$, we have $2 w_0 (a_0 + b) \le w_0(2 a_0 + 3 b) \le H$, so $a_0 + b \le H / (2 w_0)$. Because $a_0 + b$ is a nonnegative integer, $a_0 + b \le \lfloor H / (2 w_0) \rfloor = d_H$.
+\end{proof}
+
+For each $1 \le i \le m$, define the integer truncation degree $N_i := \lceil \kappa_0 w_i \rceil$ (so $\kappa_0 w_i \le N_i < \kappa_0 w_i + 1$, and in particular $\kappa_0 w_i < N_i + 1$) and the truncated formal elliptic logarithm polynomial
+\[
+    G_{N_i}(z) := z + \sum_{n=5}^{N_i} \frac{c_n}{n} z^n \in \QQ[z],
+\]
+where $\ell(z) = z + \sum_{n=5}^\infty \frac{c_n}{n} z^n$ ($c_n \in \ZZ$) is the formal elliptic logarithm of Lemma~\ref{lem:formal-group-alg}(3). At each centre $\lambda \in \Lambda_{\mathrm{grid}}$, define the integral formal elliptic triple
+\[
+    \bigl(F_0^{(\lambda)}, F_1^{(\lambda)}, F_2^{(\lambda)}\bigr)(z) :=
+    \begin{cases}
+        \bigl(F_0(Q_\lambda, R(z)),\, F_1(Q_\lambda, R(z)),\, F_2(Q_\lambda, R(z))\bigr) & \text{(non-torsion)}, \\
+        \bigl(F_{0,O}(z),\, F_{1,O}(z),\, F_{2,O}(z)\bigr) = (-z, 1, -w(z)) & \text{(origin-period)},
+    \end{cases}
+\]
+which belongs to $\OO_{K_{\mathrm{f}}}[[z]]^3$. For each row index $r = (\lambda, (t, \alpha)) \in \Lambda_{\mathrm{grid}} \times I_V(H)$ and each basis index $\mu = (a_0, b, d)$ of $S_W(H)$, define the \emph{truncated formal jet evaluation entry}
+\begin{equation}\label{eq:eval-matrix-entry}
+    \mathcal{M}_{(\lambda, t, \alpha),\, \mu} := [z^t u^\alpha]\, \widetilde{P}_\mu\Bigl(F_0^{(\lambda)}(z), F_1^{(\lambda)}(z), F_2^{(\lambda)}(z);\; \lambda\frac{p_1}{q_1} + G_{N_1}(z) + u_1, \dots, \lambda\frac{p_m}{q_m} + G_{N_m}(z) + u_m\Bigr).
+\end{equation}
+
+\begin{proposition}[Jet automorphisms and full-rank minor extraction]\label{prop:minor-extraction}
+Assume that the hypotheses of Proposition~\ref{prop:jet-surj} hold at the rational centres $p_\lambda^{\mathrm{rat}} = (Q_\lambda, \lambda \frac{p_1}{q_1}, \dots, \lambda \frac{p_m}{q_m})$ (non-torsion regime) or $(P_0, \lambda \frac{p_1}{q_1}, \dots, \lambda \frac{p_m}{q_m})$ (origin-period regime, with $p_i / q_i \ne 0$ for all $1 \le i \le m$), and that $v_0 \kappa_0 > 1/\theta$. Then for all $H \ge H_0$, the $M_H \times \dim_\CC S_W(H)$ matrix $\mathcal{M}$ has full row rank $M_H$. Consequently, there exist $M_H$ basis indices $\mu_1, \dots, \mu_{M_H}$ of $S_W(H)$ such that the $M_H \times M_H$ minor
+\[
+    \Delta_H := \det\Bigl(\mathcal{M}_{(\lambda, t, \alpha),\, \mu_j}\Bigr)
+\]
+is nonzero.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:jet-surj}, the uniformizing jet evaluation map $\mathrm{ev}^{\mathrm{unif}}_H : S_W(H) \to \CC^{K \times I_V(H)}$ at the rational centres $p_\lambda^{\mathrm{rat}}$ is surjective for all $H \ge H_0$ (in the origin-period regime, since $p_i/q_i \ne 0$, the $K$ centres lie on the line $\mathcal{L}_{\mathrm{rat}} = \{P_0\} \times \{(t \frac{p_1}{q_1}, \dots, t \frac{p_m}{q_m}) : t \in \PP^1\}$, matching the origin-period configuration of Section~\ref{subsec:curve-ineq}).
+
+We express $\mathcal{M}$ as the composition of $\mathrm{ev}^{\mathrm{unif}}_H$ with two invertible block-diagonal linear automorphisms $T^{(1)}$ and $T^{(2)}$ of $\CC^{K \times I_V(H)}$ (up to nonzero diagonal factorial scaling).
+
+\emph{Step 1: The truncated formal reparametrization automorphism $T^{(1)}$.}
+At each centre $\lambda \in \Lambda_{\mathrm{grid}}$, consider the formal change of local variables from uniformizing $(\zeta, \xi_1, \dots, \xi_m)$ to formal $(z, u_1, \dots, u_m)$ given by
+\[
+    \zeta = \ell(z), \qquad \xi_i = u_i + \bigl(G_{N_i}(z) - \ell(z)\bigr) = u_i + \tau_{N_i}(z) \qquad (1 \le i \le m).
+\]
+Observe how this substitution acts on any monomial $\zeta^k \xi^\beta$ with $(k, \beta) \in I_V(H)$:
+\[
+    \ell(z)^k \prod_{i=1}^m \bigl(u_i + \tau_{N_i}(z)\bigr)^{\beta_i} = z^k u^\beta + \text{higher terms}.
+\]
+Because $\ell(z) = z + O(z^5)$, every non-leading term of $\ell(z)^k$ has $z$-degree $\ge k + 4$, strictly increasing the $V$-weight by at least $4 v_0 > 0$. Likewise, since $\tau_{N_i}(z) \in z^{N_i + 1}\CC[[z]]$, replacing a single factor $u_i$ (of $V$-weight $v_i$) by a monomial $z^s$ with $s \ge N_i + 1$ changes the $V$-weight by
+\[
+    v_0 s - v_i \ge v_0 (N_i + 1) - v_i > v_0 \kappa_0 w_i - \frac{w_i}{\theta} = w_i\Bigl(v_0 \kappa_0 - \frac{1}{\theta}\Bigr) > 0,
+\]
+by our hypothesis $v_0 \kappa_0 > 1/\theta$. Therefore every non-leading monomial $z^t u^\alpha$ appearing in the expansion of $\ell(z)^k \prod_{i=1}^m (u_i + \tau_{N_i}(z))^{\beta_i}$ has $\cost_V(t, \alpha) > \cost_V(k, \beta)$.
+
+Ordering the finite index set $I_V(H)$ by non-decreasing $V$-weight $\cost_V(t, \alpha)$, the induced linear operator $T^{(1)}_\lambda : \CC^{I_V(H)} \to \CC^{I_V(H)}$ is lower-triangular with every diagonal entry equal to $1$, hence invertible (with $\det T^{(1)}_\lambda = 1$). Note that this also shows that the truncation to $I_V(H)$ is well-defined: terms with $\cost_V(k, \beta) > H$ can only contribute to monomials $z^t u^\alpha$ with $\cost_V(t, \alpha) > H$, so they never enter $I_V(H)$.
+
+\emph{Step 2: The projective trivialization automorphism $T^{(2)}$.}
+In the non-torsion regime, homogenizing $P_\mu(x, y; X_1, \dots, X_m)$ to $\widetilde{P}_\mu(X, Y, Z; X_1, \dots, X_m)$ of degree $d_H$ in $(X, Y, Z)$ and substituting $(F_0(Q_\lambda, R(z)), F_1(Q_\lambda, R(z)), F_2(Q_\lambda, R(z)))$ multiplies the affine pullback of $P_\mu$ at $Q_\lambda$ by the univariate power series $u_\lambda(z) := F_2(Q_\lambda, R(z))^{d_H} \in \CC[[z]]$. By Proposition~\ref{prop:bosma-lenstra-alg}(2), $u_\lambda(0) = (Y_\lambda Z_\lambda)^{d_H} \ne 0$, so $u_\lambda(z)$ is a unit in $\CC[[z]]$. In the origin-period regime, translating the fixed non-$2$-torsion point $P_0 = (x_0, y_0)$ to $O$ via the Bosma--Lenstra automorphism $Q \mapsto Q - P_0$ maps $S_W(H)$ isomorphically onto the corresponding polar space at $P_0$, and multiplying by $F_{1,O}(z)^{d_H} = 1$ gives the trivial unit $u_\lambda(z) = 1$ (so $T^{(2)}_\lambda = I$ up to the fixed translation isomorphism on $S_W(H)$).
+
+For any unit $u_\lambda(z) = \sum_{s \ge 0} c_s z^s \in \CC[[z]]^\times$ ($c_0 \ne 0$), multiplying a power series in $(z, u)$ by $u_\lambda(z)$ preserves the $u$-exponent $\alpha$ and only increases the $z$-exponent $t$. Thus on each $(\lambda, \alpha)$-block of $I_V(H)$, it acts by a lower-triangular Toeplitz matrix $T^{(2)}_\lambda$ with diagonal entries all equal to $c_0 \ne 0$, hence invertible.
+
+Combining Steps~1 and~2, we obtain $\mathcal{M} = T^{(2)} T^{(1)} D_{\mathrm{fact}} \mathrm{ev}^{\mathrm{unif}}_H$, where $D_{\mathrm{fact}}$ is the invertible diagonal matrix with entries $(t! \prod_{i=1}^m \alpha_i!)^{-1}$. Since $\mathrm{ev}^{\mathrm{unif}}_H$ has full row rank $M_H$ and $T^{(2)}, T^{(1)}, D_{\mathrm{fact}}$ are invertible, $\mathcal{M}$ has full row rank $M_H$, and therefore possesses a nonvanishing $M_H \times M_H$ minor $\Delta_H \ne 0$.
+\end{proof}
+
+\subsection{Denominator clearing and the arithmetic lower bound}\label{subsec:arith-lower}
+
+For every integer $N \ge 1$, set $D_N := \lcm(1, 2, \dots, N)$.
+
+\begin{lemma}[Chebyshev clearing and multinomial integrality]\label{lem:denom-clearing}
+\begin{enumerate}
+    \item Let $C_{\mathrm{cheb}} := \log 4 + 4$. For every integer $N \ge 1$,
+    \begin{equation}\label{eq:chebyshev}
+        \log D_N \le C_{\mathrm{cheb}}\, N,
+    \end{equation}
+    and the scaled truncated logarithm polynomial $D_N G_N(z) = D_N \bigl(z + \sum_{n=5}^N \frac{c_n}{n} z^n\bigr)$ lies in $\ZZ[z]$.
+    \item Let $R$ be a commutative ring, $\lambda \in R$, $p_i, q_i \in \ZZ$ with $q_i \ne 0$, $G_i(z) \in \QQ[z]$ with $D_i G_i(z) \in \ZZ[z]$ ($D_i \in \ZZ_{\ge 1}$), and $a, \alpha \in \NN^m$ with $\alpha_i \le a_i$ for all $1 \le i \le m$. Then
+    \[
+        \Bigl(\prod_{i=1}^m q_i^{a_i - \alpha_i} D_i^{a_i}\Bigr) \cdot [u^\alpha] \prod_{i=1}^m \Bigl(\lambda \frac{p_i}{q_i} + G_i(z) + u_i\Bigr)^{a_i} \in R[z].
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), note that $\log D_N = \psi(N)$, where $\psi(x) = \sum_{p^k \le x} \log p$ is Chebyshev's second prime-counting function. By Chebyshev's elementary bound \cite[Theorem 415]{HardyWright2008}, $\psi(N) \le (\log 4 + 4) N$ for all $N \ge 1$ (indeed, $\psi(N) \le 2 N \log 2$ for large $N$, and the constant $\log 4 + 4$ holds for all $N \ge 1$ unconditionally). Since every integer $1 \le n \le N$ divides $D_N$, each coefficient $D_N \cdot \frac{c_n}{n} = c_n (D_N / n)$ is an integer, so $D_N G_N(z) \in \ZZ[z]$.
+
+For (2), expanding each factor $(\lambda \frac{p_i}{q_i} + G_i(z) + u_i)^{a_i}$ by the binomial theorem and extracting $[u^\alpha]$ gives
+\[
+    [u^\alpha] \prod_{i=1}^m \Bigl(\lambda \frac{p_i}{q_i} + G_i(z) + u_i\Bigr)^{a_i} = \prod_{i=1}^m \binom{a_i}{\alpha_i} \Bigl(\lambda \frac{p_i}{q_i} + G_i(z)\Bigr)^{a_i - \alpha_i}.
+\]
+Multiplying the $i$-th factor by $q_i^{a_i - \alpha_i} D_i^{a_i} = D_i^{\alpha_i} (q_i D_i)^{a_i - \alpha_i}$ yields
+\[
+    \binom{a_i}{\alpha_i} D_i^{\alpha_i} \bigl(\lambda p_i D_i + q_i \cdot (D_i G_i(z))\bigr)^{a_i - \alpha_i},
+\]
+which lies in $R[z]$ because $\lambda \in R$, $p_i, q_i, D_i \in \ZZ$, and $D_i G_i(z) \in \ZZ[z]$. Taking the product over $1 \le i \le m$ proves~(2).
+\end{proof}
+
+\begin{proposition}[Arithmetic lower bound]\label{prop:arith-lower}
+Let $\Delta_H \ne 0$ be the $M_H \times M_H$ minor from Proposition~\ref{prop:minor-extraction}, with $w_i = \lceil \log q_i \rceil$ ($1 \le i \le m$), $w_1 \le w_2 \le \dots \le w_m$, and $N_i = \lceil \kappa_0 w_i \rceil$. Then
+\begin{equation}\label{eq:arith-lower}
+    \frac{\log|\Delta_H|}{M_H H} \ge -(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider any entry $\mathcal{M}_{r, \mu_j}$ of the minor $\Delta_H$, where row $r = (\lambda, t, \alpha) \in \Lambda_{\mathrm{grid}} \times I_V(H)$ and column $\mu_j = (a_0^{(j)}, b^{(j)}, d^{(j)})$ satisfies $w_0(2 a_0^{(j)} + 3 b^{(j)}) + \sum_{i=1}^m w_i d_i^{(j)} \le H$. If $\alpha_i > d_i^{(j)}$ for any $i$, then $\mathcal{M}_{r, \mu_j} = 0$. Otherwise $\alpha_i \le d_i^{(j)}$ for all $1 \le i \le m$, and since the elliptic factor $F_0^{(\lambda)}(z)^{a_0^{(j)}} F_1^{(\lambda)}(z)^{b^{(j)}} F_2^{(\lambda)}(z)^{d_H - a_0^{(j)} - b^{(j)}}$ lies in $\OO_{K_{\mathrm{f}}}[[z]]$, Lemma~\ref{lem:denom-clearing}(1)--(2) (with $R = \OO_{K_{\mathrm{f}}}$) shows that
+\[
+    \Bigl(\prod_{i=1}^m q_i^{-\alpha_i}\Bigr) \cdot \mathcal{M}_{r, \mu_j} \cdot \Bigl(\prod_{i=1}^m q_i^{d_i^{(j)}} D_{N_i}^{d_i^{(j)}}\Bigr) \in \OO_{K_{\mathrm{f}}}.
+\]
+Because the row scaling $\prod_{i=1}^m q_i^{-\alpha_i}$ depends only on row $r$ and the column scaling $\prod_{i=1}^m q_i^{d_i^{(j)}} D_{N_i}^{d_i^{(j)}}$ depends only on column $j$, taking the determinant of this rescaled $M_H \times M_H$ matrix yields a nonzero element
+\[
+    \widetilde{\Delta}_H := \Delta_H \cdot \Bigl(\prod_{r = (\lambda, t, \alpha)} \prod_{i=1}^m q_i^{-\alpha_i}\Bigr) \cdot \Bigl(\prod_{j=1}^{M_H} \prod_{i=1}^m q_i^{d_i^{(j)}} D_{N_i}^{d_i^{(j)}}\Bigr) \in \OO_{K_{\mathrm{f}}} \setminus \{0\}.
+\]
+By Lemma~\ref{lem:cm-rationality}(2) (for $K_{\mathrm{f}} = F$) and integrality in $\ZZ \setminus \{0\}$ (for $K_{\mathrm{f}} = \QQ$), we have $|\widetilde{\Delta}_H| \ge 1$. Taking logarithms yields
+\begin{equation}\label{eq:arith-clearing-sum}
+    \log|\Delta_H| \ge \sum_{r = (\lambda, t, \alpha)} \sum_{i=1}^m \alpha_i \log q_i - \sum_{j=1}^{M_H} \sum_{i=1}^m d_i^{(j)} \log q_i - \sum_{j=1}^{M_H} \sum_{i=1}^m d_i^{(j)} \log D_{N_i}.
+\end{equation}
+
+We estimate each of the three sums on the right-hand side of~\eqref{eq:arith-clearing-sum} using $w_i - 1 < \log q_i \le w_i$ and $w_1 \le w_i$ ($1 \le i \le m$):
+\begin{enumerate}
+    \item For every row $r = (\lambda, t, \alpha)$, we have $\sum_{i=1}^m w_i \alpha_i = \theta \sum_{i=1}^m v_i \alpha_i \le \theta H \le H$, so $\sum_{i=1}^m \alpha_i \le \frac{1}{w_1} \sum_{i=1}^m w_i \alpha_i \le \frac{H}{w_1}$. Therefore
+    \[
+        \sum_{r = (\lambda, t, \alpha)} \sum_{i=1}^m \alpha_i \log q_i \ge \sum_{r = (\lambda, t, \alpha)} \sum_{i=1}^m \alpha_i (w_i - 1) \ge M_H H W_H - M_H \frac{H}{w_1} = M_H H\Bigl(W_H - \frac{1}{w_1}\Bigr).
+    \]
+    \item For every column $\mu_j$, we have $\sum_{i=1}^m d_i^{(j)} \log q_i \le \sum_{i=1}^m w_i d_i^{(j)} \le H$, so the second sum is at most $M_H H$.
+    \item For the third sum, Lemma~\ref{lem:denom-clearing}(1) and $N_i = \lceil \kappa_0 w_i \rceil \le \kappa_0 w_i + 1$ yield
+    \[
+        \sum_{i=1}^m d_i^{(j)} \log D_{N_i} \le C_{\mathrm{cheb}} \sum_{i=1}^m d_i^{(j)} (\kappa_0 w_i + 1) \le \kappa_0 C_{\mathrm{cheb}} H + C_{\mathrm{cheb}} \sum_{i=1}^m d_i^{(j)} \le H\Bigl(\kappa_0 C_{\mathrm{cheb}} + \frac{C_{\mathrm{cheb}}}{w_1}\Bigr),
+    \]
+    since $\sum_{i=1}^m d_i^{(j)} \le \frac{1}{w_1} \sum_{i=1}^m w_i d_i^{(j)} \le \frac{H}{w_1}$. Summing over $1 \le j \le M_H$ bounds the third sum by $M_H H\bigl(\kappa_0 C_{\mathrm{cheb}} + \frac{C_{\mathrm{cheb}}}{w_1}\bigr)$.
+\end{enumerate}
+Substituting these three estimates into~\eqref{eq:arith-clearing-sum} and dividing by $M_H H$ yields~\eqref{eq:arith-lower}.
+\end{proof}
+
+\section{Analytic Row Expansion and Determinant Upper Bound}\label{sec:analytic}
+
+We now derive an analytic upper bound on $\log|\Delta_H|/(M_H H)$ by factoring out the block-diagonal Toeplitz multiplier $\Phi_\lambda(z)^{d_H}$, expanding the stripped theta-evaluation determinant in powers of the rational-approximation perturbations, and applying Cauchy's estimates, Schwarz's lemma, and a combinatorial fiber decomposition.
+
+\subsection{Block-diagonal $\Phi$-factorization and multinomial row expansion}\label{subsec:row-expansion}
+
+For each $\lambda \in \Lambda_{\mathrm{grid}}$ and $1 \le i \le m$, define the holomorphic perturbation series
+\begin{equation}\label{eq:eps-def}
+    \varepsilon_{\lambda, i}(z) := \lambda\Bigl(\frac{p_i}{q_i} - u'\Bigr) + \bigl(G_{N_i}(z) - \ell(z)\bigr) = \lambda\Bigl(\frac{p_i}{q_i} - u'\Bigr) + \tau_{N_i}(z),
+\end{equation}
+so that
+\[
+    \lambda \frac{p_i}{q_i} + G_{N_i}(z) + u_i = \bigl(z_\lambda + \ell(z)\bigr) + \varepsilon_{\lambda, i}(z) + u_i,
+\]
+where $z_\lambda = \lambda u'$ (or $\lambda \omega$ in the origin-period regime). Set
+\[
+    \rho_0 := \min\!\Bigl(\frac{1}{2},\; \frac{r_E}{4},\; \frac{r_E}{2} e^{-\nu / \kappa_0}\Bigr), \qquad C_\varepsilon(K) := \max\!\bigl(1,\; c_\tau e^\nu K^{e/2} + 2\bigr).
+\]
+
+\begin{lemma}[Perturbation bound and block-diagonal $\Phi$-factorization]\label{lem:phi-factor-det}
+\mbox{}
+\begin{enumerate}
+    \item For every $\lambda \in \Lambda_{\mathrm{grid}}$, every $1 \le i \le m$, and every $z \in \CC$ with $|z| \le \rho_0$,
+    \begin{equation}\label{eq:eps-bound}
+        \bigl|\varepsilon_{\lambda, i}(z)\bigr| \le C_\varepsilon(K)\, e^{-\nu w_i}.
+    \end{equation}
+    \item Define the $M_H \times M_H$ stripped theta-evaluation matrix $B_H$ with entries
+    \begin{align*}
+        (B_H)_{(\lambda, t, \alpha),\, \mu_j} := [z^t u^\alpha]\Biggl(&\Theta_0\bigl(z_\lambda + \ell(z)\bigr)^{a_0^{(j)}} \Theta_1\bigl(z_\lambda + \ell(z)\bigr)^{b^{(j)}} \\
+        &\times \Theta_2\bigl(z_\lambda + \ell(z)\bigr)^{d_H - a_0^{(j)} - b^{(j)}} \prod_{i=1}^m \Bigl(\lambda \frac{p_i}{q_i} + G_{N_i}(z) + u_i\Bigr)^{d_i^{(j)}}\Biggr).
+    \end{align*}
+    Then the minor $\Delta_H$ factors as
+    \begin{equation}\label{eq:det-phi-factor}
+        \Delta_H = \Bigl(\prod_{\lambda \in \Lambda_{\mathrm{grid}}} \Phi_\lambda(0)^{d_H |I_V(H)|}\Bigr) \cdot \det(B_H),
+    \end{equation}
+    where $\Phi_\lambda(0) = \Phi_{Q_\lambda}(0)$ in the non-torsion regime and $\Phi_\lambda(0) = \Phi_{O,\lambda}(0)$ in the origin-period regime.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), by Propositions~\ref{prop:non-torsion-grid}(2) and \ref{prop:origin-period}(1), $|\lambda| \le c_\tau K^{e/2}$. By~\eqref{eq:approx-hyp} and $\log q_i > w_i - 1$, we have $|p_i/q_i - u'| \le q_i^{-\nu} = e^{-\nu \log q_i} \le e^\nu e^{-\nu w_i}$. Since $N_i = \lceil \kappa_0 w_i \rceil$ satisfies $\kappa_0 w_i < N_i + 1$, Lemma~\ref{lem:formal-unif-tail}(2) gives $|\tau_{N_i}(z)| \le 2 e^{-\nu w_i}$ on $|z| \le \rho_0$. Summing via the triangle inequality yields
+\[
+    \bigl|\varepsilon_{\lambda, i}(z)\bigr| \le c_\tau K^{e/2} e^\nu e^{-\nu w_i} + 2 e^{-\nu w_i} = \bigl(c_\tau e^\nu K^{e/2} + 2\bigr) e^{-\nu w_i} \le C_\varepsilon(K)\, e^{-\nu w_i}.
+\]
+
+For (2), substitute $F_k^{(\lambda)}(z) = \Phi_\lambda(z) \Theta_k(z_\lambda + \ell(z))$ (from Proposition~\ref{prop:bosma-lenstra}(2) or Proposition~\ref{prop:origin-period}(2)) into~\eqref{eq:eval-matrix-entry}. Because $\widetilde{P}_{\mu_j}$ is homogeneous of degree $d_H$ in $(X, Y, Z)$, the univariate series $\Phi_\lambda(z)^{d_H} = \sum_{s=0}^\infty \phi_{\lambda, s} z^s$ (with $\phi_{\lambda, 0} = \Phi_\lambda(0)^{d_H}$) factors out in front of the entire expression inside $[z^t u^\alpha]$. Hence for every fixed $(\lambda, \alpha)$ and $0 \le t \le T_\alpha$,
+\[
+    \mathcal{M}_{(\lambda, t, \alpha),\, \mu_j} = \sum_{s=0}^t \phi_{\lambda, t - s}\, (B_H)_{(\lambda, s, \alpha),\, \mu_j}.
+\]
+In matrix form, the $M_H \times M_H$ submatrix defining $\Delta_H$ equals $L_\Phi \cdot B_H$, where $L_\Phi$ is block-diagonal across all pairs $(\lambda, \alpha)$, and each $(\lambda, \alpha)$-block is a $(T_\alpha + 1) \times (T_\alpha + 1)$ lower-triangular Toeplitz matrix with every diagonal entry equal to $\phi_{\lambda, 0} = \Phi_\lambda(0)^{d_H}$. Taking determinants gives $\det(L_\Phi) = \prod_{\lambda \in \Lambda_{\mathrm{grid}}} \Phi_\lambda(0)^{d_H |I_V(H)|}$, establishing~\eqref{eq:det-phi-factor}.
+\end{proof}
+
+\begin{lemma}[Multinomial row expansion of $B_H$]\label{lem:row-expansion}
+For every row $r = (\lambda, t, \alpha) \in \Lambda_{\mathrm{grid}} \times I_V(H)$ and every column $\mu = (a_0, b, d)$ of $S_W(H)$,
+\begin{equation}\label{eq:row-expansion}
+    (B_H)_{(\lambda, t, \alpha),\, \mu} = \sum_{\tau \in \NN^m} \sum_{k=0}^t \Bigl(\prod_{i=1}^m \binom{\alpha_i + \tau_i}{\alpha_i}\Bigr) \cdot c_{\lambda, t, \tau, k} \cdot \frac{1}{k!} g_{\mu, \alpha + \tau}^{(k)}(z_\lambda),
+\end{equation}
+where:
+\begin{enumerate}
+    \item $c_{\lambda, t, \tau, k} := [z^t]\Bigl(\ell(z)^k \prod_{i=1}^m \varepsilon_{\lambda, i}(z)^{\tau_i}\Bigr)$ depends only on $(\lambda, t, \tau, k)$ and is independent of $\mu$;
+    \item for every $\beta \in \NN^m$, $g_{\mu, \beta} : \CC \to \CC$ is the entire function
+    \[
+        g_{\mu, \beta}(w) := \Theta_0(w)^{a_0} \Theta_1(w)^b \Theta_2(w)^{d_H - a_0 - b} \prod_{i=1}^m \binom{d_i}{\beta_i} w^{d_i - \beta_i},
+    \]
+    understood to vanish identically if $\beta_i > d_i$ for any $1 \le i \le m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall the elementary binomial identity
+\begin{equation}\label{eq:binom-id}
+    \binom{d_i}{\alpha_i} \binom{d_i - \alpha_i}{\tau_i} = \binom{\alpha_i + \tau_i}{\alpha_i} \binom{d_i}{\alpha_i + \tau_i} \qquad (d_i, \alpha_i, \tau_i \in \NN),
+\end{equation}
+which holds trivially when $\alpha_i + \tau_i > d_i$ (both sides vanish) and follows by expanding factorials when $\alpha_i + \tau_i \le d_i$.
+
+In $(B_H)_{(\lambda, t, \alpha), \mu}$, extracting $[u^\alpha]$ from $\prod_{i=1}^m \bigl((z_\lambda + \ell(z)) + \varepsilon_{\lambda, i}(z) + u_i\bigr)^{d_i}$ yields $\prod_{i=1}^m \binom{d_i}{\alpha_i} \bigl((z_\lambda + \ell(z)) + \varepsilon_{\lambda, i}(z)\bigr)^{d_i - \alpha_i}$. Expanding each $(d_i - \alpha_i)$-th power by the binomial theorem and applying~\eqref{eq:binom-id} gives
+\[
+    \sum_{\tau \in \NN^m} \Bigl(\prod_{i=1}^m \binom{\alpha_i + \tau_i}{\alpha_i}\Bigr) \Bigl(\prod_{i=1}^m \varepsilon_{\lambda, i}(z)^{\tau_i}\Bigr) \cdot \prod_{i=1}^m \binom{d_i}{\alpha_i + \tau_i} \bigl(z_\lambda + \ell(z)\bigr)^{d_i - \alpha_i - \tau_i}.
+\]
+Multiplying by $\Theta_0(z_\lambda + \ell(z))^{a_0} \Theta_1(z_\lambda + \ell(z))^b \Theta_2(z_\lambda + \ell(z))^{d_H - a_0 - b}$ yields
+\[
+    \sum_{\tau \in \NN^m} \Bigl(\prod_{i=1}^m \binom{\alpha_i + \tau_i}{\alpha_i}\Bigr) \Bigl(\prod_{i=1}^m \varepsilon_{\lambda, i}(z)^{\tau_i}\Bigr) g_{\mu, \alpha + \tau}\bigl(z_\lambda + \ell(z)\bigr).
+\]
+Because $g_{\mu, \alpha + \tau}$ is entire, its Taylor expansion at $z_\lambda$ gives
+\[
+    g_{\mu, \alpha + \tau}\bigl(z_\lambda + \ell(z)\bigr) = \sum_{k=0}^\infty \frac{1}{k!} g_{\mu, \alpha + \tau}^{(k)}(z_\lambda)\, \ell(z)^k.
+\] Extracting $[z^t]$ and observing that $\ell(z)^k \in z^k \CC[[z]]$ (so $[z^t](\ell(z)^k \prod_i \varepsilon_{\lambda, i}(z)^{\tau_i}) = 0$ for $k > t$) yields~\eqref{eq:row-expansion}.
+\end{proof}
+
+\subsection{Combinatorial fiber decomposition and analytic determinant upper bound}\label{subsec:analytic-upper}
+
+Before estimating $\det(B_H)$, we isolate the combinatorial fiber-sum and Cauchy--Schwarz inequalities used in the two-case dichotomy.
+
+\begin{lemma}[Combinatorial fiber-sum and Cauchy--Schwarz dichotomy]\label{lem:fiber-comb}
+Let $M \in \ZZ_{\ge 1}$ and let $\mathcal{B}$ be a nonempty finite set.
+\begin{enumerate}
+    \item Every finite subset $S \subset \NN$ satisfies $\sum_{x \in S} x \ge \frac{|S|(|S| - 1)}{2}$. Consequently, if $\beta : \{1, \dots, M\} \to \mathcal{B}'$ and $s : \{1, \dots, M\} \to \NN$ are maps such that $s$ is injective on each fiber $F_b := \{r : \beta(r) = b\}$ of size $N_b := |F_b|$, then
+    \[
+        \sum_{r \in F_b} s(r) \ge \frac{N_b (N_b - 1)}{2}.
+    \]
+    \item Let $S_{\mathrm{small}} := \{r \in \{1, \dots, M\} : \beta(r) \in \mathcal{B}\}$, and set $K_{\min} := \sum_{b \in \mathcal{B}} \frac{N_b(N_b - 1)}{2}$. Then
+    \begin{equation}\label{eq:kmin-cs}
+        K_{\min} \ge \frac{|S_{\mathrm{small}}|^2}{2 |\mathcal{B}|} - \frac{|S_{\mathrm{small}}|}{2}.
+    \end{equation}
+    \item Let $w_\alpha, w_\tau : \{1, \dots, M\} \to \RR_{\ge 0}$ be nonnegative functions, let $A \ge 0$, $H > 0$, $\eta \in (0, 1)$, and set $S_{\mathrm{small}} := \{r : w_\alpha(r) + w_\tau(r) \le A H\}$. If $|S_{\mathrm{small}}| \le \eta M$, then
+    \begin{equation}\label{eq:case1-transverse}
+        \sum_{r=1}^M w_\tau(r) \ge (1 - \eta) A M H - \sum_{r=1}^M w_\alpha(r).
+    \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), we prove $\sum_{x \in S} x \ge \frac{|S|(|S| - 1)}{2}$ by induction on $|S|$. For $|S| = 0$ both sides are $0$. If $|S| = k + 1 \ge 1$, let $m_0 := \max S$. Since $S \setminus \{m_0\} \subseteq \{0, 1, \dots, m_0 - 1\}$ has cardinality $k$, we must have $m_0 \ge k$. By the induction hypothesis on $S \setminus \{m_0\}$,
+\[
+    \sum_{x \in S} x = \Bigl(\sum_{x \in S \setminus \{m_0\}} x\Bigr) + m_0 \ge \frac{k(k - 1)}{2} + k = \frac{(k + 1)k}{2}.
+\]
+If $s$ is injective on $F_b$, then $|s(F_b)| = |F_b| = N_b$ and $\sum_{r \in F_b} s(r) = \sum_{x \in s(F_b)} x \ge \frac{N_b(N_b - 1)}{2}$.
+
+For (2), note that $\sum_{b \in \mathcal{B}} N_b = |S_{\mathrm{small}}|$. By the Cauchy--Schwarz inequality, $|S_{\mathrm{small}}|^2 = (\sum_{b \in \mathcal{B}} 1 \cdot N_b)^2 \le |\mathcal{B}| \sum_{b \in \mathcal{B}} N_b^2$, so
+\[
+    K_{\min} = \frac{1}{2} \sum_{b \in \mathcal{B}} N_b^2 - \frac{1}{2} \sum_{b \in \mathcal{B}} N_b \ge \frac{|S_{\mathrm{small}}|^2}{2 |\mathcal{B}|} - \frac{|S_{\mathrm{small}}|}{2}.
+\]
+
+For (3), let $S_{\mathrm{large}} := \{1, \dots, M\} \setminus S_{\mathrm{small}}$. Since $|S_{\mathrm{small}}| \le \eta M$, we have $|S_{\mathrm{large}}| = M - |S_{\mathrm{small}}| \ge (1 - \eta) M$. On $S_{\mathrm{large}}$, $w_\alpha(r) + w_\tau(r) > A H$, while on $S_{\mathrm{small}}$, $w_\alpha(r) + w_\tau(r) \ge 0$. Summing over all $r \in \{1, \dots, M\}$ yields
+\[
+    \sum_{r=1}^M w_\alpha(r) + \sum_{r=1}^M w_\tau(r) \ge \sum_{r \in S_{\mathrm{large}}} \bigl(w_\alpha(r) + w_\tau(r)\bigr) \ge |S_{\mathrm{large}}| A H \ge (1 - \eta) A M H,
+\]
+which rearranges to~\eqref{eq:case1-transverse}.
+\end{proof}
+
+Now set $R_2(K) := 4(C_0 K^{e/2} + 4)$ and $R_1(K) := R_2(K) / 4 = C_0 K^{e/2} + 4$, so that $|z_\lambda| \le C_0 K^{e/2} < R_1(K)$ for all $\lambda \in \Lambda_{\mathrm{grid}}$ and $R_1(K) / R_2(K) = 1/4$. Define
+\begin{equation}\label{eq:ctot-eerr}
+    C_{\mathrm{tot}} := c_\Phi + \log C_\Phi + \log C_\Theta + c_\Theta (32 C_0^2 + 512) + 2,
+\end{equation}
+and for a source weight $w_0 = C_w K^e$ ($C_w \in \ZZ_{\ge 1}$), define
+\begin{equation}\label{eq:eerr-def}
+    E_{\mathrm{err}} := \frac{C_{\mathrm{tot}}}{C_w} + \frac{2 \log(1/\rho_0)}{v_0} + \frac{\log\bigl(4 C_\varepsilon(K) R_2(K)\bigr)}{w_1}.
+\end{equation}
+
+\begin{proposition}[Analytic determinant upper bound]\label{prop:analytic-upper}
+Fix $\eta \in (0, 1)$, $A \in (\theta, 1)$, $w_0 = C_w K^e$, and $\varepsilon > 0$. There exists $H_{\mathrm{pref}}(\varepsilon) > 0$ such that for all $H \ge H_{\mathrm{pref}}(\varepsilon)$,
+\begin{equation}\label{eq:analytic-upper}
+    \frac{\log|\Delta_H|}{M_H H} \le E_{\mathrm{err}} + \varepsilon + \max\!\left(-\nu\bigl((1 - \eta) A - W_H\bigr),\; -\log 2 \cdot \left(\frac{\eta^2 M_H}{2 |B_A(H)| H} - \frac{1}{2 H}\right)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:det-phi-factor}, Propositions~\ref{prop:non-torsion-grid}(4) and \ref{prop:origin-period}(3), $d_H \le H / (2 w_0) = H / (2 C_w K^e)$, and $K |I_V(H)| = M_H$, the factored $\Phi$-product contributes
+\begin{equation}\label{eq:phi-zero-contrib}
+    \frac{1}{M_H H} \log\Bigl|\prod_{\lambda \in \Lambda_{\mathrm{grid}}} \Phi_\lambda(0)^{d_H |I_V(H)|}\Bigr| \le \frac{d_H}{H}\bigl(\log C_\Phi + c_\Phi K^e\bigr) \le \frac{\log C_\Phi + c_\Phi}{2 C_w}.
+\end{equation}
+
+Next, expanding $\det(B_H)$ by multilinearity in the $M_H$ rows via Lemma~\ref{lem:row-expansion} yields
+\begin{equation}\label{eq:det-multilinear}
+    \det(B_H) = \sum_{(\tau, k)} \Biggl(\prod_{r=1}^{M_H} \Bigl(\prod_{i=1}^m \binom{\alpha_i^{(r)} + \tau_i^{(r)}}{\alpha_i^{(r)}}\Bigr) c_{\lambda^{(r)}, t^{(r)}, \tau^{(r)}, k^{(r)}}\Biggr) \cdot D(\tau, k),
+\end{equation}
+where the sum runs over all tuples $(\tau^{(r)}, k^{(r)})_{r=1}^{M_H}$ with $0 \le k^{(r)} \le t^{(r)}$ and $\sum_{i=1}^m w_i(\alpha_i^{(r)} + \tau_i^{(r)}) \le H$ (as $g_{\mu_j, \beta^{(r)}} \equiv 0$ whenever $\sum_{i=1}^m w_i \beta_i^{(r)} > H$), $\beta^{(r)} := \alpha^{(r)} + \tau^{(r)} \in \NN^m$, and
+\[
+    D(\tau, k) := \det_{1 \le r, j \le M_H}\!\Bigl(\frac{1}{k^{(r)}!} g_{\mu_j, \beta^{(r)}}^{(k^{(r)})}(z_{\lambda^{(r)}})\Bigr).
+\]
+Fix any single summand $(\tau, k)$ in~\eqref{eq:det-multilinear}.
+
+\emph{Step 1: Prefactor bounds via Cauchy's inequality on $|z| = \rho_0$.}
+On the circle $|z| = \rho_0 \le \min(\frac{1}{2}, \frac{r_E}{4})$, we have $M_\ell \rho_0 \le \frac{1}{8} < \frac{1}{2}$, so Lemma~\ref{lem:formal-group-majorants}(2) gives
+\[
+    |\ell(z)| \le \sum_{n=1}^\infty M_\ell^n \rho_0^n = \frac{M_\ell \rho_0}{1 - M_\ell \rho_0} \le 2 M_\ell \rho_0 \le \frac{1}{4} < 1.
+\]
+Hence on $|z| = \rho_0$, using~\eqref{eq:eps-bound},
+\[
+    \Bigl|\ell(z)^{k^{(r)}} \prod_{i=1}^m \varepsilon_{\lambda^{(r)}, i}(z)^{\tau_i^{(r)}}\Bigr| \le \prod_{i=1}^m \bigl(C_\varepsilon(K) e^{-\nu w_i}\bigr)^{\tau_i^{(r)}}.
+\]
+By Cauchy's coefficient estimate on $|z| = \rho_0$,
+\[
+    \bigl|c_{\lambda^{(r)}, t^{(r)}, \tau^{(r)}, k^{(r)}}\bigr| \le \rho_0^{-t^{(r)}} \prod_{i=1}^m \bigl(C_\varepsilon(K) e^{-\nu w_i}\bigr)^{\tau_i^{(r)}}.
+\]
+For every $1 \le r \le M_H$, we have $t^{(r)} \le H/v_0$, $\sum_{i=1}^m \tau_i^{(r)} \le \frac{1}{w_1} \sum_{i=1}^m w_i \tau_i^{(r)} \le \frac{H}{w_1}$, and
+\[
+    \prod_{i=1}^m \binom{\alpha_i^{(r)} + \tau_i^{(r)}}{\alpha_i^{(r)}} \le \prod_{i=1}^m 2^{\alpha_i^{(r)} + \tau_i^{(r)}} = 2^{\sum_{i=1}^m (\alpha_i^{(r)} + \tau_i^{(r)})} \le 2^{H/w_1}.
+\]
+Multiplying over $1 \le r \le M_H$ and taking logarithms gives
+\begin{align}
+    \frac{1}{M_H H} \log\Biggl|\prod_{r=1}^{M_H} \Bigl(\prod_{i=1}^m \binom{\alpha_i^{(r)}+\tau_i^{(r)}}{\alpha_i^{(r)}}\Bigr) c_{\lambda^{(r)}, t^{(r)}, \tau^{(r)}, k^{(r)}}\Biggr|
+    &\le \frac{\log(1/\rho_0)}{v_0} + \frac{\log\bigl(2 C_\varepsilon(K)\bigr)}{w_1} \nonumber \\
+    &\qquad - \frac{\nu}{M_H H} \sum_{r=1}^{M_H} \sum_{i=1}^m w_i \tau_i^{(r)}. \label{eq:prefactor-bound}
+\end{align}
+
+\emph{Step 2: Analytic determinant bound via Schwarz's lemma on $|T| \le 2$.}
+Define the univariate entire function
+\[
+    \Psi(T) := \det_{1 \le r, j \le M_H}\!\Bigl(\frac{1}{k^{(r)}!} g_{\mu_j, \beta^{(r)}}^{(k^{(r)})}\bigl(T \cdot z_{\lambda^{(r)}}\bigr)\Bigr) \qquad (T \in \CC),
+\]
+so that $D(\tau, k) = \Psi(1)$. On the disc $|w| \le R_2(K)$, Proposition~\ref{prop:bosma-lenstra}(1) gives
+\[
+    \bigl|g_{\mu_j, \beta^{(r)}}(w)\bigr| \le \bigl(C_\Theta e^{c_\Theta R_2(K)^2}\bigr)^{d_H} \prod_{i=1}^m 2^{d_i^{(j)}} R_2(K)^{d_i^{(j)}}.
+\]
+Since $R_2(K) = 4(C_0 K^{e/2} + 4)$, we have $R_2(K)^2 \le 32 C_0^2 K^e + 512 \le (32 C_0^2 + 512) K^e$, so
+\[
+    d_H\bigl(\log C_\Theta + c_\Theta R_2(K)^2\bigr) \le \frac{H}{2 C_w}\bigl(\log C_\Theta + c_\Theta(32 C_0^2 + 512)\bigr).
+\]
+Also $\sum_{i=1}^m d_i^{(j)} \le \frac{H}{w_1}$, giving $\prod_{i=1}^m (2 R_2(K))^{d_i^{(j)}} \le (2 R_2(K))^{H/w_1}$. Now for any $T \in \CC$ with $|T| = 2$, every point $T z_{\lambda^{(r)}}$ satisfies $|T z_{\lambda^{(r)}}| \le 2 C_0 K^{e/2} \le R_2(K)/2$, so the closed disc of radius $R_2(K)/2$ around $T z_{\lambda^{(r)}}$ is contained in $|w| \le R_2(K)$. By Cauchy's derivative estimate on this disc (and $R_2(K)/2 \ge 8 > 1$),
+\[
+    \Bigl|\frac{1}{k^{(r)}!} g_{\mu_j, \beta^{(r)}}^{(k^{(r)})}\bigl(T z_{\lambda^{(r)}}\bigr)\Bigr| \le \Bigl(\frac{2}{R_2(K)}\Bigr)^{k^{(r)}} \sup_{|w| \le R_2(K)} \bigl|g_{\mu_j, \beta^{(r)}}(w)\bigr| \le \sup_{|w| \le R_2(K)} \bigl|g_{\mu_j, \beta^{(r)}}(w)\bigr|.
+\]
+Expanding the $M_H!$ terms of $\Psi(T)$ (with $\log(M_H!) \le M_H \log M_H = O(M_H \log H)$) gives, for all $|T| = 2$,
+\begin{equation}\label{eq:psi-sup}
+    \frac{\log|\Psi(T)|}{M_H H} \le \frac{\log C_\Theta + c_\Theta(32 C_0^2 + 512)}{2 C_w} + \frac{\log\bigl(2 R_2(K)\bigr)}{w_1} + O\Bigl(\frac{\log H}{H}\Bigr).
+\end{equation}
+
+Next we bound $\ord_{T=0} \Psi(T)$ from below. Expanding each entry of $\Psi(T)$ as a power series in $T$,
+\[
+    \frac{1}{k^{(r)}!} g_{\mu_j, \beta^{(r)}}^{(k^{(r)})}\bigl(T z_{\lambda^{(r)}}\bigr) = \sum_{n=0}^\infty \binom{n + k^{(r)}}{k^{(r)}} (z_{\lambda^{(r)}})^n \cdot \frac{1}{(n + k^{(r)})!} g_{\mu_j, \beta^{(r)}}^{(n + k^{(r)})}(0)\, T^n.
+\]
+By multilinearity of the determinant in the rows, $\Psi(T)$ is a sum over tuples $(n_1, \dots, n_{M_H}) \in \NN^{M_H}$ of scalar multiples of
+\[
+    \det_{1 \le r, j \le M_H}\!\Bigl(g_{\mu_j, \beta^{(r)}}^{(s_r)}(0)\Bigr) \cdot T^{\sum_{r=1}^{M_H} n_r}, \qquad s_r := n_r + k^{(r)} \ge k^{(r)}.
+\]
+If two distinct rows $r_1 \ne r_2$ satisfy both $\beta^{(r_1)} = \beta^{(r_2)}$ and $s_{r_1} = s_{r_2}$, then those two rows of the determinant are identical, so the determinant vanishes. Thus every nonzero term in the power-series expansion of $\Psi(T)$ has $s$ injective on every fiber $F_b = \{r : \beta^{(r)} = b\}$. Applying Lemma~\ref{lem:fiber-comb}(1) to every $b \in B_A(H)$ and letting $K_{\min} := \sum_{b \in B_A(H)} \frac{N_b(N_b - 1)}{2}$, we deduce
+\[
+    \sum_{r=1}^{M_H} n_r = \sum_{r=1}^{M_H} s_r - \sum_{r=1}^{M_H} k^{(r)} \ge \sum_{b \in B_A(H)} \sum_{r \in F_b} s_r - \sum_{r=1}^{M_H} k^{(r)} \ge K_{\min} - \sum_{r=1}^{M_H} k^{(r)}.
+\]
+Hence $\ord_{T=0} \Psi(T) \ge \max\bigl(0,\, K_{\min} - \sum_{r=1}^{M_H} k^{(r)}\bigr)$. Because $k^{(r)} \le t^{(r)} \le H/v_0$, we have $\sum_{r=1}^{M_H} k^{(r)} \le M_H H / v_0$. Applying Schwarz's lemma to $\Psi(T)$ on $|T| \le 2$ at $T = 1$ gives $|\Psi(1)| \le 2^{-\ord_{T=0}\Psi(T)} \sup_{|T|=2} |\Psi(T)|$. Combining with~\eqref{eq:psi-sup} and $\log 2 \le \log(1/\rho_0)$ (since $\rho_0 \le 1/2$) yields
+\begin{equation}\label{eq:psi-bound}
+    \frac{\log|D(\tau, k)|}{M_H H} \le \frac{\log C_\Theta + c_\Theta(32 C_0^2 + 512)}{2 C_w} + \frac{\log(1/\rho_0)}{v_0} + \frac{\log\bigl(2 R_2(K)\bigr)}{w_1} - \log 2 \cdot \frac{K_{\min}}{M_H H} + O\Bigl(\frac{\log H}{H}\Bigr).
+\end{equation}
+
+\emph{Step 3: Two-case combinatorial dichotomy.}
+Let $S_{\mathrm{small}} := \{r \in \{1, \dots, M_H\} : \beta^{(r)} \in B_A(H)\} = \{r : \sum_{i=1}^m w_i(\alpha_i^{(r)} + \tau_i^{(r)}) \le A H\}$.
+\begin{itemize}
+    \item \emph{Case 1 ($|S_{\mathrm{small}}| \le \eta M_H$):} Applying Lemma~\ref{lem:fiber-comb}(3) with $w_\alpha(r) = \sum_{i=1}^m w_i \alpha_i^{(r)}$ and $w_\tau(r) = \sum_{i=1}^m w_i \tau_i^{(r)}$ (and $\sum_{r=1}^{M_H} w_\alpha(r) = M_H H W_H$) gives
+    \[
+        \frac{1}{M_H H} \sum_{r=1}^{M_H} \sum_{i=1}^m w_i \tau_i^{(r)} \ge (1 - \eta) A - W_H.
+    \]
+    Using $K_{\min} \ge 0$, the negative contribution from~\eqref{eq:prefactor-bound} is at most $-\nu\bigl((1 - \eta) A - W_H\bigr)$.
+    \item \emph{Case 2 ($|S_{\mathrm{small}}| > \eta M_H$):} By Lemma~\ref{lem:fiber-comb}(2) and $|S_{\mathrm{small}}| \le M_H$,
+    \[
+        K_{\min} \ge \frac{|S_{\mathrm{small}}|^2}{2 |B_A(H)|} - \frac{|S_{\mathrm{small}}|}{2} \ge \frac{\eta^2 M_H^2}{2 |B_A(H)|} - \frac{M_H}{2}.
+    \]
+    Dividing by $M_H H$ gives $\frac{K_{\min}}{M_H H} \ge \frac{\eta^2 M_H}{2 |B_A(H)| H} - \frac{1}{2H}$, so the negative contribution from~\eqref{eq:psi-bound} is at most $-\log 2 \cdot \bigl(\frac{\eta^2 M_H}{2 |B_A(H)| H} - \frac{1}{2H}\bigr)$.
+\end{itemize}
+
+\emph{Step 4: Summing over all tuples $(\tau, k)$.}
+For each row $r$, the number of choices of $k^{(r)} \in \{0, \dots, t^{(r)}\}$ is at most $H/v_0 + 1$, and the number of choices of $\tau^{(r)} \in \Delta_w(H)$ is $O(H^m)$ by Lemma~\ref{lem:simplex-bounds}(1). Hence the total number of summands in~\eqref{eq:det-multilinear} is bounded by $(C_1 H^{m+1})^{M_H}$, whose logarithm divided by $M_H H$ is $O(\frac{\log H}{H}) \to 0$ as $H \to \infty$. Combining~\eqref{eq:phi-zero-contrib}, \eqref{eq:prefactor-bound}, \eqref{eq:psi-bound}, and the two cases above, and observing that
+\[
+    \frac{c_\Phi + \log C_\Phi + \log C_\Theta + c_\Theta(32 C_0^2 + 512)}{2 C_w} + \frac{2\log(1/\rho_0)}{v_0} + \frac{\log\bigl(4 C_\varepsilon(K) R_2(K)\bigr)}{w_1} \le E_{\mathrm{err}},
+\]
+we absorb all $O(\frac{\log H}{H})$ terms into $\varepsilon$ for $H \ge H_{\mathrm{pref}}(\varepsilon)$, establishing~\eqref{eq:analytic-upper}.
+\end{proof}
+
+\section{Non-Circular Parameter Closure and Proof of Theorems~\ref{thm:cm} and \ref{thm:general}}\label{sec:closure}
+
+We now verify that the parameters $(\theta, A, \eta, \kappa_0, \rho_0, v_0, C_w, m, L_{\mathrm{grid}}, K, w_0, w_1, \dots, w_m)$ can be selected in a strictly non-circular order so that every geometric, arithmetic, and analytic hypothesis of Sections~\ref{sec:prelim}--\ref{sec:analytic} holds simultaneously and the asymptotic arithmetic lower bound of Proposition~\ref{prop:arith-lower} strictly exceeds the asymptotic analytic upper bound of Proposition~\ref{prop:analytic-upper}.
+
+\subsection{Elementary exponential and binomial thresholds}\label{subsec:elem-thresholds}
+
+We begin by recording the elementary inequalities and growth thresholds that govern the parameter selection.
+
+\begin{lemma}[Bernoulli, quadratic binomial, and exponential growth bounds]\label{lem:elem-thresholds}
+Let $x \in (-\infty, 1]$, $\delta \ge 0$, and $m, n \in \NN$.
+\begin{enumerate}
+    \item \emph{Bernoulli's inequality:} $(1 - x)^n \ge 1 - n x$.
+    \item \emph{Quadratic binomial lower bound:} $(1 + \delta)^m \ge 1 + m \delta + \frac{m(m - 1)}{2} \delta^2$.
+    \item \emph{Exponential threshold:} For any $\theta \in (0, 1)$ and any $B \in \RR$, setting $\delta := \theta^{-1} - 1 > 0$ and $M_1 := \lceil \max(B, 0)/\delta \rceil + 1$, one has $\theta^{-m} > B$ for all $m \ge M_1$.
+    \item \emph{Superlinear exponential threshold:} For any $r > 1$, $c > 0$, and $B \in \RR$, setting $\delta := r - 1 > 0$ and $M_2 := \lceil 4 \max(B, 0)/(c \delta^2) \rceil + 3$, one has $\frac{c r^m}{m + 1} > B$ for all $m \ge M_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), we induct on $n$. For $n = 0$ both sides equal $1$. Assuming $(1 - x)^n \ge 1 - n x$, multiplying by $1 - x \ge 0$ yields
+\[
+    (1 - x)^{n+1} \ge (1 - n x)(1 - x) = 1 - (n + 1) x + n x^2 \ge 1 - (n + 1) x.
+\]
+
+For (2), we induct on $m$. For $m = 0$ and $m = 1$ both sides agree ($1$ and $1 + \delta$). Assuming the inequality for $m \ge 1$, multiplying by $1 + \delta \ge 1$ gives
+\[
+    (1 + \delta)^{m+1} \ge \Bigl(1 + m \delta + \frac{m(m-1)}{2}\delta^2\Bigr)(1 + \delta) = 1 + (m+1)\delta + \frac{m(m+1)}{2}\delta^2 + \frac{m(m-1)}{2}\delta^3,
+\]
+and dropping the nonnegative cubic term yields the claim for $m + 1$.
+
+For (3), write $\theta^{-1} = 1 + \delta$ with $\delta > 0$. By part (2), for every $m \ge M_1$ we have $\theta^{-m} = (1 + \delta)^m \ge 1 + m \delta > M_1 \delta > \max(B, 0) \ge B$.
+
+For (4), write $r = 1 + \delta$ with $\delta > 0$. For $m \ge M_2 \ge 3$, we have $m - 1 \ge \frac{1}{2}(m + 1)$ (as $2(m - 1) - (m + 1) = m - 3 \ge 0$). Applying part (2) gives
+\[
+    \frac{c r^m}{m + 1} \ge \frac{c}{m + 1} \cdot \frac{m(m - 1)}{2} \delta^2 \ge \frac{c}{4} m \delta^2 > \frac{c \delta^2}{4} \cdot \frac{4 \max(B, 0)}{c \delta^2} = \max(B, 0) \ge B. \qedhere
+\]
+\end{proof}
+
+\subsection{Non-circular parameter selection}\label{subsec:param-closure}
+
+\begin{proposition}[Non-circular parameter closure]\label{prop:param-closure}
+Let $e \in \{1, 2\}$, let $\nu > e + 1$, and let $C_{\mathrm{cheb}} > 0$, $C_{\mathrm{tot}} > 0$, $r_E > 0$, and positive functions $C_\varepsilon(K) > 0$ and $R_2(K) \ge 1$ be given. Then there exist rational $\theta \in (0, 1)$, rational $A \in (\theta, 1)$, real $\eta \in (0, 1)$, rational $\kappa_0 > 0$, real $\rho_0 \in \bigl(0, \min(\frac{1}{2}, \frac{r_E}{4}, \frac{r_E}{2} e^{-\nu/\kappa_0})\bigr]$, positive integers $v_0, C_w, m, L_{\mathrm{grid}}, K, w_0$ satisfying
+\[
+    m \ge 2, \qquad K \ge 4, \qquad w_0 = C_w K^e, \qquad v_0 \kappa_0 > \frac{1}{\theta},
+\]
+and the volume bound
+\begin{equation}\label{eq:volume-half}
+    K \frac{w_0}{v_0} \theta^m \le \frac{1}{2} < 1,
+\end{equation}
+together with thresholds $W_{\min} \ge 1$ and $\delta_W > 0$, such that for every $w_1 \ge W_{\min}$ and every real $W_H$ with $\bigl|W_H - \frac{m}{m+2}\theta\bigr| < \delta_W$,
+\begin{align}
+    &E_{\mathrm{err}} + \max\!\left(-\nu\bigl((1 - \eta) A - W_H\bigr),\; -\frac{\eta^2 \log 2}{4(m+1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m\right) \nonumber \\
+    &\qquad < -(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}, \label{eq:step6-contradiction}
+\end{align}
+where $E_{\mathrm{err}} = \frac{C_{\mathrm{tot}}}{C_w} + \frac{2\log(1/\rho_0)}{v_0} + \frac{\log(4 C_\varepsilon(K) R_2(K))}{w_1}$.
+\end{proposition}
+
+\begin{proof}
+We construct the parameters in six ordered steps, verifying at each step that every new quantity depends solely on parameters fixed in earlier steps.
+
+\emph{Step 1: Simplex parameters $(\theta, A, \eta, \gamma)$.}
+Since $\nu > e + 1$, the relative gap
+\[
+    g_0 := 1 - \frac{e + 1}{\nu}
+\]
+satisfies $0 < g_0 < 1$. By density of $\QQ$ in $\RR$, choose a rational number $t \in \QQ$ such that
+\[
+    1 - \frac{g_0}{e + 1} < t < 1,
+\]
+and define $\theta := t^{e+1} \in \QQ \cap (0, 1)$. Then $\theta^{e/(e+1)} = t^e$. Setting $x := 1 - t \in \bigl(0, \frac{g_0}{e+1}\bigr)$ and applying Lemma~\ref{lem:elem-thresholds}(1), we obtain
+\[
+    t^e = (1 - x)^e \ge 1 - e x > 1 - (e + 1) x > 1 - g_0 = \frac{e + 1}{\nu},
+\]
+so $\nu t^e > e + 1$. Applying Lemma~\ref{lem:elem-thresholds}(1) a second time to $(1 - x)^{e+1}$ gives
+\[
+    1 - \theta = 1 - t^{e+1} \le (e + 1)(1 - t) < \nu t^e (1 - t) = \nu(t^e - t^{e+1}) = \nu\bigl(\theta^{\frac{e}{e+1}} - \theta\bigr).
+\]
+Dividing by $\nu > 0$ and rearranging yields the strict inequality
+\[
+    \theta + \frac{1 - \theta}{\nu} < \theta^{\frac{e}{e+1}} < 1.
+\]
+Choose a rational number $A \in \QQ$ strictly between these two endpoints:
+\[
+    \theta + \frac{1 - \theta}{\nu} < A < \theta^{\frac{e}{e+1}} < 1.
+\]
+Then $\gamma_0 := \nu(A - \theta) - (1 - \theta) > 0$. Define
+\[
+    \eta := \min\!\Bigl(\frac{1}{2},\; \frac{\gamma_0}{2 \nu A}\Bigr) \in \Bigl(0, \frac{1}{2}\Bigr], \qquad
+    \gamma := \nu\bigl((1 - \eta) A - \theta\bigr) - (1 - \theta).
+\]
+Since $\nu \eta A \le \gamma_0 / 2$, we have $\gamma = \gamma_0 - \nu \eta A \ge \gamma_0 / 2 > 0$. Note that $(\theta, A, \eta, \gamma)$ depend only on $(e, \nu)$.
+
+\emph{Step 2: Truncation ratio $\kappa_0$, analytic radius $\rho_0$, and jet weight $v_0$.}
+Choose a rational number $\kappa_0 \in \QQ_{>0}$ satisfying
+\[
+    \kappa_0 < \frac{\gamma}{10 C_{\mathrm{cheb}}},
+\]
+so that $\kappa_0 C_{\mathrm{cheb}} < \frac{\gamma}{10}$. Next set
+\[
+    \rho_0 := \min\!\Bigl(\frac{1}{2},\; \frac{r_E}{4},\; \frac{r_E}{2} e^{-\nu/\kappa_0}\Bigr) > 0,
+\]
+so that $\log(1/\rho_0) \ge \log 2 > 0$. Define the positive integer
+\[
+    v_0 := \max\!\Bigl(1,\; \Bigl\lceil \frac{1}{\theta \kappa_0} \Bigr\rceil + 1,\; \Bigl\lceil \frac{20 \log(1/\rho_0)}{\gamma} \Bigr\rceil + 1\Bigr).
+\]
+By construction, $v_0 > \frac{1}{\theta \kappa_0}$ (so $v_0 \kappa_0 > 1/\theta$) and $v_0 > \frac{20 \log(1/\rho_0)}{\gamma}$, giving
+\[
+    \frac{2 \log(1/\rho_0)}{v_0} < \frac{\gamma}{10}.
+\]
+Here $(\kappa_0, \rho_0, v_0)$ depend only on $(\theta, \gamma, C_{\mathrm{cheb}}, r_E, \nu)$.
+
+\emph{Step 3: Source weight multiplier $C_w$.}
+Define the positive integer
+\[
+    C_w := \max\!\Bigl(1,\; \Bigl\lceil \frac{10 C_{\mathrm{tot}}}{\gamma} \Bigr\rceil + 1\Bigr),
+\]
+which ensures
+\[
+    \frac{C_{\mathrm{tot}}}{C_w} < \frac{\gamma}{10}.
+\]
+Here $C_w$ depends only on $(\gamma, C_{\mathrm{tot}})$.
+
+\emph{Step 4: Dimension $m$, grid size $K$, and source weight $w_0$.}
+Set
+\[
+    b_0 := \frac{v_0}{2 C_w} > 0, \qquad r := \frac{\theta^{\frac{e}{e+1}}}{A} > 1,
+\]
+where $r > 1$ because $A < \theta^{e/(e+1)}$ by Step 1. For every integer $m \ge 1$, define
+\[
+    X_m := b_0 \theta^{-m}, \qquad
+    L_{\mathrm{grid}}(m) := \begin{cases} \lfloor X_m^{1/4} \rfloor & \text{if } e = 1, \\ \lfloor X_m^{1/3} \rfloor & \text{if } e = 2, \end{cases} \qquad
+    K(m) := \begin{cases} L_{\mathrm{grid}}(m)^2 & \text{if } e = 1, \\ L_{\mathrm{grid}}(m) & \text{if } e = 2, \end{cases}
+\]
+and $w_0(m) := C_w K(m)^e$. We verify that~\eqref{eq:volume-half} holds for every $m \ge 1$:
+\begin{itemize}
+    \item If $e = 1$, then $K(m) = L_{\mathrm{grid}}(m)^2$ and $w_0(m) = C_w L_{\mathrm{grid}}(m)^2$, so
+    \[
+        K(m) \frac{w_0(m)}{v_0} \theta^m = \frac{C_w}{v_0} \theta^m L_{\mathrm{grid}}(m)^4 \le \frac{C_w}{v_0} \theta^m X_m = \frac{C_w}{v_0} b_0 = \frac{1}{2}.
+    \]
+    \item If $e = 2$, then $K(m) = L_{\mathrm{grid}}(m)$ and $w_0(m) = C_w L_{\mathrm{grid}}(m)^2$, so
+    \[
+        K(m) \frac{w_0(m)}{v_0} \theta^m = \frac{C_w}{v_0} \theta^m L_{\mathrm{grid}}(m)^3 \le \frac{C_w}{v_0} \theta^m X_m = \frac{C_w}{v_0} b_0 = \frac{1}{2}.
+    \]
+\end{itemize}
+
+Next we obtain a uniform lower bound on $K(m)$. By Lemma~\ref{lem:elem-thresholds}(3) applied with $B = 256 / b_0$, there exists an integer $M_1 \ge 2$ such that $X_m = b_0 \theta^{-m} > 256$ for all $m \ge M_1$. Since $256^{1/4} = 4$ and $256^{1/3} > 4$, we have for all $m \ge M_1$:
+\begin{itemize}
+    \item if $e = 1$, $X_m^{1/4} > 4$, so $L_{\mathrm{grid}}(m) = \lfloor X_m^{1/4} \rfloor \ge \frac{1}{2} X_m^{1/4} \ge 2$, whence $K(m) = L_{\mathrm{grid}}(m)^2 \ge 4$ and $K(m) \ge \frac{1}{4} X_m^{1/2} = \frac{1}{4} b_0^{1/2} \theta^{-m/2}$;
+    \item if $e = 2$, $X_m^{1/3} > 4$, so $K(m) = L_{\mathrm{grid}}(m) = \lfloor X_m^{1/3} \rfloor \ge 4$ and $K(m) \ge \frac{1}{2} X_m^{1/3} \ge \frac{1}{4} b_0^{1/3} \theta^{-m/3}$.
+\end{itemize}
+In both cases $K(m) \ge 4$ and
+\[
+    K(m) \ge c_K \theta^{-\frac{m}{e+1}}, \qquad c_K := \frac{1}{4} b_0^{\frac{1}{e+1}} > 0.
+\]
+Therefore, setting $c_* := \frac{\eta^2 \log 2}{4} \cdot \frac{c_K}{v_0} > 0$, we have for all $m \ge M_1$,
+\[
+    \frac{\eta^2 \log 2}{4(m + 1)} \cdot \frac{K(m)}{v_0} \Bigl(\frac{\theta}{A}\Bigr)^m
+    \ge \frac{c_*}{m + 1} \theta^{-\frac{m}{e+1}} \Bigl(\frac{\theta}{A}\Bigr)^m
+    = \frac{c_*}{m + 1} \Bigl(\frac{\theta^{\frac{e}{e+1}}}{A}\Bigr)^m
+    = \frac{c_* r^m}{m + 1}.
+\]
+Applying Lemma~\ref{lem:elem-thresholds}(4) with $r > 1$, $c = c_* > 0$, and $B = 2 + \gamma$, we obtain an integer $M_2 \ge 3$ such that $\frac{c_* r^m}{m + 1} > 2 + \gamma$ for all $m \ge M_2$. Fix
+\[
+    m := \max(2, M_1, M_2), \qquad L_{\mathrm{grid}} := L_{\mathrm{grid}}(m), \qquad K := K(m) \ge 4, \qquad w_0 := w_0(m) = C_w K^e.
+\]
+Notice that $(m, L_{\mathrm{grid}}, K, w_0)$ depend only on $(e, \theta, A, \eta, \gamma, v_0, C_w)$, and in particular are independent of $w_1, \dots, w_m$.
+
+\emph{Step 5: Lower threshold $W_{\min}$ on $w_1$ and tolerance $\delta_W$.}
+With $K$ now fixed, set
+\[
+    B_{\log} := \max\!\Bigl(0,\; \log\bigl(4 C_\varepsilon(K) R_2(K)\bigr)\Bigr) \ge 0,
+\]
+and define
+\[
+    W_{\min} := \max\!\Bigl(1,\; \frac{10(1 + C_{\mathrm{cheb}} + B_{\log})}{\gamma} + 1\Bigr), \qquad
+    \delta_W := \min\!\Bigl(\frac{\gamma}{4\nu},\; \frac{m \theta}{2(m + 2)}\Bigr) > 0.
+\]
+For every $w_1 \ge W_{\min}$, we have $w_1 > \frac{10(1 + C_{\mathrm{cheb}} + B_{\log})}{\gamma}$, whence both
+\[
+    \frac{1 + C_{\mathrm{cheb}}}{w_1} < \frac{\gamma}{10} \qquad\text{and}\qquad \frac{\log\bigl(4 C_\varepsilon(K) R_2(K)\bigr)}{w_1} \le \frac{B_{\log}}{w_1} < \frac{\gamma}{10}.
+\]
+Combining these bounds with Steps 2 and 3 gives
+\[
+    E_{\mathrm{err}} = \frac{C_{\mathrm{tot}}}{C_w} + \frac{2\log(1/\rho_0)}{v_0} + \frac{\log\bigl(4 C_\varepsilon(K) R_2(K)\bigr)}{w_1} < \frac{\gamma}{10} + \frac{\gamma}{10} + \frac{\gamma}{10} = \frac{3\gamma}{10}.
+\]
+
+\emph{Step 6: Verification of the strict inequality~\eqref{eq:step6-contradiction}.}
+Let $w_1 \ge W_{\min}$ and let $W_H \in \RR$ satisfy $\bigl|W_H - \frac{m}{m+2}\theta\bigr| < \delta_W$. In particular, $W_H > \frac{m}{m+2}\theta - \frac{m\theta}{2(m+2)} = \frac{m\theta}{2(m+2)} > 0$. We check both branches of the maximum on the left-hand side of~\eqref{eq:step6-contradiction}:
+\begin{enumerate}
+    \item \emph{Case 1 branch:} Expanding the difference between the right-hand side and the Case 1 term on the left-hand side, and substituting $\gamma = \nu((1 - \eta) A - \theta) - (1 - \theta)$, we obtain the identity
+    \begin{align*}
+        &\Bigl(-(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}\Bigr) - \Bigl(E_{\mathrm{err}} - \nu\bigl((1 - \eta) A - W_H\bigr)\Bigr) \\
+        &\qquad = \gamma + (\nu - 1)\Bigl(\theta - \frac{m}{m + 2}\theta\Bigr) - (\nu - 1)\Bigl(W_H - \frac{m}{m + 2}\theta\Bigr) \\
+        &\qquad\qquad - E_{\mathrm{err}} - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}.
+    \end{align*}
+    Here $(\nu - 1)\bigl(\theta - \frac{m}{m+2}\theta\bigr) = (\nu - 1)\frac{2\theta}{m+2} > 0$ (since $\nu > e + 1 \ge 2$). Moreover,
+    \[
+        (\nu - 1)\Bigl(W_H - \frac{m}{m + 2}\theta\Bigr) \le (\nu - 1)\delta_W < \nu \cdot \frac{\gamma}{4\nu} = \frac{\gamma}{4},
+    \]
+    and by Steps 2, 3, and 5,
+    \[
+        E_{\mathrm{err}} + \kappa_0 C_{\mathrm{cheb}} + \frac{1 + C_{\mathrm{cheb}}}{w_1} < \frac{3\gamma}{10} + \frac{\gamma}{10} + \frac{\gamma}{10} = \frac{\gamma}{2}.
+    \]
+    Hence the difference is strictly greater than $\gamma - \frac{\gamma}{4} - \frac{\gamma}{2} = \frac{\gamma}{4} > 0$.
+    \item \emph{Case 2 branch:} By Step 4, the Case 2 negative term is strictly less than $-(2 + \gamma)$. Using $E_{\mathrm{err}} < \frac{3\gamma}{10}$, $\kappa_0 C_{\mathrm{cheb}} < \frac{\gamma}{10}$, $\frac{1 + C_{\mathrm{cheb}}}{w_1} < \frac{\gamma}{10}$, and $W_H > 0$, we find
+    \begin{align*}
+        E_{\mathrm{err}} - \frac{\eta^2 \log 2}{4(m+1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m
+        &< \frac{3\gamma}{10} - (2 + \gamma) = -2 - \frac{7\gamma}{10} \\
+        &< -1 - \frac{\gamma}{5} < -(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}.
+    \end{align*}
+\end{enumerate}
+Thus both branches are strictly smaller than the right-hand side, proving~\eqref{eq:step6-contradiction}.
+\end{proof}
+
+\subsection{Completion of the proofs of Theorems~\ref{thm:cm} and \ref{thm:general}}\label{subsec:final-proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:cm} and \ref{thm:general}]
+Let $e = 1$ in the complex multiplication setting of Theorem~\ref{thm:cm} and $e = 2$ in the general setting of Theorem~\ref{thm:general}, and fix any real number $\nu > e + 1$. By Proposition~\ref{prop:short-weierstrass}, we pass to an integral short Weierstrass model $E' : y^2 = x^3 + A_E x + B_E$ ($A_E, B_E \in \ZZ$, $4 A_E^3 + 27 B_E^2 \ne 0$) with invariant differential $\omega_{E'} = \frac{dx}{2y}$, period lattice $L$, and nonzero real elliptic logarithm $u' \in \RR \setminus \{0\}$ such that $P' = \exp_{E'}(u') \in E'(K_{\mathrm{f}})$ and $u = d s u'$ for some $d \in \ZZ_{\ge 1}$ and $s \in \QQ^\times$. If $P'$ is a torsion point of order $N \ge 1$, replace $u'$ by the nonzero real period $\omega := N u' \in L \setminus \{0\}$ (which has the same irrationality exponent as $u'$ by Proposition~\ref{prop:mobius}) and work in the origin-period regime of Proposition~\ref{prop:origin-period}; otherwise work in the non-torsion regime of Proposition~\ref{prop:non-torsion-grid}.
+
+We first show that there exists $Q \in \ZZ_{\ge 1}$ such that $|u' - p/q| > q^{-\nu}$ for all $p \in \ZZ$ and all $q \ge Q$. Suppose for contradiction that no such $Q$ exists. Then there is an infinite sequence of pairs $(p^{(n)}, q^{(n)}) \in \ZZ \times \ZZ_{\ge 1}$ with $q^{(n)} \to \infty$ satisfying
+\[
+    \Bigl|u' - \frac{p^{(n)}}{q^{(n)}}\Bigr| \le \bigl(q^{(n)}\bigr)^{-\nu}.
+\]
+(Note that every estimate in Sections~\ref{sec:arith} and \ref{sec:analytic} uses only the non-strict bound~\eqref{eq:approx-hyp}, so this simultaneously covers the hypothetical case $u' = a/b \in \QQ$ via $(p^{(n)}, q^{(n)}) = (n a, n b)$.)
+
+Apply Proposition~\ref{prop:param-closure} with $e \in \{1, 2\}$, $\nu > e + 1$, $C_{\mathrm{cheb}} = \log 4 + 4$ (from Lemma~\ref{lem:denom-clearing}), $C_{\mathrm{tot}}$ from~\eqref{eq:ctot-eerr}, $r_E$ from Lemma~\ref{lem:formal-unif-tail}(2), $C_\varepsilon(K) = \max(1, c_\tau e^\nu K^{e/2} + 2)$, and $R_2(K) = 4(C_0 K^{e/2} + 4)$. This fixes
+\[
+    (\theta, A, \eta, \kappa_0, \rho_0, v_0, C_w, m, L_{\mathrm{grid}}, K, w_0, W_{\min}, \delta_W)
+\]
+with $m \ge 2$, $K \ge 4$, $w_0 = C_w K^e$, $v_0 \kappa_0 > 1/\theta$, and $K \frac{w_0}{v_0} \theta^m \le \frac{1}{2}$.
+
+Choose $\sigma > 0$ sufficiently small that $(1 + 3\sigma)^{m+1} \cdot \frac{1}{2} < 1$ and $(1 + \sigma)\theta < 1$. Then the volume and separation hypotheses~\eqref{eq:curve-ineq-vol} of Proposition~\ref{prop:curve-ineq} are satisfied. Let $W_{\mathrm{sep}}$ and $\Lambda_{\mathrm{sep}}$ be the weight-separation thresholds from Proposition~\ref{prop:curve-ineq}. Since $q^{(n)} \to \infty$, we may extract $m$ pairs $(p_1, q_1), \dots, (p_m, q_m)$ from our sequence so that the integer affine weights $w_i := \lceil \log q_i \rceil$ satisfy
+\[
+    w_1 \ge \max(W_{\min}, W_{\mathrm{sep}}) \qquad\text{and}\qquad w_{i+1} \ge \max(\Lambda_{\mathrm{sep}}, 2 K \theta)\, w_i \quad (1 \le i \le m - 1).
+\]
+In particular, since $m \ge 2$, we have $2 K \theta w_1 \le w_m$ as required in the origin-period regime of Proposition~\ref{prop:curve-ineq}.
+
+Now let $H \to \infty$ through positive integers. By Proposition~\ref{prop:jet-surj} and Proposition~\ref{prop:minor-extraction}, there exists $H_0 > 0$ such that for all $H \ge H_0$ the truncated formal evaluation matrix $\mathcal{M}$ has full row rank $M_H$, and hence admits a nonvanishing $M_H \times M_H$ minor $\Delta_H \ne 0$. By Proposition~\ref{prop:arith-lower}, for every $H \ge H_0$,
+\begin{equation}\label{eq:final-lower}
+    \frac{\log|\Delta_H|}{M_H H} \ge -(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}.
+\end{equation}
+On the other hand, set $W_\infty := \frac{m}{m + 2}\theta$, and define the asymptotic gap
+\begin{align*}
+    \delta_{\mathrm{gap}} &:= \Bigl(-(1 - W_\infty) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}\Bigr) \\
+    &\qquad - \Biggl(E_{\mathrm{err}} + \max\!\left(-\nu\bigl((1 - \eta) A - W_\infty\bigr),\; -\frac{\eta^2 \log 2}{4(m + 1)} \cdot \frac{K}{v_0} \Bigl(\frac{\theta}{A}\Bigr)^m\right)\Biggr).
+\end{align*}
+By~\eqref{eq:step6-contradiction} evaluated at $W_H = W_\infty$, we have $\delta_{\mathrm{gap}} > 0$. By Lemma~\ref{lem:simplex-bounds}(2) and Lemma~\ref{lem:moment-asymp}, as $H \to \infty$,
+\[
+    W_H \longrightarrow W_\infty \qquad\text{and}\qquad
+    \frac{\eta^2 M_H}{2 |B_A(H)| H} - \frac{1}{2 H} \longrightarrow \frac{\eta^2}{2(m + 1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m > \frac{\eta^2}{4(m + 1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m.
+\]
+Set $\varepsilon := \frac{1}{3} \delta_{\mathrm{gap}} > 0$ in Proposition~\ref{prop:analytic-upper}. By the limits just noted, we can choose $H \ge \max(H_0, H_{\mathrm{pref}}(\varepsilon))$ large enough that:
+\begin{enumerate}
+    \item $|W_H - W_\infty| < \min\bigl(\delta_W,\, \frac{\delta_{\mathrm{gap}}}{3(\nu + 1)}\bigr)$;
+    \item $\frac{\eta^2 M_H}{2 |B_A(H)| H} - \frac{1}{2 H} \ge \frac{\eta^2}{4(m + 1)} \cdot \frac{K}{v_0}\bigl(\frac{\theta}{A}\bigr)^m$.
+\end{enumerate}
+For this $H$, combining Proposition~\ref{prop:analytic-upper} with~\eqref{eq:final-lower} and~\eqref{eq:step6-contradiction} yields
+\begin{align*}
+    \frac{\log|\Delta_H|}{M_H H}
+    &\le E_{\mathrm{err}} + \frac{\delta_{\mathrm{gap}}}{3} + \max\!\left(-\nu\bigl((1 - \eta) A - W_H\bigr),\; -\frac{\eta^2 \log 2}{4(m + 1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m\right) \\
+    &< E_{\mathrm{err}} + \frac{\delta_{\mathrm{gap}}}{3} + \max\!\left(-\nu\bigl((1 - \eta) A - W_\infty\bigr),\; -\frac{\eta^2 \log 2}{4(m + 1)} \cdot \frac{K}{v_0}\Bigl(\frac{\theta}{A}\Bigr)^m\right) + \nu |W_H - W_\infty| \\
+    &= \Bigl(-(1 - W_\infty) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}\Bigr) - \frac{2\delta_{\mathrm{gap}}}{3} + \nu |W_H - W_\infty| \\
+    &\le \Bigl(-(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1}\Bigr) - \frac{2\delta_{\mathrm{gap}}}{3} + (\nu + 1) |W_H - W_\infty| \\
+    &< -(1 - W_H) - \kappa_0 C_{\mathrm{cheb}} - \frac{1 + C_{\mathrm{cheb}}}{w_1} \le \frac{\log|\Delta_H|}{M_H H},
+\end{align*}
+a contradiction.
+
+Therefore there exists $Q \in \ZZ_{\ge 1}$ such that $|u' - p/q| > q^{-\nu}$ for all $p \in \ZZ$ and all $q \ge Q$. In particular, $u'$ is irrational: if $u' = a/b$ with $a \in \ZZ$ and $b \in \ZZ_{\ge 1}$, then $p = Q a$ and $q = Q b \ge Q$ satisfy $|u' - p/q| = 0 \ngtr q^{-\nu}$. Since $u'$ is irrational, Dirichlet's approximation theorem \cite[Theorem~185]{HardyWright2008} gives $\mu(u') \ge 2$. Since $\nu > e + 1$ was arbitrary, we deduce $\mu(u') \le e + 1$. Finally, because $u = d s u'$ with $d s \in \QQ^\times$, Proposition~\ref{prop:mobius} gives $\mu(u) = \mu(u')$. Thus $\mu(u) = 2$ when $e = 1$ (Theorem~\ref{thm:cm}) and $2 \le \mu(u) \le 3$ when $e = 2$ (Theorem~\ref{thm:general}).
+\end{proof}
+
+\section{Structural Optimality of the Threshold $\nu > 3$}\label{sec:optimality}
+
+We conclude by showing that the threshold $\nu > 3$ in Theorem~\ref{thm:general} is not an artifact of the parameter choices in Section~\ref{sec:closure}, but rather an intrinsic structural barrier of the one-dimensional interpolation determinant method on a non-CM elliptic curve.
+
+\begin{proposition}[Structural optimality of $\nu > 3$]\label{prop:optimality}
+Consider the determinant construction of Sections~\ref{sec:grids}--\ref{sec:closure} for a non-torsion rational point $P \in E(\QQ)$ on a non-CM elliptic curve $E/\QQ$, using any finite subset $S \subset \ZZ$ of cardinality $K = |S| \ge 2$ as multiplier grid.
+\begin{enumerate}
+    \item \emph{Arithmetic height and volume barrier:} Let $h_P > 0$ be the quadratic height growth constant of $P$ (so the naive height of $\lambda P$ grows at least as $\lambda^2 h_P$). Then every $K$-element subset $S \subset \ZZ$ satisfies
+    \[
+        \max_{\lambda \in S} \lambda^2 h_P \ge \Bigl\lfloor \frac{K}{2} \Bigr\rfloor^2 h_P.
+    \]
+    Consequently, the source weight $w_0$ required to absorb the projective height of $S$ must grow at least quadratically in $K$: $w_0 \ge c K^2$ for a constant $c > 0$, and the jet-surjectivity volume condition $K \frac{w_0}{v_0} \theta^m < 1$ forces
+    \begin{equation}\label{eq:opt-volume}
+        K^3 < \frac{v_0}{c} \theta^{-m}.
+    \end{equation}
+    \item \emph{Bernstein ellipse threshold:} Suppose more generally that the grid size grows as $K \asymp \theta^{-\alpha m / (1 + 2\alpha)}$ for a grid-efficiency exponent $\alpha \in (0, 1]$ (corresponding to $K^{1 + 2\alpha} \asymp \theta^{-\alpha m}$, where $\alpha = 1$ is the maximal one-dimensional density $K^3 \asymp \theta^{-m}$ permitted by part~(1)). Then the Case 2 divergence condition $K (\theta / A)^m \to \infty$ as $m \to \infty$ requires $A < \theta^{(1 + \alpha)/(1 + 2\alpha)}$, whereas the Case 1 positivity condition $\nu(A - \theta) > 1 - \theta$ requires $A > \theta + \frac{1 - \theta}{\nu}$. A valid parameter $A$ exists for some $\theta \in (0, 1)$ if and only if
+    \begin{equation}\label{eq:opt-threshold}
+        \nu > \inf_{\theta \in (0, 1)} \frac{1 - \theta}{\theta^{\frac{1+\alpha}{1+2\alpha}} - \theta} = \lim_{\theta \to 1^-} \frac{1 - \theta}{\theta^{\frac{1+\alpha}{1+2\alpha}} - \theta} = 2 + \frac{1}{\alpha}.
+    \end{equation}
+    In particular, for every $\alpha \in (0, 1]$ one has $2 + 1/\alpha \ge 3$, with equality if and only if $\alpha = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), set $r := \lfloor K/2 \rfloor \ge 1$. If every element $\lambda \in S$ satisfied $|\lambda| \le r - 1$, then $S$ would be contained in the integer interval $\{-(r - 1), \dots, r - 1\}$, which has cardinality $2 r - 1 \le K - 1 < K$, contradicting $|S| = K$. Hence there exists $\lambda \in S$ with $|\lambda| \ge r$, giving $\max_{\lambda \in S} \lambda^2 h_P \ge r^2 h_P = \lfloor K/2 \rfloor^2 h_P$. Substituting $w_0 \ge c K^2$ into $K \frac{w_0}{v_0} \theta^m < 1$ yields $c K^3 \theta^m / v_0 < 1$, which rearranges to~\eqref{eq:opt-volume}.
+
+For (2), set $\beta := \frac{1 + \alpha}{1 + 2\alpha} \in \bigl(\frac{1}{2}, 1\bigr)$. Since
+\[
+    K \Bigl(\frac{\theta}{A}\Bigr)^m \asymp \Bigl(\frac{\theta^{1 - \frac{\alpha}{1 + 2\alpha}}}{A}\Bigr)^m = \Bigl(\frac{\theta^\beta}{A}\Bigr)^m,
+\]
+divergence as $m \to \infty$ requires $A < \theta^\beta$. For a given $\theta \in (0, 1)$, the open interval $\bigl(\theta + \frac{1-\theta}{\nu}, \theta^\beta\bigr)$ is nonempty if and only if $\theta + \frac{1-\theta}{\nu} < \theta^\beta$, which is equivalent to
+\[
+    \nu > f(\theta) := \frac{1 - \theta}{\theta^\beta - \theta}.
+\]
+Note that $\theta^\beta > \theta$ on $(0, 1)$ because $\beta < 1$. By the mean value theorem applied to $t \mapsto t^\beta$ on $[\theta, 1]$, there exists $\xi \in (\theta, 1)$ such that
+\[
+    \frac{1 - \theta^\beta}{1 - \theta} = \beta \xi^{\beta - 1} > \beta
+\]
+(since $\beta - 1 < 0$ and $\xi < 1$). Rearranging gives $\theta^\beta - \theta = (1 - \theta) - (1 - \theta^\beta) < (1 - \beta)(1 - \theta)$, and hence $f(\theta) > \frac{1}{1 - \beta}$ for every $\theta \in (0, 1)$. On the other hand, by L'H\^opital's rule,
+\[
+    \lim_{\theta \to 1^-} f(\theta) = \lim_{\theta \to 1^-} \frac{-1}{\beta \theta^{\beta - 1} - 1} = \frac{1}{1 - \beta} = \frac{1}{1 - \frac{1 + \alpha}{1 + 2\alpha}} = \frac{1 + 2\alpha}{\alpha} = 2 + \frac{1}{\alpha}.
+\]
+Thus $\inf_{\theta \in (0, 1)} f(\theta) = 2 + 1/\alpha$, proving~\eqref{eq:opt-threshold}. For $\alpha \in (0, 1]$, we have $1/\alpha \ge 1$ with equality if and only if $\alpha = 1$, so $2 + 1/\alpha \ge 3$ with equality if and only if $\alpha = 1$.
+\end{proof}
+
+\noindent\emph{Remark.}
+In the complex multiplication case ($e = 1$), the existence of a second independent endomorphism $\alpha_{\mathrm{cm}} \in \OO_F \setminus \ZZ$ allows a two-dimensional multiplier grid $S = \{j + k\alpha_{\mathrm{cm}} : 1 \le j, k \le L_{\mathrm{grid}}\}$ of cardinality $K = L_{\mathrm{grid}}^2$ whose maximum squared norm is only $O(L_{\mathrm{grid}}^2) = O(K)$ rather than $O(K^2)$. This lowers the volume constraint from $K^3 \theta^m \ll 1$ to $K^2 \theta^m \ll 1$, shifting the exponent $\beta$ from $2/3$ to $1/2$ and reducing the limiting threshold $\frac{1}{1 - \beta}$ from $3$ to $2$.
+
+\section*{Use of Artificial Intelligence}
+
+The author used Gemini 4 for assistance with mathematical proof development, verification of analytic and geometric estimates, literature verification, and LaTeX manuscript preparation. All mathematical arguments, statements, and citations were reviewed and verified by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{BosmaLenstra1995}
+W.~Bosma and H.~W.~Lenstra, Jr., \emph{Complete systems of two addition laws for elliptic curves}, J. Number Theory \textbf{53} (1995), no.~2, 229--240.
+
+\bibitem{David1995}
+S.~David, \emph{Minorations de formes lin\'eaires de logarithmes elliptiques}, M\'em. Soc. Math. France (N.S.) \textbf{62} (1995), 143~pp.
+
+\bibitem{Fulton1998}
+W.~Fulton, \emph{Intersection Theory}, 2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer-Verlag, Berlin, 1998.
+
+\bibitem{Gaudron2006}
+\'E.~Gaudron, \emph{Formes lin\'eaires de logarithmes effectives sur les vari\'et\'es ab\'eliennes}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{39} (2006), no.~5, 699--773.
+
+\bibitem{HardyWright2008}
+G.~H.~Hardy and E.~M.~Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., revised by D.~R.~Heath-Brown and J.~H.~Silverman, with a foreword by A.~Wiles, Oxford Univ. Press, Oxford, 2008.
+
+\bibitem{Hartshorne1977}
+R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics, vol.~52, Springer-Verlag, New York--Heidelberg, 1977.
+
+\bibitem{HirataKohno1991}
+N.~Hirata-Kohno, \emph{Formes lin\'eaires de logarithmes de points alg\'ebriques sur les groupes alg\'ebriques}, Invent. Math. \textbf{104} (1991), no.~2, 401--433.
+
+\bibitem{HunekeSwanson2006}
+C.~Huneke and I.~Swanson, \emph{Integral Closure of Ideals, Rings, and Modules}, London Mathematical Society Lecture Note Series, vol.~336, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem{Lang1987}
+S.~Lang, \emph{Elliptic Functions}, 2nd ed., Graduate Texts in Mathematics, vol.~112, Springer-Verlag, New York, 1987.
+
+\bibitem{Laurent1991}
+M.~Laurent, \emph{Sur quelques r\'esultats r\'ecents de transcendance}, Journ\'ees arithm\'etiques de Luminy (1989), Ast\'erisque \textbf{198--199--200} (1991), 209--230.
+
+\bibitem{Laurent1994}
+M.~Laurent, \emph{Linear forms in two logarithms and interpolation determinants}, Acta Arith. \textbf{66} (1994), no.~2, 181--199.
+
+\bibitem{Lazarsfeld2004}
+R.~Lazarsfeld, \emph{Positivity in Algebraic Geometry. I: Classical Setting: Line Bundles and Linear Series}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~48, Springer-Verlag, Berlin, 2004.
+
+\bibitem{Masser1975}
+D.~W.~Masser, \emph{Elliptic Functions and Transcendence}, Lecture Notes in Mathematics, vol.~437, Springer-Verlag, Berlin--Heidelberg--New York, 1975.
+
+\bibitem{PhilipponWaldschmidt1988}
+P.~Philippon and M.~Waldschmidt, \emph{Formes lin\'eaires de logarithmes sur les groupes alg\'ebriques commutatifs}, Illinois J. Math. \textbf{32} (1988), no.~2, 281--314.
+
+\bibitem{RatliffRush1978}
+L.~J.~Ratliff, Jr. and D.~E.~Rush, \emph{Two notes on reductions of ideals}, Indiana Univ. Math. J. \textbf{27} (1978), no.~6, 929--934.
+
+\bibitem{Roth1955}
+K.~F.~Roth, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{2} (1955), no.~1, 1--20.
+
+\bibitem{Schneider1937}
+T.~Schneider, \emph{Arithmetische Untersuchungen elliptischer Integrale}, Math. Ann. \textbf{113} (1937), no.~1, 1--13.
+
+\bibitem{Silverman2009}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics, vol.~106, Springer, New York, 2009.
+
+\bibitem{Waldschmidt2000}
+M.~Waldschmidt, \emph{Diophantine Approximation on Linear Algebraic Groups: Transcendence Properties of the Exponential Function in Several Variables}, Grundlehren der Mathematischen Wissenschaften, vol.~326, Springer-Verlag, Berlin, 2000.
+
+\end{thebibliography}
+
+\vspace{1.5em}
+\noindent\textsc{Prince Anand}\\
+\emph{E-mail address:} \texttt{princeanand123pc@gmail.com}
+
+\end{document}
