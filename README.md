@@ -4,17 +4,8 @@ Prince Anand · December 2026
 
 We prove in Lean 4 that for any nonsingular elliptic curve $E/\mathbb{Q}$ with a nonzero $\mathbb{Q}$-rational invariant differential $\omega_E$ and a nonzero real elliptic logarithm $u \in \mathbb{R} \setminus \{0\}$ satisfying $`\exp_{E, \omega_E}(u) = P`$:
 
-- If $E$ has complex multiplication by an order in an imaginary quadratic field $F$ and $P \in E(F)$, then $u$ is irrational and satisfies
-
-  $$
-  \mu(u) = 2.
-  $$
-
-- In general, if $P \in E(\mathbb{Q})$, then $u$ is irrational and satisfies
-
-  $$
-  2 \le \mu(u) \le 3.
-  $$
+- If $E$ has complex multiplication by an order in an imaginary quadratic field $F$ and $P \in E(F)$, then $u$ is irrational and satisfies $`\mu(u) = 2`$.
+- In general, if $P \in E(\mathbb{Q})$, then $u$ is irrational and satisfies $`2 \le \mu(u) \le 3`$.
 
 The proof passes to an integral short Weierstrass model, constructs a two-dimensional complex-multiplication or one-dimensional rational evaluation grid via Bosma–Lenstra complete addition laws and Weierstrass sigma-function factorization, establishes weighted blow-up jet surjectivity on $E \times \mathbb{A}^m$ from an elliptic curve inequality, extracts a nonvanishing formal evaluation minor with an arithmetic lower bound via Chebyshev denominator clearing, and derives a contradicting analytic upper bound via a two-case Schwarz-lemma and fiber-sum dichotomy closed by a non-circular parameter selection.
 
