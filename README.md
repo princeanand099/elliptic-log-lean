@@ -2,7 +2,7 @@
 
 Prince Anand · December 2026
 
-We prove in Lean 4 that for any nonsingular elliptic curve $E/\mathbb{Q}$ with a nonzero $\mathbb{Q}$-rational invariant differential $\omega_E$ and a nonzero real elliptic logarithm $u \in \mathbb{R} \setminus \{0\}$ satisfying $\exp_{E, \omega_E}(u) = P$:
+We prove in Lean 4 that for any nonsingular elliptic curve $E/\mathbb{Q}$ with a nonzero $\mathbb{Q}$-rational invariant differential $\omega_E$ and a nonzero real elliptic logarithm $u \in \mathbb{R} \setminus \{0\}$ satisfying $`\exp_{E, \omega_E}(u) = P`$:
 
 - If $E$ has complex multiplication by an order in an imaginary quadratic field $F$ and $P \in E(F)$, then $u$ is irrational and satisfies
 $$\mu(u) = 2.$$
@@ -19,8 +19,8 @@ The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 a
 
 | Result | Lean Declaration | Module |
 | :--- | :--- | :--- |
-| Theorem 1.1 (CM irrationality exponent $\mu(u) = 2$) | `EllipticLog.thm_cm` | `EllipticLog/MainClosure.lean`, `comparator/Challenge.lean` |
-| Theorem 1.2 (General bound $2 \le \mu(u) \le 3$) | `EllipticLog.thm_general` | `EllipticLog/MainClosure.lean`, `comparator/Challenge.lean` |
+| Theorem 1.1 (CM irrationality exponent $\mu(u) = 2$) | `EllipticLog.thm_cm` | `comparator/Challenge.lean`, `comparator/Solution.lean` |
+| Theorem 1.2 (General bound $2 \le \mu(u) \le 3$) | `EllipticLog.thm_general` | `comparator/Challenge.lean`, `comparator/Solution.lean` |
 | Section 1 (Corollary 1.3 & Proposition 1.4: linear combinations & Möbius invariance) | `lincomb_diophantine_transfer`, `diophantine_bound_of_add_rat`, `diophantine_bound_of_inv` | `EllipticLog/CorollariesCore.lean`, `EllipticLog/MobiusInvariance.lean` |
 | Section 2 (Short Weierstrass reduction, formal group majorants, Bosma–Lenstra, $\sigma$-bounds) | `exists_short_weierstrass_periodPair`, `abs_wCoeff_le_weighted`, `uniformization_bridge`, `bosmaLenstra_factorization`, `theta_growth_bound` | `EllipticLog/WeierstrassPeriodScaling.lean`, `EllipticLog/FormalGroupAnalytic.lean`, `EllipticLog/BosmaLenstraAnalytic.lean`, `EllipticLog/WeierstrassSigma.lean` |
 | Section 3 (Quadratic height, CM rationality, non-torsion & origin-period grids) | `naiveHeight_nsmul_le`, `exists_integral_proj_rep_of_naiveHeight`, `cm_endomorphism_mem_subfield`, `cm_grid_x_injective`, `sigma_lower_bound_period_shift` | `EllipticLog/HeightQuadCore.lean`, `EllipticLog/CMRationality.lean`, `EllipticLog/PointGridCore.lean`, `EllipticLog/PeriodCaseCore.lean` |
