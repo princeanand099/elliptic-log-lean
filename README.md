@@ -13,11 +13,11 @@ The proof passes to an integral short Weierstrass model, constructs a two-dimens
 
 ## Lean formalization
 
-The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorems 1.1 and 1.2 of the accompanying manuscript ([PDF](Irrationality%20Exponents%20Real%20Elliptic%20Logarithms.pdf), [LaTeX](irrationality_exponents_real_elliptic_logarithms.tex)) with no extra hypotheses and no external axioms, including self-contained developments of the formal group of a short Weierstrass curve, Bosma–Lenstra addition laws, Weierstrass $\sigma$-function quasi-periodicity and growth bounds, weighted blow-up jet surjectivity, and the structural optimality of the threshold $\nu > 3$.
+The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorems 1.1 and 1.2 with no extra hypotheses and no external axioms, including self-contained developments of the formal group of a short Weierstrass curve, Bosma–Lenstra addition laws, Weierstrass $\sigma$-function quasi-periodicity and growth bounds, weighted blow-up jet surjectivity, and the structural optimality of the threshold $\nu > 3$.
 
-*Note on the manuscript:* Because the accompanying PDF/LaTeX write-up was prepared alongside and after the Lean 4 formalization, it may still contain minor repairable errors, subtleties, or discrepancies relative to the formal proof. The manuscript has been synced to the Lean formalization as closely as possible, and community pull requests to further align the exposition with the formal proof are welcome.
+*Preprint status:* A human-readable preprint is currently in preparation and will be released as soon as possible.
 
-| Manuscript Result | Lean Declaration | Module |
+| Result | Lean Declaration | Module |
 | :--- | :--- | :--- |
 | Theorem 1.1 (CM irrationality exponent $\mu(u) = 2$) | `EllipticLog.thm_cm` | `EllipticLog/MainClosure.lean`, `comparator/Challenge.lean` |
 | Theorem 1.2 (General bound $2 \le \mu(u) \le 3$) | `EllipticLog.thm_general` | `EllipticLog/MainClosure.lean`, `comparator/Challenge.lean` |
